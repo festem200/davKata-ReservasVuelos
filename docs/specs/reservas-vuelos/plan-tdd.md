@@ -48,8 +48,8 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 
 ## Orden del primer incremento
 
-1. Cerrar el contrato entre frontend y backend para selección, inicio de pago, conflicto y eventos de disponibilidad. Acordar los datos de prueba del vuelo y el asiento 12A.
-2. Escribir la prueba HU-02.3 y comprobar que falla por la regla de prioridad o exclusión que falta. Implementar y refactorizar esa regla antes de conectar el mapa.
+1. Usar el [contrato de HU-02](contrato-hu-02.md) y los datos del vuelo `V001` con el asiento `12A` disponible.
+2. Llevar a verde la prueba HU-02.3, que parte de una lectura del mapa. Conectar el adaptador a PostgreSQL de pruebas, implementar la lectura y el mínimo de inicio de pago para que pasen las dos variantes de prioridad. Refactorizar antes de conectar el mapa de React.
 3. Añadir uno por uno los casos de selección provisional, difusión y vencimiento. Usar reloj controlado y sincronización explícita entre solicitudes para que la verificación dependa del orden registrado y del tiempo simulado.
 4. Verificar el flujo ensamblado con dos sesiones de navegador. Vincular la prueba y su resultado al issue correspondiente antes de marcar el criterio de aceptación.
 
