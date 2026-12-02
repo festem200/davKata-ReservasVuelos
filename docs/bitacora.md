@@ -62,3 +62,7 @@ Si dos solicitudes intentan iniciar el pago por el mismo asiento disponible, la 
 ## 2 de diciembre de 2026 | Propuesta técnica para el primer incremento
 
 Propusimos un solo servidor que procese las solicitudes por orden de llegada para cada asiento, PostgreSQL para registrar el bloqueo y SSE para enviar los cambios al mapa. Desglosamos el primer incremento en el modelo de asientos, el inicio de pago, las actualizaciones en vivo y la liberación por inactividad. Añadimos una pausa controlada a la prueba de concurrencia para comprobar la prioridad por llegada. [Propuesta técnica](architecture.md#propuesta-para-el-primer-incremento) · [Tareas](specs/reservas-vuelos/plan.md#tareas-del-primer-incremento)
+
+## 2 de diciembre de 2026 | Frontend, arquitectura y TDD
+
+Comparamos Angular y React para el alcance de la kata y elegimos React con TypeScript y Vite. Documentamos la arquitectura base del backend como monolito modular con Express, PostgreSQL y SSE, junto con el diagrama y las responsabilidades de cada módulo. Adoptamos TDD para convertir los criterios de aceptación de SDD en pruebas antes de implementar cada comportamiento. Quedan por cerrar el modelo de datos, los contratos HTTP y SSE y el criterio de inactividad. [Arquitectura](architecture.md) · [Estrategia de TDD](specs/reservas-vuelos/plan.md#desarrollo-guiado-por-pruebas)

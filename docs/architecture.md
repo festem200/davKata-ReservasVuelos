@@ -1,12 +1,29 @@
 # Arquitectura y decisiones técnicas
 
-## Componentes previstos
+## Decisión de frontend
 
-El cliente presenta la búsqueda, el mapa de asientos, la confirmación y la vista de ocupación. El servidor recibe las operaciones de reserva, coordina el estado de los asientos y comunica los cambios a los clientes conectados. El [plan técnico](specs/reservas-vuelos/plan.md) recoge las reglas que deben cumplir esos componentes.
+Elegimos **React con TypeScript y Vite** para la kata. La primera entrega necesita una aplicación de navegador con un flujo acotado de búsqueda, mapa, pago y ocupación. React permite separar esas vistas en componentes y Vite ofrece una plantilla de cliente con TypeScript. Angular también cubre el caso y aporta herramientas propias para formularios, navegación e inyección de dependencias. Para este prototipo priorizamos un cliente que consume la API y el flujo de eventos definido por el servidor. [React](https://react.dev/learn/build-a-react-app-from-scratch) · [Vite](https://vite.dev/guide/) · [Angular](https://angular.dev/overview)
 
-## Diagrama y justificación
+## Arquitectura del prototipo
 
-Pendientes de elegir el patrón arquitectónico. El diagrama documentará el cliente, el servidor, el canal de actualizaciones y la persistencia.
+La base técnica es un **monolito modular** para el backend, con Node.js, Express y TypeScript, en una sola instancia para el prototipo. Express se encarga de HTTP y los módulos encapsulan las reglas del proyecto. PostgreSQL conserva el estado de los vuelos, asientos, bloqueos y reservas. La instancia única ofrece un punto de recepción para ordenar las solicitudes que compiten por un asiento. [Express](https://expressjs.com/en/)
+
+| Componente | Responsabilidad |
+| --- | --- |
+| Frontend React | Presentar la búsqueda, el mapa, el pago y la ocupación. Mantener la selección provisional y mostrar el estado confirmado por el servidor. |
+| Módulo de vuelos | Consultar vuelos y entregar el estado inicial del mapa y de la ocupación. |
+| Módulo de reservas | Resolver el inicio de pago por orden de llegada, el vencimiento, la liberación por inactividad y la confirmación con pago ficticio. |
+| Módulo de actualizaciones | Difundir por SSE los cambios confirmados a las sesiones del vuelo. |
+| PostgreSQL | Guardar el estado vigente y aplicar las transiciones de asientos y reservas en transacciones. |
+
+```mermaid
+flowchart LR
+  UI["React en el navegador"] -->|"Consultas e inicio de pago por HTTP"| API["API Express · vuelos, reservas y actualizaciones"]
+  API -->|"Cambios confirmados por SSE"| UI
+  API -->|"Lecturas y transacciones"| DB[("PostgreSQL")]
+```
+
+El [plan técnico](specs/reservas-vuelos/plan.md) define el orden de desarrollo y las pruebas del primer flujo.
 
 ## Concurrencia y estado en tiempo real
 
@@ -18,7 +35,7 @@ La selección del asiento es provisional. Cuando dos sesiones intentan iniciar e
 2. **Persistencia.** Usar PostgreSQL para comprobar la disponibilidad y guardar el bloqueo en una operación atómica. El servidor procesa las solicitudes según el orden registrado y responde después de que la base de datos confirma el resultado. [Transacciones en PostgreSQL](https://www.postgresql.org/docs/current/tutorial-transactions.html)
 3. **Actualización en vivo.** El cliente consulta e inicia el pago mediante HTTP. Usar Server-Sent Events (SSE) para que el servidor publique a las sesiones del vuelo los cambios ya guardados. Al reconectar, el cliente recupera el estado vigente y vuelve a recibir las actualizaciones. [Estándar de Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
 
-La propuesta supone una sola instancia del servidor para el prototipo. Si el despliegue requiere varias instancias, el orden de recepción necesita coordinación compartida.
+Si el despliegue requiere varias instancias, el orden de recepción necesita coordinación compartida.
 
 ## Denegación de inventario y sustentación
 
@@ -32,7 +49,7 @@ En la demo, abrir el mismo vuelo en dos sesiones. Seleccionar el asiento en una 
 
 | Decisión | Aspecto que se debe justificar |
 | --- | --- |
-| Patrón arquitectónico y stack | Responsabilidades de cada módulo y alcance del prototipo. |
-| Persistencia y concurrencia | Cómo se respeta el orden de recepción de las solicitudes y se aplican las transiciones de estado. |
-| Comunicación en tiempo real | Cómo reciben y reflejan los clientes cada actualización. |
-| Liberación del bloqueo | Criterio de inactividad, detección de la liberación y difusión del cambio. |
+| Modelo de datos y titularidad | Identificadores, restricciones y forma de vincular cada bloqueo con la sesión que inició el pago. |
+| Contratos HTTP y SSE | Rutas, formatos, errores y sincronización del mapa al conectar o reconectar. |
+| Orden y transiciones | Cómo se registra y comprueba el orden de llegada y cómo se resuelve una confirmación que coincide con una liberación. |
+| Liberación por inactividad | Qué actividad cuenta y cuánto tiempo de inactividad adelanta la liberación. |

@@ -41,24 +41,35 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 
 ### Tareas del primer incremento
 
-- [ ] Preparar el modelo de un vuelo de prueba y sus asientos, con el estado y el vencimiento de cada bloqueo.
-- [ ] Implementar el inicio de pago y el orden de recepción por asiento según el diseño que se adopte. En la prueba, pausar el procesamiento de la primera solicitud tras registrar su llegada. Enviar la segunda y esperar a que quede registrada antes de reanudar. La primera debe obtener el bloqueo. Repetir invirtiendo las sesiones.
+- [ ] Cerrar los contratos del mapa, el inicio del pago y los eventos del primer incremento.
+- [ ] Escribir la primera prueba de integración de prioridad por llegada. Pausar el procesamiento de la primera solicitud tras registrar su llegada. Enviar la segunda y esperar a que quede registrada antes de reanudar. La primera debe obtener el bloqueo. Repetir invirtiendo las sesiones.
+- [ ] Preparar el modelo de un vuelo de prueba y sus asientos, con el estado y el vencimiento de cada bloqueo, e implementar el inicio de pago para hacer pasar la prueba.
 - [ ] Conectar el mapa a los cambios en tiempo real y comprobar que ambas sesiones ven el bloqueo y la liberación sin recargar.
 - [ ] Incorporar la liberación por inactividad cuando estén definidos el umbral y las interacciones que cuentan como actividad.
 
+## Desarrollo guiado por pruebas
+
+Aplicaremos **TDD** a los criterios de aceptación que salgan de SDD. Para cada comportamiento, escribiremos primero una prueba y comprobaremos que falla por el motivo esperado. Luego implementaremos el cambio mínimo para que pase y refactorizaremos con las pruebas en verde. [Ciclo de TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
+
+| Nivel | Primeros casos |
+| --- | --- |
+| Dominio | Selección provisional, bloqueo vigente y vencimiento a los 10 minutos con un reloj controlado. |
+| Integración del backend | Dos solicitudes por un asiento, prioridad por recepción, un solo bloqueo persistido y aviso para la segunda sesión. |
+| De extremo a extremo | Dos sesiones de navegador ven el asiento bloquearse y volver a estar disponible sin recargar. |
+
 ## Decisiones de diseño pendientes
 
-- Revisar la [propuesta de concurrencia, persistencia y actualización en vivo](../../architecture.md#propuesta-para-el-primer-incremento) al elegir el stack del prototipo.
-- Seleccionar el patrón arquitectónico, el stack y la persistencia, y justificar la elección en [arquitectura](../../architecture.md).
-- Concretar el protocolo, las rutas y los formatos de la API y de las actualizaciones en tiempo real a partir del contrato preliminar.
-- Elegir cómo registrar y respetar el orden de llegada al servidor, y cómo aplicar de forma consistente el bloqueo, la liberación y la confirmación.
+- Completar el modelo de datos, incluida la titularidad del bloqueo, a partir del [diseño del primer incremento](../../architecture.md#propuesta-para-el-primer-incremento).
+- Concretar las rutas y los formatos de HTTP y SSE, la respuesta por conflicto y la sincronización al reconectar.
+- Precisar cómo se registra el orden de llegada y cómo se aplican el bloqueo, la liberación y la confirmación de forma consistente.
 - Definir qué actividad cuenta y cuánto tiempo sin actividad libera el bloqueo antes del límite de 10 minutos. Precisar cómo se resuelve una confirmación que coincide con la liberación.
 
 ## Orden de desarrollo y verificación
 
 - [x] Documentar la selección provisional, el bloqueo al iniciar el pago y las condiciones de liberación.
 - [x] Redactar el contrato preliminar del mapa, el inicio de pago y la liberación de asientos.
-- [ ] Definir la arquitectura, los contratos y los comandos de ejecución local.
+- [x] Documentar el frontend, la arquitectura base y el ciclo de TDD.
+- [ ] Cerrar los contratos del primer flujo y definir los comandos de ejecución local.
 - [ ] Implementar el mapa, el bloqueo al iniciar el pago y la liberación por vencimiento o inactividad. Probar con dos sesiones que intentan iniciar el pago del mismo asiento (HU-02).
 - [ ] Implementar la confirmación con pago ficticio. Verificar el código de reserva y comprobar que no se crean reservas duplicadas para el mismo asiento (HU-03).
 - [ ] Implementar la búsqueda y comprobar los cambios de estado del vuelo con la lista abierta (HU-01).
