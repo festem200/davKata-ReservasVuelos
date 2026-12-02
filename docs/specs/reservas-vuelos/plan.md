@@ -51,6 +51,8 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 
 Aplicaremos **TDD** a los criterios de aceptación que salgan de SDD. Para cada comportamiento, escribiremos primero una prueba y comprobaremos que falla por el motivo esperado. Luego implementaremos el cambio mínimo para que pase y refactorizaremos con las pruebas en verde. [Ciclo de TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
 
+El [plan funcional de TDD](plan-tdd.md) relaciona los 14 criterios con sus pruebas y fija el orden del primer incremento.
+
 | Nivel | Primeros casos |
 | --- | --- |
 | Dominio | Selección provisional, bloqueo vigente y vencimiento a los 10 minutos con un reloj controlado. |

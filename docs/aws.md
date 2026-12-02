@@ -2,6 +2,8 @@
 
 El objetivo es publicar en AWS una demo completa de la kata, con el frontend React, la API Express, el mapa en tiempo real y los bloqueos persistidos en PostgreSQL. El backend conserva el diseño de [monolito modular](architecture.md#por-qué-un-monolito-modular). Fargate ofrece ejecución serverless para contenedores, y los principios de Clean Architecture orientan las dependencias dentro del módulo de reservas. [AWS Fargate](https://aws.amazon.com/fargate/) · [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html#the-dependency-rule)
 
+La [especificación de IaC](iac.md) define la división de responsabilidades entre repositorios, el contrato de entrega de la imagen y las tareas de despliegue.
+
 ## Referencia de la kata anterior
 
 La kata más reciente, `davKata-CoreEcommerce`, empaquetó el frontend compilado y el backend en la misma imagen. Su repositorio documenta Amazon ECR, ECS Express Mode con Fargate, RDS para PostgreSQL y GitHub Actions autenticado con OIDC. El historial de Actions muestra un despliegue exitoso desde `main`. Esa experiencia sirve de referencia para empaquetar y desplegar esta kata. [Infraestructura anterior](https://github.com/festem200/davKata-CoreEcommerce/tree/main/infra/aws) · [Dockerfile anterior](https://github.com/festem200/davKata-CoreEcommerce/blob/main/infra/Dockerfile) · [Despliegue verificado](https://github.com/festem200/davKata-CoreEcommerce/actions/runs/34391199069)
