@@ -18,6 +18,8 @@ El servidor cuenta los 10 minutos desde que acepta el inicio del pago. Cada camb
 
 ## Contrato preliminar del primer incremento
 
+El [contrato de HU-02](contrato-hu-02.md) fija las rutas, las respuestas del inicio de pago y el evento de disponibilidad que usaremos en las pruebas.
+
 | Acción | Comportamiento esperado |
 | --- | --- |
 | Abrir o recuperar la conexión del mapa. | El cliente obtiene del servidor el estado vigente de los asientos del vuelo y recibe los cambios posteriores. |
@@ -41,8 +43,8 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 
 ### Tareas del primer incremento
 
-- [ ] Cerrar los contratos del mapa, el inicio del pago y los eventos del primer incremento.
-- [ ] Escribir la primera prueba de integración de prioridad por llegada. Pausar el procesamiento de la primera solicitud tras registrar su llegada. Enviar la segunda y esperar a que quede registrada antes de reanudar. La primera debe obtener el bloqueo. Repetir invirtiendo las sesiones.
+- [x] Especificar la lectura del mapa, el inicio de pago y el evento de disponibilidad del primer incremento.
+- [x] Escribir la prueba de prioridad por llegada en ambos órdenes y verificar la fase roja.
 - [ ] Preparar el modelo de un vuelo de prueba y sus asientos, con el estado y el vencimiento de cada bloqueo, e implementar el inicio de pago para hacer pasar la prueba.
 - [ ] Conectar el mapa a los cambios en tiempo real y comprobar que ambas sesiones ven el bloqueo y la liberación sin recargar.
 - [ ] Incorporar la liberación por inactividad cuando estén definidos el umbral y las interacciones que cuentan como actividad.
@@ -62,7 +64,7 @@ El [plan funcional de TDD](plan-tdd.md) relaciona los 14 criterios con sus prueb
 ## Decisiones de diseño pendientes
 
 - Completar el modelo de datos, incluida la titularidad del bloqueo, a partir del [diseño del primer incremento](../../architecture.md#propuesta-para-el-primer-incremento).
-- Concretar las rutas y los formatos de HTTP y SSE, la respuesta por conflicto y la sincronización al reconectar.
+- Completar los contratos de las historias restantes y la sincronización de HU-02 al reconectar SSE.
 - Precisar cómo se registra el orden de llegada y cómo se aplican el bloqueo, la liberación y la confirmación de forma consistente.
 - Definir qué actividad cuenta y cuánto tiempo sin actividad libera el bloqueo antes del límite de 10 minutos. Precisar cómo se resuelve una confirmación que coincide con la liberación.
 

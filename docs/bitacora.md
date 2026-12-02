@@ -98,3 +98,7 @@ Separamos la responsabilidad de publicar la imagen de la aplicación de la respo
 ## 2 de diciembre de 2026 | Fase roja de TDD
 
 Convertimos en pruebas ejecutables los 13 criterios que ya tienen un comportamiento definido. Ejecutamos 15 casos de Node y seis de Chromium. Los 21 quedaron en rojo por la aplicación pendiente. La regla de liberación anticipada y su efecto en la ocupación quedaron como dos casos `TODO` hasta definir la inactividad. Documentamos el adaptador de pruebas, las sesiones independientes y el reloj controlable para conectar la futura implementación a la suite. [Ejecución de pruebas](specs/reservas-vuelos/plan-tdd.md#ejecutar-la-fase-roja) · [Contrato del entorno](specs/reservas-vuelos/test-entorno.md)
+
+## 2 de diciembre de 2026 | Contrato para llevar HU-02.3 a verde
+
+Fijamos la lectura del mapa, la respuesta `201` para el bloqueo concedido, el `409` para el conflicto y el evento de disponibilidad. El primer paso de implementación será conectar la API y PostgreSQL de pruebas y hacer pasar las dos variantes de prioridad. La inactividad, la titularidad de la confirmación y la reconexión de SSE siguen como decisiones pendientes. [Contrato HU-02](specs/reservas-vuelos/contrato-hu-02.md) · [Tarea de prioridad](https://github.com/festem200/davKata-ReservasVuelos/issues/24)
