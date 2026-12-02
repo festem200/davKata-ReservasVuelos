@@ -31,6 +31,7 @@ El cliente puede confirmar la compra con datos ficticios de pago y recibir un bo
 
 El administrador o espectador puede consultar el total de asientos disponibles, bloqueados y ocupados de un vuelo.
 
+- La persona puede elegir un vuelo en el panel y ver sus tres totales. [Especificación del panel](dashboard-hu-04.md)
 - Al bloquear un asiento, disminuye en uno el total de disponibles y aumenta en uno el de bloqueados.
 - Al liberarse un asiento por vencimiento o inactividad, disminuye en uno el total de bloqueados y aumenta en uno el de disponibles.
 - Al confirmar una reserva, disminuye en uno el total de bloqueados y aumenta en uno el de ocupados.
