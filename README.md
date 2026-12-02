@@ -27,5 +27,6 @@ Los ambientes son `integration`, `laboratory` y `main`. Los avances se trabajan 
 - [Diseño de despliegue en AWS](docs/aws.md)
 - [Ejemplos de API y frontend](docs/ejemplos-integracion.md)
 - [Planeación simulada](docs/planeacion.md) y [tablero de GitHub Projects](https://github.com/users/festem200/projects/2)
+- [Wiki del proyecto](https://github.com/festem200/davKata-ReservasVuelos/wiki)
 - [Uso de inteligencia artificial](docs/ia.md)
 - [Bitácora del proyecto](docs/bitacora.md)

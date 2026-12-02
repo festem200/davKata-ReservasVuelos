@@ -86,3 +86,7 @@ Revisamos el despliegue exitoso de `davKata-CoreEcommerce` como referencia. Prop
 ## 2 de diciembre de 2026 | Tablero y simulación de liderazgo
 
 Creamos las cuatro historias de usuario en GitHub Issues con sus criterios de aceptación y un checklist de salida a producción para el backend. La simulación distribuye dos historias por desarrollador, fija fechas de ejemplo y condiciona la salida a los resultados de `laboratory`. También redactamos ejemplos para explicar cómo interactúan la API y el mapa. [Planeación simulada](planeacion.md) · [Ejemplos de integración](ejemplos-integracion.md)
+
+## 2 de diciembre de 2026 | Wiki y verificación del tablero
+
+Publicamos en la Wiki una portada y dos guías para consultar los ejemplos de API y frontend y la planeación del pase a producción. Las versiones que se revisan junto al código siguen en `docs/`. Verificamos que GitHub Projects registra las cuatro historias y el checklist de salida en estado `Todo`. [Wiki](https://github.com/festem200/davKata-ReservasVuelos/wiki) · [Tablero](https://github.com/users/festem200/projects/2/views/1)
