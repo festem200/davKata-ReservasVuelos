@@ -12,7 +12,7 @@ Angular también admite este diseño con `signal` y `computed`, y permite probar
 
 ## Arquitectura del prototipo
 
-La base técnica es un **monolito modular** para el backend, con Node.js, Express y TypeScript, en una sola instancia para el prototipo. Express se encarga de HTTP y los módulos encapsulan las reglas del proyecto. PostgreSQL conserva el estado de los vuelos, asientos, bloqueos y reservas. La instancia única ofrece un punto de recepción para ordenar las solicitudes que compiten por un asiento. [Express](https://expressjs.com/en/)
+Elegimos un **monolito modular** para el backend, con Node.js, Express y TypeScript. Vuelos, reservas y actualizaciones se despliegan juntos como una aplicación, con responsabilidades separadas dentro de ella. React consume esa aplicación como cliente y PostgreSQL conserva el estado de los vuelos, asientos, bloqueos y reservas. [Arquitecturas de aplicaciones web](https://learn.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/common-web-application-architectures) · [Express](https://expressjs.com/en/)
 
 | Componente | Responsabilidad |
 | --- | --- |
@@ -29,7 +29,11 @@ flowchart LR
   API -->|"Lecturas y transacciones"| DB[("PostgreSQL")]
 ```
 
-El [plan técnico](specs/reservas-vuelos/plan.md) define el orden de desarrollo y las pruebas del primer flujo.
+### Por qué un monolito modular
+
+El flujo crítico de la kata tiene tres pasos que deben seguir un orden. Si dos personas intentan pagar por el asiento **12A**, reservas tramita sus solicitudes en orden de llegada y concede el bloqueo a la primera válida. PostgreSQL guarda ese bloqueo en una operación atómica. Cuando la escritura se confirma, actualizaciones lo comunica por SSE a los clientes del vuelo. Ambos módulos colaboran dentro de la misma aplicación, lo que permite probar la coordinación con un despliegue de la API y una base de datos. [Plan de pruebas](specs/reservas-vuelos/plan.md#primer-incremento)
+
+Para el prototipo ejecutaremos una sola instancia de la API, así las solicitudes que compiten por un asiento pasan por un mismo punto de recepción. El monolito define qué módulos se despliegan juntos. El orden de recepción y la operación atómica son las reglas que resuelven la competencia por el asiento. Si más adelante desplegamos varias instancias, habrá que compartir la coordinación de ese orden.
 
 ## Concurrencia y estado en tiempo real
 
