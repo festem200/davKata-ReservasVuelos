@@ -1,6 +1,31 @@
 # Plan de pruebas funcionales y TDD
 
-Esta matriz convierte los 14 criterios de la [especificación funcional](spec.md) en pruebas planificadas. Antes de implementar cada incremento, se acuerdan el contrato y los casos funcionales, se escribe la primera prueba del comportamiento y se verifica que falle por el motivo esperado. Luego se implementa lo mínimo para que pase y se refactoriza con las pruebas en verde. [Ciclo de TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
+Esta matriz convierte los 14 criterios de la [especificación funcional](spec.md) en casos de prueba. Antes de implementar cada incremento, se acuerdan el contrato y los casos funcionales, se escribe la primera prueba del comportamiento y se verifica que falle por el motivo esperado. Luego se implementa lo mínimo para que pase y se refactoriza con las pruebas en verde. [Ciclo de TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
+
+## Ejecutar la fase roja
+
+Usar Node.js 24 o posterior. Los nombres de las pruebas incluyen los identificadores de la matriz.
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+npm run test:e2e
+```
+
+`npm test` incluye dominio, estado del frontend y API. `npm run test:e2e` abre Chromium y separa las sesiones de navegador. En el estado inicial, el entorno de prueba responde `501` frente a peticiones de la aplicación pendiente y las pruebas unitarias señalan el módulo pendiente. Estos fallos comprueban la fase roja inicial. Los `TODO` de inactividad se retoman al decidir el umbral y las acciones que cuentan.
+
+Para concentrarse en el primer comportamiento del incremento, se puede filtrar el caso de prioridad por llegada.
+
+```bash
+node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
+```
+
+## Conectar la implementación a las pruebas
+
+- **Dominio y frontend.** Las pruebas unitarias esperan `puedeLiberarPorVencimiento` en `backend/src/reservas/vencimiento.ts` y `reducirMapa` en `frontend/src/reservas/estado-mapa.ts`. Son puntos de entrada iniciales de prueba; sus acciones y resultados quedan descritos en las aserciones.
+- **API y navegador.** El punto de conexión será `crearEntornoDePruebas` en `backend/test/adaptador.ts`. Recibe el conjunto de datos de prueba, un reloj controlable y el observador de recepción para la prueba de prioridad. Debe levantar la API en un puerto efímero, preparar PostgreSQL de pruebas, proporcionar las credenciales de cada sesión y cerrar los recursos al finalizar. El [contrato inicial del entorno](test-entorno.md) describe sus métodos.
+- **Interfaz.** Los casos de Chromium usan las pantallas de búsqueda, mapa y ocupación, con etiquetas accesibles y selectores estables. Las rutas, los campos HTTP/SSE y los selectores elegidos son el contrato inicial de las pruebas, basado en los [ejemplos de integración](../../ejemplos-integracion.md). Las decisiones pendientes de titularidad e inactividad siguen en la especificación.
 
 ## Casos de prueba por historia
 

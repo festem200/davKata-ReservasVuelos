@@ -13,7 +13,7 @@ Prototipo para buscar vuelos, elegir un asiento, confirmar una reserva con datos
 
 ## Ejecución local
 
-El proyecto está en etapa de especificación. Las instrucciones de instalación y ejecución se incorporarán con la primera implementación ejecutable.
+El proyecto está en la fase roja de TDD. Las pruebas ya se pueden ejecutar con Node.js 24 o posterior. Sigue las [instrucciones de la suite](docs/specs/reservas-vuelos/plan-tdd.md#ejecutar-la-fase-roja).
 
 ## Flujo de ramas
 
