@@ -35,6 +35,14 @@ El flujo crítico de la kata tiene tres pasos que deben seguir un orden. Si dos 
 
 Para el prototipo ejecutaremos una sola instancia de la API, así las solicitudes que compiten por un asiento pasan por un mismo punto de recepción. El monolito define qué módulos se despliegan juntos. El orden de recepción y la operación atómica son las reglas que resuelven la competencia por el asiento. Si más adelante desplegamos varias instancias, habrá que compartir la coordinación de ese orden.
 
+### Serverless, Clean Architecture y monorepo
+
+| Decisión | Qué define | Aplicación a la kata |
+| --- | --- | --- |
+| Serverless | Cómo se ejecuta y escala la aplicación en infraestructura gestionada. | Para la demo elegimos una instancia de Express que recibe las solicitudes y mantiene las conexiones SSE. En un diseño con funciones que ejecutan solicitudes en instancias distintas, habría que compartir el orden de recepción por asiento y coordinar la entrega de los cambios a los clientes conectados. [Concurrencia de AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
+| Clean Architecture | Cómo se orientan las dependencias del código para separar las reglas de negocio de los detalles técnicos. | Aplicaremos ese principio dentro del módulo de reservas. Las reglas de disponibilidad y vencimiento se podrán probar por separado, con Express, PostgreSQL y SSE en los bordes. Esta separación encaja dentro del monolito modular. [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html#the-dependency-rule) |
+| Monorepo | Dónde se versiona el código de varias aplicaciones o paquetes. | Ya adoptamos esa estructura con `frontend/`, `backend/` y `shared/` en el mismo repositorio Git. Así, el contrato y el cliente que lo consume pueden evolucionar en la misma pull request. Los módulos internos del backend, como vuelos y reservas, separan las responsabilidades de negocio. [Monorepos](https://nx.dev/docs/kb/what-is-a-monorepo) |
+
 ## Concurrencia y estado en tiempo real
 
 La selección del asiento es provisional. Cuando dos sesiones intentan iniciar el pago del mismo asiento disponible, el servidor acepta la primera solicitud válida según su orden de recepción. La otra sesión ve el asiento bloqueado y recibe un aviso para elegir otro. El bloqueo se libera al cumplir 10 minutos o antes por inactividad si la reserva sigue pendiente. Una confirmación exitosa con el bloqueo vigente deja el asiento ocupado de forma permanente. Los clientes deben reflejar esos cambios en el mapa y en las métricas de ocupación.

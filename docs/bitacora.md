@@ -74,3 +74,7 @@ Precisamos por qué elegimos React para el mapa de asientos. La pantalla recibe 
 ## 2 de diciembre de 2026 | Justificación del monolito modular
 
 Documentamos por qué vuelos, reservas y actualizaciones se despliegan juntos con responsabilidades separadas. El caso del asiento 12A permite explicar cómo el módulo de reservas ordena las solicitudes, PostgreSQL registra el bloqueo y el módulo de actualizaciones lo comunica después de confirmarse la escritura. Distinguimos la arquitectura modular del despliegue con una sola instancia para el prototipo. [Justificación de arquitectura](architecture.md#por-qué-un-monolito-modular)
+
+## 2 de diciembre de 2026 | Despliegue, dependencias y repositorio
+
+Comparamos Serverless, Clean Architecture y monorepo con las decisiones de la kata. Conservamos la instancia única de Express para ordenar solicitudes y entregar actualizaciones por SSE. Aplicaremos el principio de separar las reglas de reservas de los detalles técnicos para facilitar TDD. La estructura Git ya reúne frontend, backend y el espacio compartido en un monorepo. [Comparación de arquitectura](architecture.md#serverless-clean-architecture-y-monorepo)
