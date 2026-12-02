@@ -16,6 +16,17 @@ El estado de un asiento se identifica dentro de su vuelo. El servidor debe resol
 
 El servidor cuenta los 10 minutos desde que acepta el inicio del pago. Cada cambio efectivo de disponibilidad actualiza el mapa de asientos y la vista de ocupación. Los cambios de estado del vuelo actualizan la lista de resultados.
 
+## Contrato preliminar del primer incremento
+
+| Acción | Comportamiento esperado |
+| --- | --- |
+| Abrir o recuperar la conexión del mapa. | El cliente obtiene del servidor el estado vigente de los asientos del vuelo y recibe los cambios posteriores. |
+| Seleccionar un asiento. | El cliente guarda la selección provisional y el estado compartido del asiento sigue disponible. |
+| Iniciar el pago. | Si el asiento está disponible, el servidor registra el bloqueo y devuelve el plazo de vencimiento al comprador. Si ya está bloqueado u ocupado, devuelve el estado vigente para que el cliente pueda elegir otro asiento. |
+| Liberar un asiento. | El servidor libera el bloqueo pendiente que haya vencido o cumpla el criterio de inactividad y comunica que el asiento está disponible. |
+
+La comprobación de disponibilidad y el registro del bloqueo deben resolverse como una sola operación. El servidor publica los cambios después de registrarlos y envía a las sesiones del vuelo el identificador del asiento y su nuevo estado. La liberación debe comprobar que corresponde al mismo bloqueo que la originó, de modo que una liberación atrasada conserve cualquier bloqueo posterior.
+
 ## Primer incremento
 
 Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
@@ -27,13 +38,14 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 ## Decisiones de diseño pendientes
 
 - Seleccionar el patrón arquitectónico, el stack y la persistencia, y justificar la elección en [arquitectura](../../architecture.md).
-- Definir los contratos de la API y de las actualizaciones en tiempo real, incluido cómo los clientes obtienen el estado inicial del vuelo y de sus asientos.
+- Concretar el protocolo, las rutas y los formatos de la API y de las actualizaciones en tiempo real a partir del contrato preliminar.
 - Elegir el mecanismo que resolverá la concurrencia y permitirá aplicar de forma consistente el bloqueo, la liberación y la confirmación.
 - Definir qué actividad cuenta y cuánto tiempo sin actividad libera el bloqueo antes del límite de 10 minutos. Precisar cómo se resuelve una confirmación que coincide con la liberación.
 
 ## Orden de desarrollo y verificación
 
 - [x] Documentar la selección provisional, el bloqueo al iniciar el pago y las condiciones de liberación.
+- [x] Redactar el contrato preliminar del mapa, el inicio de pago y la liberación de asientos.
 - [ ] Definir la arquitectura, los contratos y los comandos de ejecución local.
 - [ ] Implementar el mapa, el bloqueo al iniciar el pago y la liberación por vencimiento o inactividad. Probar con dos sesiones que intentan iniciar el pago del mismo asiento (HU-02).
 - [ ] Implementar la confirmación con pago ficticio. Verificar el código de reserva y comprobar que no se crean reservas duplicadas para el mismo asiento (HU-03).
