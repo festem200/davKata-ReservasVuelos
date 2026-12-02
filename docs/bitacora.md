@@ -94,3 +94,7 @@ Publicamos en la Wiki una portada y dos guías para consultar los ejemplos de AP
 ## 2 de diciembre de 2026 | Especificación de IaC y desglose para TDD
 
 Separamos la responsabilidad de publicar la imagen de la aplicación de la responsabilidad de aprovisionar y actualizar AWS. La propuesta conecta ambos repositorios mediante el digest de la imagen y la evidencia de sus pruebas. Registramos 13 subtareas bajo las cuatro historias y cuatro bajo la tarea principal de IaC. La matriz de TDD convierte los 14 criterios en casos funcionales e identifica las decisiones que deben cerrarse antes de escribir las pruebas. [Especificación de IaC](iac.md) · [Plan TDD](specs/reservas-vuelos/plan-tdd.md) · [Trabajo de IaC](https://github.com/festem200/davKata-ReservasVuelos/issues/18)
+
+## 2 de diciembre de 2026 | Fase roja de TDD
+
+Convertimos en pruebas ejecutables los 13 criterios que ya tienen un comportamiento definido. Ejecutamos 15 casos de Node y seis de Chromium. Los 21 quedaron en rojo por la aplicación pendiente. La regla de liberación anticipada y su efecto en la ocupación quedaron como dos casos `TODO` hasta definir la inactividad. Documentamos el adaptador de pruebas, las sesiones independientes y el reloj controlable para conectar la futura implementación a la suite. [Ejecución de pruebas](specs/reservas-vuelos/plan-tdd.md#ejecutar-la-fase-roja) · [Contrato del entorno](specs/reservas-vuelos/test-entorno.md)
