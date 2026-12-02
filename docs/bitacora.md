@@ -47,4 +47,6 @@ Acotamos la retención de asientos para atender el riesgo de denegación de inve
 
 ## 2 de diciembre de 2026 | Flujo de ramas y publicación
 
-Adoptamos tres etapas para publicar los avances, con las ramas `integration`, `laboratory` y `main`. Creamos `integration` y `laboratory` desde el estado publicado de `main`. Cada avance se trabaja en `feat/*` a partir de `integration` y se integra por pull request. Para las promociones, seguimos la secuencia `integration` → `laboratory` → `main` por pull request, como en las otras dos katas. Publicaremos avances periódicos en cambios pequeños y verificables, con su registro en esta bitácora. [Flujo de trabajo](../AGENTS.md)
+Creamos las ramas `integration` y `laboratory` desde el estado publicado de `main`. La primera propuesta para el flujo de trabajo tomó como referencia las otras katas y se corrigió al recibir la aclaración sobre este proyecto.
+
+Los ambientes de esta kata son `integration`, `laboratory` y `main`, con todos los nombres en minúscula. La rama de trabajo se llama `feature`, y cada avance se publica en `integration` mediante una pull request desde esa rama. Registraremos aquí las entregas periódicas. El flujo de promoción a `laboratory` y `main` queda pendiente de definición. [Flujo de trabajo](../AGENTS.md)

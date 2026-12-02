@@ -1,6 +1,6 @@
 # Flujo de trabajo del repositorio
 
-- Para cada nuevo cambio, parte de `origin/integration` y crea una rama `feat/<descripcion>`.
-- Publica la rama de trabajo y lleva los cambios a `integration` mediante una pull request desde `feat/*`.
-- Promueve avances a `laboratory` mediante una pull request desde `integration`. Para promoverlos a `main`, abre la pull request desde `laboratory`.
+- Los ambientes de esta kata son `integration`, `laboratory` y `main`.
+- Prepara los avances en la rama `feature` y sincronízala con `integration` antes de comenzar el siguiente avance.
+- Publica los cambios en `integration` mediante una pull request cuya rama de origen sea `feature`.
 - Publica avances periódicos en cambios pequeños y verificables. Actualiza `docs/bitacora.md` con las decisiones, los cambios, las verificaciones y los pendientes de cada avance.
