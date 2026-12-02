@@ -44,3 +44,7 @@ Priorizamos el bloqueo temporal de asientos (HU-02) porque permite comprobar con
 ## 2 de diciembre de 2026 | Bloqueo al iniciar el pago
 
 Acotamos la retención de asientos para atender el riesgo de denegación de inventario. La selección queda como provisional. El bloqueo comienza cuando el servidor acepta el inicio del pago y dura hasta 10 minutos, con liberación anticipada por inactividad si la reserva sigue sin confirmar. El bloqueo y la liberación se reflejan en tiempo real. Actualizamos los criterios de aceptación y preparamos la justificación y la demo para la sustentación. Queda por definir el umbral de inactividad y las interacciones que cuentan como actividad. [Especificación funcional](specs/reservas-vuelos/spec.md#hu-02-seleccionar-y-bloquear-un-asiento) · [Nota para la sustentación](architecture.md#denegación-de-inventario-y-sustentación)
+
+## 2 de diciembre de 2026 | Flujo de ramas y publicación
+
+Adoptamos tres etapas para publicar los avances, con las ramas `integration`, `laboratory` y `main`. Creamos `integration` y `laboratory` desde el estado publicado de `main`. Cada avance se trabaja en `feat/*` a partir de `integration` y se integra por pull request. Para las promociones, seguimos la secuencia `integration` → `laboratory` → `main` por pull request, como en las otras dos katas. Publicaremos avances periódicos en cambios pequeños y verificables, con su registro en esta bitácora. [Flujo de trabajo](../AGENTS.md)
