@@ -46,6 +46,8 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 | HU-04.3 | Confirmar una reserva con bloqueo vigente. Verificar que bloqueados disminuye en uno y ocupados aumenta en uno. | Integración de API |
 | HU-04.4 | Mantener abierta la vista de ocupación. Aplicar bloqueo, liberación y confirmación en escenarios controlados y comprobar que los totales cambian en vivo. | Extremo a extremo |
 
+La [especificación del panel de HU-04](dashboard-hu-04.md#cobertura-tdd) detalla los casos de selección de vuelo y reconexión que se añadirán antes de implementar esa navegación.
+
 ## Orden del primer incremento
 
 1. Usar el [contrato de HU-02](contrato-hu-02.md) y los datos del vuelo `V001` con el asiento `12A` disponible.

@@ -106,3 +106,9 @@ Fijamos la lectura del mapa, la respuesta `201` para el bloqueo concedido, el `4
 ## 2 de diciembre de 2026 | Suite TDD preparada para el primer desarrollo
 
 Convertimos los casos de inactividad en pruebas ejecutables con umbrales simulados. Los casos especifican cómo comprobar la liberación, su aviso por SSE, la posibilidad de volver a bloquear y los conteos de ocupación. Agregamos las pruebas para los tres cambios de estado del vuelo en el navegador y la comprobación del plazo de diez minutos desde que se concede el bloqueo. Ejecutamos 18 casos con Node y 9 con Chromium. Los 27 quedaron en rojo por la aplicación pendiente y la suite quedó con cero pruebas `TODO`. El umbral y las acciones de inactividad de la aplicación se definirán antes de activar la liberación anticipada. [Plan TDD](specs/reservas-vuelos/plan-tdd.md) · [Tarea de liberación](https://github.com/festem200/davKata-ReservasVuelos/issues/27)
+
+## 2 de diciembre de 2026 | Diseño del panel de ocupación y mapa de skills
+
+Definimos la primera entrega del panel como una vista para elegir un vuelo y consultar su ocupación. Usamos la organización general de DariExpress como referencia para ubicar navegación, encabezado, indicadores y lista. Documentamos los estados de la vista, los casos de prueba existentes y los que se agregarán antes de implementar el panel. Queda pendiente acordar cómo se obtiene la lista de vuelos.
+
+Mapeamos las responsabilidades de backend, frontend, integración y calidad en cuatro skills propuestas. Calidad revisa los criterios, las pruebas y el cambio antes de ejecutar la verificación correspondiente. Revisamos los enlaces del incremento y comprobamos que el cambio publicado es documental. [Especificación del panel](specs/reservas-vuelos/dashboard-hu-04.md) · [Mapa de skills](skills-desarrollo.md)
