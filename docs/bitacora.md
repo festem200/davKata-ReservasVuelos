@@ -116,3 +116,9 @@ Mapeamos las responsabilidades de backend, frontend, integración y calidad en c
 ## 2 de diciembre de 2026 | Elección de base de datos
 
 Documentamos por qué PostgreSQL encaja con el inventario de asientos, la confirmación de reservas en una transacción y el conteo de ocupación. Comparamos la opción relacional con DynamoDB y distinguimos el orden de recepción a cargo de la API de la escritura atómica a cargo de la base. [Decisión de arquitectura](architecture.md#por-qué-postgresql-para-las-reservas)
+
+## 2 de diciembre de 2026 | Configuración de Spec Kit con GitHub Copilot
+
+Adoptamos Spec Kit 1.4.7 con GitHub Copilot como apoyo al flujo SDD de `davKata-ReservasVuelos`. La instalación en la raíz debe generar la configuración de Spec Kit en `.specify/` y las skills de Copilot en `.github/skills/`. El criterio de aceptación es que `specify integration list` muestre Copilot como integración activa, que la skill `speckit-specify` esté disponible y que la inicialización preserve el código y las especificaciones existentes.
+
+Inicializamos con `specify init . --integration copilot --force --non-interactive`. Antes de ejecutar, comprobamos que faltaban la configuración y la skill. Después, verificamos que Copilot quedó como integración predeterminada, que `specify workflow list` reconoce el flujo SDD, que Bash acepta la sintaxis de los scripts generados y que el código y las especificaciones existentes conservan su contenido. Queda pendiente adaptar la plantilla de constitución a las reglas de la kata antes de usarla.
