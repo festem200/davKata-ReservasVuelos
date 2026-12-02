@@ -15,6 +15,10 @@ Prototipo para buscar vuelos, elegir un asiento, confirmar una reserva con datos
 
 El proyecto está en etapa de especificación. Las instrucciones de instalación y ejecución se incorporarán con la primera implementación ejecutable.
 
+## Flujo de ramas
+
+Los cambios parten de `integration` en una rama `feat/*` y vuelven a `integration` por pull request. La promoción continúa por `laboratory` y luego `main`, también por pull request. [Instrucciones de contribución](AGENTS.md)
+
 ## Documentación
 
 - [Especificación funcional](docs/specs/reservas-vuelos/spec.md)
