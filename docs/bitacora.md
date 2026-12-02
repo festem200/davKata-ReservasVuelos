@@ -54,3 +54,7 @@ Los ambientes de esta kata son `integration`, `laboratory` y `main`, con todos l
 ## 2 de diciembre de 2026 | Contrato del primer incremento
 
 Avanzamos de la especificación funcional al plan técnico. Redactamos el contrato preliminar para cargar y actualizar el mapa, iniciar el pago y liberar el asiento. El servidor debe resolver la comprobación de disponibilidad y el bloqueo como una sola operación, y publicar cada cambio después de registrarlo. Quedan pendientes el mecanismo de persistencia y concurrencia, el protocolo de tiempo real y la regla exacta de inactividad. [Contrato preliminar](specs/reservas-vuelos/plan.md#contrato-preliminar-del-primer-incremento)
+
+## 2 de diciembre de 2026 | Prioridad por orden de llegada
+
+Si dos solicitudes intentan iniciar el pago por el mismo asiento disponible, la primera solicitud válida según el orden de recepción del servidor obtiene el bloqueo. La otra sesión ve el asiento bloqueado y recibe un aviso para elegir otro. La selección en el mapa sigue siendo provisional. Añadimos al plan una prueba con dos sesiones que invierte el orden de recepción para verificar la prioridad. Queda pendiente elegir cómo registrar y respetar ese orden en la implementación. [Prioridad de solicitudes](specs/reservas-vuelos/plan.md#prioridad-de-solicitudes)

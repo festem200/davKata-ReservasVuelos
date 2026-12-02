@@ -15,7 +15,7 @@ El cliente selecciona provisionalmente un asiento disponible en el mapa interact
 
 - Cuando un cliente selecciona un asiento en el mapa, el asiento sigue disponible para las demás sesiones y el total de bloqueados permanece igual.
 - Cuando el servidor acepta el inicio del pago, las demás sesiones que consultan el vuelo ven el asiento bloqueado sin recargar la página.
-- Si dos clientes pulsan **Iniciar pago** para el mismo asiento del mismo vuelo al mismo tiempo, solo uno obtiene el bloqueo. El otro ve que el asiento ya está bloqueado y puede elegir otro.
+- Si dos clientes pulsan **Iniciar pago** para el mismo asiento disponible del mismo vuelo, el cliente cuya solicitud válida llega primero al servidor obtiene el bloqueo y puede continuar con el pago. Si el bloqueo sigue vigente cuando se atiende la otra solicitud, el segundo cliente ve el asiento bloqueado y recibe un aviso para elegir otro.
 - Si pasan 10 minutos desde el bloqueo y la reserva sigue sin confirmarse, el asiento vuelve a estar disponible en todas las sesiones sin recargar la página.
 - Si se cumple el criterio de inactividad con el bloqueo vigente y la reserva aún sin confirmar, se libera el asiento y el cambio se refleja en las sesiones conectadas. El umbral y qué actividad cuenta están pendientes de definir.
 
