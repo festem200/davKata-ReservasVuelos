@@ -1,6 +1,6 @@
 # Sistema de Reservas de Vuelos en Tiempo Real
 
-Prototipo para buscar vuelos, bloquear temporalmente un asiento, confirmar una reserva con datos de pago ficticios y consultar la ocupación del vuelo. Los cambios de estado deben reflejarse en los clientes conectados sin recargar la página.
+Prototipo para buscar vuelos, elegir un asiento, confirmar una reserva con datos de pago ficticios y consultar la ocupación del vuelo. La selección es provisional. Cuando el servidor acepta el inicio del pago, el asiento se bloquea por hasta 10 minutos. Los cambios de estado se reflejan en los clientes conectados sin recargar la página.
 
 ## Estructura del proyecto
 

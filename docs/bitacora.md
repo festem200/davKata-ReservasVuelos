@@ -40,3 +40,7 @@ Renombramos `sistema-reservas-vuelos` a `davKata-ReservasVuelos` para seguir la 
 ## 2 de diciembre de 2026 | Especificación del primer incremento
 
 Priorizamos el bloqueo temporal de asientos (HU-02) porque permite comprobar con dos sesiones el problema de concurrencia planteado en el enunciado. Documentamos las transiciones del asiento y el escenario que verifica que solo una sesión obtiene el bloqueo y que las dos ven el asiento disponible cuando vence. Quedan por definir el mecanismo de concurrencia, la duración del bloqueo y el contrato de actualización en tiempo real. [Plan de desarrollo](specs/reservas-vuelos/plan.md#primer-incremento)
+
+## 2 de diciembre de 2026 | Bloqueo al iniciar el pago
+
+Acotamos la retención de asientos para atender el riesgo de denegación de inventario. La selección queda como provisional. El bloqueo comienza cuando el servidor acepta el inicio del pago y dura hasta 10 minutos, con liberación anticipada por inactividad si la reserva sigue sin confirmar. El bloqueo y la liberación se reflejan en tiempo real. Actualizamos los criterios de aceptación y preparamos la justificación y la demo para la sustentación. Queda por definir el umbral de inactividad y las interacciones que cuentan como actividad. [Especificación funcional](specs/reservas-vuelos/spec.md#hu-02-seleccionar-y-bloquear-un-asiento) · [Nota para la sustentación](architecture.md#denegación-de-inventario-y-sustentación)

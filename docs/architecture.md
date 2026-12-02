@@ -10,7 +10,15 @@ Pendientes de elegir el patrón arquitectónico. El diagrama documentará el cli
 
 ## Concurrencia y estado en tiempo real
 
-Dos solicitudes simultáneas por el mismo asiento deben dar lugar a un solo bloqueo activo. Cuando un bloqueo vence, el asiento vuelve a estar disponible. Una confirmación exitosa deja el asiento ocupado de forma permanente. Los clientes deben reflejar esos cambios en el mapa y en las métricas de ocupación.
+La selección del asiento es provisional. Cuando dos sesiones intentan iniciar el pago del mismo asiento al mismo tiempo, el servidor acepta un solo bloqueo activo. El bloqueo se libera al cumplir 10 minutos o antes por inactividad si la reserva sigue pendiente. Una confirmación exitosa con el bloqueo vigente deja el asiento ocupado de forma permanente. Los clientes deben reflejar esos cambios en el mapa y en las métricas de ocupación.
+
+## Denegación de inventario y sustentación
+
+Retener asientos sin concretar la compra puede agotar temporalmente el inventario disponible para otros clientes. OWASP clasifica este abuso como *Denial of Inventory* (OAT-021). [Catálogo de amenazas automatizadas de OWASP](https://owasp.org/projects/automated-threats-to-web-applications?tab=ontology)
+
+La HU-02 del enunciado asocia el bloqueo al clic en el mapa. Para la sustentación, explicar que la solución mantiene la selección provisional y reserva el asiento al aceptar el inicio del pago, cuando el usuario expresa su intención de compra. El límite de 10 minutos y la liberación por inactividad reducen el tiempo que un asiento puede permanecer retenido por un pago abandonado. El abuso deliberado del inicio de pago sigue siendo un riesgo.
+
+En la demo, abrir el mismo vuelo en dos sesiones. Seleccionar el asiento en una sesión, mostrar que sigue disponible en la otra, iniciar el pago y observar cómo ambas lo ven bloqueado. Dejar vencer el bloqueo y mostrar que ambas vuelven a verlo disponible.
 
 ## Decisiones técnicas pendientes
 
@@ -19,4 +27,4 @@ Dos solicitudes simultáneas por el mismo asiento deben dar lugar a un solo bloq
 | Patrón arquitectónico y stack | Responsabilidades de cada módulo y alcance del prototipo. |
 | Persistencia y concurrencia | Cómo se resuelven las solicitudes simultáneas y las transiciones de estado. |
 | Comunicación en tiempo real | Cómo reciben y reflejan los clientes cada actualización. |
-| Expiración del bloqueo | Duración del bloqueo, detección del vencimiento y difusión de la liberación. |
+| Liberación del bloqueo | Criterio de inactividad, detección de la liberación y difusión del cambio. |

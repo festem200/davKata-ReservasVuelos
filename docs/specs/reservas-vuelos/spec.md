@@ -11,17 +11,19 @@ El usuario puede buscar vuelos por origen, destino y fecha. Cada resultado muest
 
 ## HU-02 Seleccionar y bloquear un asiento
 
-El cliente puede seleccionar un asiento disponible en el mapa interactivo y bloquearlo temporalmente mientras completa los datos de pago.
+El cliente selecciona provisionalmente un asiento disponible en el mapa interactivo. Cuando el cliente pulsa **Iniciar pago**, el servidor comprueba la disponibilidad y, si acepta la operación, bloquea el asiento por un máximo de 10 minutos. Si la reserva sigue sin confirmarse al alcanzar ese límite o el usuario cumple el criterio de inactividad antes del vencimiento, el asiento vuelve a estar disponible.
 
-- Cuando un cliente bloquea un asiento, otro cliente que consulta el mismo vuelo ve el asiento bloqueado sin recargar la página.
-- Si dos clientes intentan bloquear simultáneamente el mismo asiento disponible del mismo vuelo, solo uno obtiene el bloqueo. El otro ve el asiento bloqueado y puede elegir otro.
-- Si el bloqueo vence antes de que se confirme la compra, el asiento vuelve a estar disponible en las dos sesiones, sin recargar la página. Cualquiera de los clientes puede volver a solicitar el bloqueo.
+- Cuando un cliente selecciona un asiento en el mapa, el asiento sigue disponible para las demás sesiones y el total de bloqueados permanece igual.
+- Cuando el servidor acepta el inicio del pago, las demás sesiones que consultan el vuelo ven el asiento bloqueado sin recargar la página.
+- Si dos clientes pulsan **Iniciar pago** para el mismo asiento del mismo vuelo al mismo tiempo, solo uno obtiene el bloqueo. El otro ve que el asiento ya está bloqueado y puede elegir otro.
+- Si pasan 10 minutos desde el bloqueo y la reserva sigue sin confirmarse, el asiento vuelve a estar disponible en todas las sesiones sin recargar la página.
+- Si se cumple el criterio de inactividad con el bloqueo vigente y la reserva aún sin confirmar, se libera el asiento y el cambio se refleja en las sesiones conectadas. El umbral y qué actividad cuenta están pendientes de definir.
 
 ## HU-03 Confirmar una reserva
 
 El cliente puede confirmar la compra con datos ficticios de pago y recibir un boleto con un código de reserva único.
 
-- Una confirmación exitosa devuelve el código de reserva y cambia el asiento a ocupado de forma permanente.
+- Una confirmación exitosa con el bloqueo vigente devuelve el código de reserva y cambia el asiento a ocupado de forma permanente.
 - Los otros clientes conectados ven el asiento ocupado y dejan de poder seleccionarlo sin recargar la página.
 - Intentos concurrentes de confirmar el mismo asiento generan como máximo una reserva confirmada para ese asiento dentro del vuelo.
 
@@ -30,6 +32,6 @@ El cliente puede confirmar la compra con datos ficticios de pago y recibir un bo
 El administrador o espectador puede consultar el total de asientos disponibles, bloqueados y ocupados de un vuelo.
 
 - Al bloquear un asiento, disminuye en uno el total de disponibles y aumenta en uno el de bloqueados.
-- Al vencer un bloqueo, disminuye en uno el total de bloqueados y aumenta en uno el de disponibles.
+- Al liberarse un asiento por vencimiento o inactividad, disminuye en uno el total de bloqueados y aumenta en uno el de disponibles.
 - Al confirmar una reserva, disminuye en uno el total de bloqueados y aumenta en uno el de ocupados.
 - Las tres actualizaciones se reflejan en la vista abierta sin recargar la página.
