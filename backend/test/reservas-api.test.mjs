@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { crearEscenario, diferida, diezMinutos } from '../../test/support/entorno.mjs';
+import { crearEscenario, diferida, diezMinutos, fechaInicial, umbralInactividadDePrueba } from '../../test/support/entorno.mjs';
 import {
   abrirEventos, confirmarPago, consulta, iniciarPago, leerAsientos, leerOcupacion, obtenerBloqueo,
 } from '../../test/support/api.mjs';
@@ -51,6 +51,7 @@ for (const [primera, segunda] of [['A', 'B'], ['B', 'A']]) {
     const registradaLaPrimera = diferida();
     const registradaLaSegunda = diferida();
     const reanudarLaPrimera = diferida();
+    const demoraEnLaCola = 1_000;
     const escenario = await abrirEscenario(t, {
       async alRegistrarInicioDePago({ sesion, vueloId, asientoId }) {
         if (vueloId !== 'V001' || asientoId !== '12A') return;
@@ -76,6 +77,7 @@ for (const [primera, segunda] of [['A', 'B'], ['B', 'A']]) {
         registradaLaSegunda.promise,
         segundaRespuesta.then(() => assert.fail('La segunda solicitud debe quedar registrada antes de responder.')),
       ]);
+      escenario.avanzar(demoraEnLaCola);
     } finally {
       reanudarLaPrimera.resolve();
       await Promise.allSettled(segundaRespuesta ? [primeraRespuesta, segundaRespuesta] : [primeraRespuesta]);
@@ -83,6 +85,10 @@ for (const [primera, segunda] of [['A', 'B'], ['B', 'A']]) {
 
     const [ganadora, posterior] = await Promise.all([primeraRespuesta, segundaRespuesta]);
     assert.equal(ganadora.estado, 201);
+    assert.equal(ganadora.cuerpo.vueloId, 'V001');
+    assert.equal(ganadora.cuerpo.asientoId, '12A');
+    assert.equal(ganadora.cuerpo.estado, 'bloqueado');
+    assert.equal(Date.parse(ganadora.cuerpo.venceEn), fechaInicial + demoraEnLaCola + diezMinutos);
     assert.equal(posterior.estado, 409);
     assert.equal(posterior.cuerpo.codigo, 'ASIENTO_NO_DISPONIBLE');
     assert.equal(posterior.cuerpo.asientoId, '12A');
@@ -106,7 +112,24 @@ test('HU-02.4 libera al cumplir 10 minutos y difunde la disponibilidad', async (
   await eventos.esperar('asiento.actualizado', actualizacionDe12A('disponible'));
 });
 
-test.todo('HU-02.5 libera antes de los 10 minutos por inactividad según el criterio acordado');
+for (const umbral of [umbralInactividadDePrueba, 3 * 60_000]) {
+  test(`HU-02.5 libera y emite disponibilidad tras ${umbral / 60_000} minutos de inactividad simulada`, async (t) => {
+    const escenario = await abrirEscenario(t, { inactividadMaximaMs: umbral });
+    const bloqueoId = await obtenerBloqueo(escenario, 'A');
+    const eventos = await abrirEventos(t, escenario, 'B');
+
+    escenario.avanzar(umbral - 1);
+    await escenario.procesarVencimientos();
+    assert.equal(estadoDe12A(await leerAsientos(escenario)), 'bloqueado');
+
+    escenario.avanzar(1);
+    await escenario.procesarVencimientos();
+    assert.equal(estadoDe12A(await leerAsientos(escenario)), 'disponible');
+    assert.deepEqual(await escenario.leerBloqueosActivos('V001', '12A'), []);
+    await eventos.esperar('asiento.actualizado', actualizacionDe12A('disponible'));
+    assert.notEqual(await obtenerBloqueo(escenario, 'B'), bloqueoId);
+  });
+}
 
 test('HU-03.1 confirma el bloqueo vigente y devuelve códigos distintos por reserva', async (t) => {
   const escenario = await abrirEscenario(t);
@@ -152,7 +175,15 @@ test('HU-04.2 al vencer un bloqueo se liberan los conteos', async (t) => {
   assert.deepEqual(await leerOcupacion(escenario), { disponibles: 3, bloqueados: 0, ocupados: 0 });
 });
 
-test.todo('HU-04.2 actualiza los conteos cuando aplica la liberación anticipada por inactividad');
+test('HU-04.2 al liberar por inactividad disminuye bloqueados y aumenta disponibles', async (t) => {
+  const escenario = await abrirEscenario(t, { inactividadMaximaMs: umbralInactividadDePrueba });
+  await obtenerBloqueo(escenario, 'A');
+  assert.deepEqual(await leerOcupacion(escenario), { disponibles: 2, bloqueados: 1, ocupados: 0 });
+
+  escenario.avanzar(umbralInactividadDePrueba);
+  await escenario.procesarVencimientos();
+  assert.deepEqual(await leerOcupacion(escenario), { disponibles: 3, bloqueados: 0, ocupados: 0 });
+});
 
 test('HU-04.3 al confirmar baja bloqueados y sube ocupados', async (t) => {
   const escenario = await abrirEscenario(t);

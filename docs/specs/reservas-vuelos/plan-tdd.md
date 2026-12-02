@@ -13,7 +13,7 @@ npm test
 npm run test:e2e
 ```
 
-`npm test` incluye dominio, estado del frontend y API. `npm run test:e2e` abre Chromium y separa las sesiones de navegador. En el estado inicial, el entorno de prueba responde `501` frente a peticiones de la aplicación pendiente y las pruebas unitarias señalan el módulo pendiente. Estos fallos comprueban la fase roja inicial. Los `TODO` de inactividad se retoman al decidir el umbral y las acciones que cuentan.
+`npm test` incluye dominio, estado del frontend y API. `npm run test:e2e` abre Chromium y separa las sesiones de navegador. En el estado inicial, el entorno de prueba responde `501` frente a peticiones de la aplicación pendiente y las pruebas unitarias señalan el módulo pendiente. Los casos de inactividad usan umbrales simulados de dos y tres minutos para comprobar que el comportamiento depende de la configuración. El umbral y las acciones que cuentan en la aplicación siguen pendientes de definición.
 
 Para concentrarse en el primer comportamiento del incremento, se puede filtrar el caso de prioridad por llegada.
 
@@ -35,14 +35,14 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 | HU-01.2 | Con la lista de vuelos abierta, cambiar el estado de uno de sus resultados y comprobar que la vista lo actualiza sin recargar. | Extremo a extremo |
 | HU-02.1 | Dos sesiones abren el mapa del mismo vuelo. Una selecciona el asiento 12A. El asiento sigue disponible en la otra sesión y el total de bloqueados se conserva. | Extremo a extremo |
 | HU-02.2 | Una sesión inicia el pago de 12A y obtiene el bloqueo. La otra ve el cambio confirmado por el servidor sin recargar. | Extremo a extremo |
-| HU-02.3 | Registrar la primera solicitud y pausar su procesamiento. Registrar la segunda y reanudar. Verificar que la primera obtiene el bloqueo y la segunda recibe el estado bloqueado y el aviso. Comprobar un único bloqueo persistido. Repetir invirtiendo las sesiones. | Integración con PostgreSQL y verificación del aviso en el mapa |
+| HU-02.3 | Registrar la primera solicitud y pausar su procesamiento. Registrar la segunda, avanzar el reloj y reanudar. Verificar un solo bloqueo, su vigencia de 10 minutos desde que se concede y el aviso para la segunda sesión. Repetir invirtiendo las sesiones. | Integración con PostgreSQL y verificación del aviso en el mapa |
 | HU-02.4 | Con un reloj controlado, llegar al límite de 10 minutos del bloqueo sin confirmar la reserva. Verificar que el asiento queda disponible y que las sesiones reciben el cambio. | Dominio, integración y actualización del mapa |
-| HU-02.5 | Con el umbral de inactividad acordado y el bloqueo vigente, alcanzar el límite de inactividad sin confirmar y comprobar la liberación y el cambio en vivo. | **Pendiente de especificar** el umbral y qué actividad lo reinicia |
+| HU-02.5 | Con dos umbrales de prueba, comprobar que el asiento sigue bloqueado justo antes del límite sin actividad, se libera al alcanzarlo y otra sesión puede bloquearlo. Verificar que el mapa refleja la liberación sin recargar. | Integración de API, SSE y extremo a extremo |
 | HU-03.1 | Confirmar el pago ficticio con un bloqueo vigente. Verificar que el asiento queda ocupado y la respuesta devuelve el código de reserva. Comparar dos reservas distintas para comprobar que tienen códigos diferentes. | Integración con PostgreSQL |
 | HU-03.2 | Confirmar desde una sesión. Verificar en el otro mapa que el asiento pasa a ocupado y deja de ser seleccionable, sin recargar. | Extremo a extremo |
 | HU-03.3 | Enviar dos confirmaciones concurrentes para el mismo asiento del vuelo. Comprobar que queda como máximo una reserva confirmada. | Integración con PostgreSQL |
 | HU-04.1 | Partir de totales conocidos y bloquear un asiento. Verificar que disponibles disminuye en uno y bloqueados aumenta en uno. | Integración de API |
-| HU-04.2 | Liberar un bloqueo por vencimiento y repetir por inactividad cuando se defina ese criterio. Verificar que bloqueados disminuye en uno y disponibles aumenta en uno. | Integración de API |
+| HU-04.2 | Liberar un bloqueo por vencimiento y repetir con la inactividad simulada. Verificar que bloqueados disminuye en uno y disponibles aumenta en uno. | Integración de API |
 | HU-04.3 | Confirmar una reserva con bloqueo vigente. Verificar que bloqueados disminuye en uno y ocupados aumenta en uno. | Integración de API |
 | HU-04.4 | Mantener abierta la vista de ocupación. Aplicar bloqueo, liberación y confirmación en escenarios controlados y comprobar que los totales cambian en vivo. | Extremo a extremo |
 

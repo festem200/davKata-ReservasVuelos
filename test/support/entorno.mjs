@@ -5,6 +5,7 @@ import { once } from 'node:events';
 
 export const fechaInicial = Date.parse('2026-12-15T15:00:00Z');
 export const diezMinutos = 10 * 60 * 1000;
+export const umbralInactividadDePrueba = 2 * 60 * 1000;
 
 const vueloDePrueba = {
   id: 'V001', origen: 'BOG', destino: 'MDE', fecha: '2026-12-18',
@@ -29,7 +30,7 @@ const datosDePrueba = {
 
 const adaptador = new URL('../../backend/test/adaptador.ts', import.meta.url);
 
-export async function crearEscenario({ alRegistrarInicioDePago } = {}) {
+export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaximaMs = null } = {}) {
   let instante = fechaInicial;
   const datos = structuredClone(datosDePrueba);
   const entorno = existsSync(adaptador)
@@ -37,6 +38,7 @@ export async function crearEscenario({ alRegistrarInicioDePago } = {}) {
       datos: structuredClone(datos),
       ahora: () => instante,
       alRegistrarInicioDePago,
+      inactividadMaximaMs,
     })
     : await servidorSinAplicacion();
 
