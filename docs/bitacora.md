@@ -36,3 +36,7 @@ Adoptamos **Spec-Driven Development (SDD)**, o desarrollo guiado por especificac
 ## 2 de diciembre de 2026 | Nombre del repositorio
 
 Renombramos `sistema-reservas-vuelos` a `davKata-ReservasVuelos` para seguir la convención de `davKata-CoreEcommerce` y `davKata-RastreoEnvios`. Actualizamos el remoto local `origin` y comprobamos que el repositorio conserva su historial y su visibilidad pública.
+
+## 2 de diciembre de 2026 | Especificación del primer incremento
+
+Priorizamos el bloqueo temporal de asientos (HU-02) porque permite comprobar con dos sesiones el problema de concurrencia planteado en el enunciado. Documentamos las transiciones del asiento y el escenario que verifica que solo una sesión obtiene el bloqueo y que las dos ven el asiento disponible cuando vence. Quedan por definir el mecanismo de concurrencia, la duración del bloqueo y el contrato de actualización en tiempo real. [Plan de desarrollo](specs/reservas-vuelos/plan.md#primer-incremento)

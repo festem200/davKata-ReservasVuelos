@@ -14,8 +14,8 @@ El usuario puede buscar vuelos por origen, destino y fecha. Cada resultado muest
 El cliente puede seleccionar un asiento disponible en el mapa interactivo y bloquearlo temporalmente mientras completa los datos de pago.
 
 - Cuando un cliente bloquea un asiento, otro cliente que consulta el mismo vuelo ve el asiento bloqueado sin recargar la página.
-- Si dos clientes intentan bloquear simultáneamente el mismo asiento disponible, solo uno obtiene el bloqueo activo.
-- Si el bloqueo vence antes de que se confirme la compra, el asiento vuelve a estar disponible y el cambio se refleja en los clientes conectados.
+- Si dos clientes intentan bloquear simultáneamente el mismo asiento disponible del mismo vuelo, solo uno obtiene el bloqueo. El otro ve el asiento bloqueado y puede elegir otro.
+- Si el bloqueo vence antes de que se confirme la compra, el asiento vuelve a estar disponible en las dos sesiones, sin recargar la página. Cualquiera de los clientes puede volver a solicitar el bloqueo.
 
 ## HU-03 Confirmar una reserva
 
