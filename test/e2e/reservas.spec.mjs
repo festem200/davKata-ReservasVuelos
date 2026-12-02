@@ -1,10 +1,11 @@
 import { expect, test as base } from '@playwright/test';
 import { confirmarPago, leerOcupacion, obtenerBloqueo } from '../support/api.mjs';
-import { crearEscenario, diezMinutos } from '../support/entorno.mjs';
+import { crearEscenario, diezMinutos, umbralInactividadDePrueba } from '../support/entorno.mjs';
 
 const test = base.extend({
-  escenario: async ({}, use) => {
-    const escenario = await crearEscenario();
+  inactividadMaximaMs: [null, { option: true }],
+  escenario: async ({ inactividadMaximaMs }, use) => {
+    const escenario = await crearEscenario({ inactividadMaximaMs });
     try {
       await use(escenario);
     } finally {
@@ -51,21 +52,23 @@ async function comprobarOcupacion(pagina, esperada) {
   }
 }
 
-test('HU-01.2 la lista visible recibe cambios de estado del vuelo sin recargar', async ({ escenario, sesiones }) => {
-  const pagina = sesiones.observador;
-  await abrirPagina(pagina, escenario, '/');
-  await pagina.getByLabel('Origen', { exact: true }).fill('BOG');
-  await pagina.getByLabel('Destino', { exact: true }).fill('MDE');
-  await pagina.getByLabel('Fecha', { exact: true }).fill('2026-12-18');
-  await pagina.getByRole('button', { name: 'Buscar vuelos', exact: true }).click();
-  const estado = pagina.getByTestId('estado-vuelo-V001');
-  await expect(estado).toHaveText(/^programado$/i);
+for (const nuevoEstado of ['retrasado', 'cancelado', 'agotado']) {
+  test(`HU-01.2 la lista muestra un vuelo ${nuevoEstado} sin recargar`, async ({ escenario, sesiones }) => {
+    const pagina = sesiones.observador;
+    await abrirPagina(pagina, escenario, '/');
+    await pagina.getByLabel('Origen', { exact: true }).fill('BOG');
+    await pagina.getByLabel('Destino', { exact: true }).fill('MDE');
+    await pagina.getByLabel('Fecha', { exact: true }).fill('2026-12-18');
+    await pagina.getByRole('button', { name: 'Buscar vuelos', exact: true }).click();
+    const estado = pagina.getByTestId('estado-vuelo-V001');
+    await expect(estado).toHaveText(/^programado$/i);
 
-  const comprobarSinRecargas = vigilarRecargas(pagina);
-  await escenario.cambiarEstadoVuelo('V001', 'retrasado');
-  await expect(estado).toHaveText(/^retrasado$/i);
-  comprobarSinRecargas();
-});
+    const comprobarSinRecargas = vigilarRecargas(pagina);
+    await escenario.cambiarEstadoVuelo('V001', nuevoEstado);
+    await expect(estado).toHaveText(new RegExp(`^${nuevoEstado}$`, 'i'));
+    comprobarSinRecargas();
+  });
+}
 
 test('HU-02.1 seleccionar 12A no cambia la disponibilidad para la otra sesión', async ({ escenario, sesiones }) => {
   const { comprador, observador } = sesiones;
@@ -95,19 +98,30 @@ test('HU-02.2 la otra sesión ve el bloqueo cuando el comprador inicia el pago',
   comprobarSinRecargas();
 });
 
-test('HU-02.4 el mapa vuelve a habilitar 12A cuando vence el bloqueo', async ({ escenario, sesiones }) => {
-  const pagina = sesiones.observador;
+async function comprobarLiberacionDelMapa(escenario, pagina, plazo) {
   await abrirPagina(pagina, escenario, '/vuelos/V001');
   await expect(estadoDe12A(pagina)).toHaveText(/^disponible$/i);
   const comprobarSinRecargas = vigilarRecargas(pagina);
   await obtenerBloqueo(escenario, 'A');
   await expect(estadoDe12A(pagina)).toHaveText(/^bloqueado$/i);
 
-  escenario.avanzar(diezMinutos);
+  escenario.avanzar(plazo);
   await escenario.procesarVencimientos();
   await expect(estadoDe12A(pagina)).toHaveText(/^disponible$/i);
   await expect(asiento12A(pagina)).toBeEnabled();
   comprobarSinRecargas();
+}
+
+test('HU-02.4 el mapa vuelve a habilitar 12A cuando vence el bloqueo', async ({ escenario, sesiones }) => {
+  await comprobarLiberacionDelMapa(escenario, sesiones.observador, diezMinutos);
+});
+
+test.describe('Liberación anticipada', () => {
+  test.use({ inactividadMaximaMs: umbralInactividadDePrueba });
+
+  test('HU-02.5 el mapa vuelve a habilitar 12A al cumplirse el umbral simulado', async ({ escenario, sesiones }) => {
+    await comprobarLiberacionDelMapa(escenario, sesiones.observador, umbralInactividadDePrueba);
+  });
 });
 
 test('HU-03.2 la otra sesión ve 12A ocupado y deja de poder seleccionarlo', async ({ escenario, sesiones }) => {

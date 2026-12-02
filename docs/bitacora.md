@@ -102,3 +102,7 @@ Convertimos en pruebas ejecutables los 13 criterios que ya tienen un comportamie
 ## 2 de diciembre de 2026 | Contrato para llevar HU-02.3 a verde
 
 Fijamos la lectura del mapa, la respuesta `201` para el bloqueo concedido, el `409` para el conflicto y el evento de disponibilidad. El primer paso de implementación será conectar la API y PostgreSQL de pruebas y hacer pasar las dos variantes de prioridad. La inactividad, la titularidad de la confirmación y la reconexión de SSE siguen como decisiones pendientes. [Contrato HU-02](specs/reservas-vuelos/contrato-hu-02.md) · [Tarea de prioridad](https://github.com/festem200/davKata-ReservasVuelos/issues/24)
+
+## 2 de diciembre de 2026 | Suite TDD preparada para el primer desarrollo
+
+Convertimos los casos de inactividad en pruebas ejecutables con umbrales simulados. Los casos especifican cómo comprobar la liberación, su aviso por SSE, la posibilidad de volver a bloquear y los conteos de ocupación. Agregamos las pruebas para los tres cambios de estado del vuelo en el navegador y la comprobación del plazo de diez minutos desde que se concede el bloqueo. Ejecutamos 18 casos con Node y 9 con Chromium. Los 27 quedaron en rojo por la aplicación pendiente y la suite quedó con cero pruebas `TODO`. El umbral y las acciones de inactividad de la aplicación se definirán antes de activar la liberación anticipada. [Plan TDD](specs/reservas-vuelos/plan-tdd.md) · [Tarea de liberación](https://github.com/festem200/davKata-ReservasVuelos/issues/27)
