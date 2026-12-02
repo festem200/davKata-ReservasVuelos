@@ -13,6 +13,8 @@ El 14 de diciembre, el responsable técnico y los dos desarrolladores acuerdan l
 
 Cada issue tiene casillas para sus criterios de aceptación. Se marcan después de verificarlos y el issue se cierra con los enlaces a la evidencia o a la pull request. El tablero conserva la responsabilidad, las fechas y el estado de cada historia. El código sigue el flujo `feature` → `integration` por pull request.
 
+Las subtareas de las cuatro historias distinguen los contratos que se deben cerrar, las pruebas que guían la implementación y la verificación de lo que verá el usuario. El [plan de TDD](specs/reservas-vuelos/plan-tdd.md) vincula las pruebas con sus criterios de aceptación. El trabajo de infraestructura lleva su propio desglose en la [especificación de IaC](iac.md).
+
 ## Pase simulado a producción
 
 El 17 de diciembre, el equipo valida el recorrido de los dos clientes en `laboratory`, registra los resultados de seguridad, carga y pruebas no funcionales del backend, y revisa cómo se recuperaría el servicio ante un fallo de despliegue.

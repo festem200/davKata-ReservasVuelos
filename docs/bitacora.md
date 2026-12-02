@@ -90,3 +90,7 @@ Creamos las cuatro historias de usuario en GitHub Issues con sus criterios de ac
 ## 2 de diciembre de 2026 | Wiki y verificación del tablero
 
 Publicamos en la Wiki una portada y dos guías para consultar los ejemplos de API y frontend y la planeación del pase a producción. Las versiones que se revisan junto al código siguen en `docs/`. Verificamos que GitHub Projects registra las cuatro historias y el checklist de salida en estado `Todo`. [Wiki](https://github.com/festem200/davKata-ReservasVuelos/wiki) · [Tablero](https://github.com/users/festem200/projects/2/views/1)
+
+## 2 de diciembre de 2026 | Especificación de IaC y desglose para TDD
+
+Separamos la responsabilidad de publicar la imagen de la aplicación de la responsabilidad de aprovisionar y actualizar AWS. La propuesta conecta ambos repositorios mediante el digest de la imagen y la evidencia de sus pruebas. Registramos 13 subtareas bajo las cuatro historias y cuatro bajo la tarea principal de IaC. La matriz de TDD convierte los 14 criterios en casos funcionales e identifica las decisiones que deben cerrarse antes de escribir las pruebas. [Especificación de IaC](iac.md) · [Plan TDD](specs/reservas-vuelos/plan-tdd.md) · [Trabajo de IaC](https://github.com/festem200/davKata-ReservasVuelos/issues/18)

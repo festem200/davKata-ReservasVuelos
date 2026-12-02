@@ -25,6 +25,8 @@ Los ambientes son `integration`, `laboratory` y `main`. Los avances se trabajan 
 - [Especificación técnica y plan de desarrollo](docs/specs/reservas-vuelos/plan.md)
 - [Arquitectura y decisiones técnicas](docs/architecture.md)
 - [Diseño de despliegue en AWS](docs/aws.md)
+- [Especificación de IaC para AWS](docs/iac.md)
+- [Plan de pruebas funcionales y TDD](docs/specs/reservas-vuelos/plan-tdd.md)
 - [Ejemplos de API y frontend](docs/ejemplos-integracion.md)
 - [Planeación simulada](docs/planeacion.md) y [tablero de GitHub Projects](https://github.com/users/festem200/projects/2)
 - [Wiki del proyecto](https://github.com/festem200/davKata-ReservasVuelos/wiki)
