@@ -112,3 +112,7 @@ Convertimos los casos de inactividad en pruebas ejecutables con umbrales simulad
 Definimos la primera entrega del panel como una vista para elegir un vuelo y consultar su ocupación. Usamos la organización general de DariExpress como referencia para ubicar navegación, encabezado, indicadores y lista. Documentamos los estados de la vista, los casos de prueba existentes y los que se agregarán antes de implementar el panel. Queda pendiente acordar cómo se obtiene la lista de vuelos.
 
 Mapeamos las responsabilidades de backend, frontend, integración y calidad en cuatro skills propuestas. Calidad revisa los criterios, las pruebas y el cambio antes de ejecutar la verificación correspondiente. Revisamos los enlaces del incremento y comprobamos que el cambio publicado es documental. [Especificación del panel](specs/reservas-vuelos/dashboard-hu-04.md) · [Mapa de skills](skills-desarrollo.md)
+
+## 2 de diciembre de 2026 | Elección de base de datos
+
+Documentamos por qué PostgreSQL encaja con el inventario de asientos, la confirmación de reservas en una transacción y el conteo de ocupación. Comparamos la opción relacional con DynamoDB y distinguimos el orden de recepción a cargo de la API de la escritura atómica a cargo de la base. [Decisión de arquitectura](architecture.md#por-qué-postgresql-para-las-reservas)
