@@ -27,19 +27,23 @@ El servidor cuenta los 10 minutos desde que acepta el inicio del pago. Cada camb
 
 La comprobación de disponibilidad y el registro del bloqueo deben resolverse como una sola operación. El servidor publica los cambios después de registrarlos y envía a las sesiones del vuelo el identificador del asiento y su nuevo estado. La liberación debe comprobar que corresponde al mismo bloqueo que la originó, de modo que una liberación atrasada conserve cualquier bloqueo posterior.
 
+## Prioridad de solicitudes
+
+El servidor registra el orden de recepción de las solicitudes de **Iniciar pago** que compiten por el mismo asiento del mismo vuelo. Si el asiento está disponible, la primera solicitud válida en ese orden obtiene el bloqueo. Mientras ese bloqueo esté vigente, la respuesta de la solicitud posterior indica que el asiento está bloqueado y permite que el cliente actualice el mapa de inmediato y pida al usuario que elija otro. El servidor también difunde el bloqueo a las demás sesiones en tiempo real.
+
 ## Primer incremento
 
 Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 
 1. Ambas sesiones seleccionan el mismo asiento y lo siguen viendo disponible.
-2. Las dos pulsan **Iniciar pago** al mismo tiempo. Una obtiene el bloqueo y las dos ven el asiento bloqueado sin recargar la página.
+2. Las dos pulsan **Iniciar pago** por el mismo asiento. Comprobar que continúa al pago la sesión cuya solicitud válida llegó primero al servidor. La otra recibe el aviso, ve el asiento bloqueado y puede elegir otro. Repetir con el orden de recepción invertido y verificar que cambia la sesión que obtiene el bloqueo. En ambos casos queda un solo bloqueo activo y el mapa se actualiza sin recargar la página.
 3. Sin confirmación, comprobar por separado la liberación a los 10 minutos y la liberación anticipada por inactividad, una vez definido su criterio. En ambos casos, las dos sesiones vuelven a ver el asiento disponible y una de ellas puede iniciar un nuevo pago.
 
 ## Decisiones de diseño pendientes
 
 - Seleccionar el patrón arquitectónico, el stack y la persistencia, y justificar la elección en [arquitectura](../../architecture.md).
 - Concretar el protocolo, las rutas y los formatos de la API y de las actualizaciones en tiempo real a partir del contrato preliminar.
-- Elegir el mecanismo que resolverá la concurrencia y permitirá aplicar de forma consistente el bloqueo, la liberación y la confirmación.
+- Elegir cómo registrar y respetar el orden de llegada al servidor, y cómo aplicar de forma consistente el bloqueo, la liberación y la confirmación.
 - Definir qué actividad cuenta y cuánto tiempo sin actividad libera el bloqueo antes del límite de 10 minutos. Precisar cómo se resuelve una confirmación que coincide con la liberación.
 
 ## Orden de desarrollo y verificación

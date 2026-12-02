@@ -10,7 +10,7 @@ Pendientes de elegir el patrón arquitectónico. El diagrama documentará el cli
 
 ## Concurrencia y estado en tiempo real
 
-La selección del asiento es provisional. Cuando dos sesiones intentan iniciar el pago del mismo asiento al mismo tiempo, el servidor acepta un solo bloqueo activo. El bloqueo se libera al cumplir 10 minutos o antes por inactividad si la reserva sigue pendiente. Una confirmación exitosa con el bloqueo vigente deja el asiento ocupado de forma permanente. Los clientes deben reflejar esos cambios en el mapa y en las métricas de ocupación.
+La selección del asiento es provisional. Cuando dos sesiones intentan iniciar el pago del mismo asiento disponible, el servidor acepta la primera solicitud válida según su orden de recepción. La otra sesión ve el asiento bloqueado y recibe un aviso para elegir otro. El bloqueo se libera al cumplir 10 minutos o antes por inactividad si la reserva sigue pendiente. Una confirmación exitosa con el bloqueo vigente deja el asiento ocupado de forma permanente. Los clientes deben reflejar esos cambios en el mapa y en las métricas de ocupación.
 
 ## Denegación de inventario y sustentación
 
@@ -25,6 +25,6 @@ En la demo, abrir el mismo vuelo en dos sesiones. Seleccionar el asiento en una 
 | Decisión | Aspecto que se debe justificar |
 | --- | --- |
 | Patrón arquitectónico y stack | Responsabilidades de cada módulo y alcance del prototipo. |
-| Persistencia y concurrencia | Cómo se resuelven las solicitudes simultáneas y las transiciones de estado. |
+| Persistencia y concurrencia | Cómo se respeta el orden de recepción de las solicitudes y se aplican las transiciones de estado. |
 | Comunicación en tiempo real | Cómo reciben y reflejan los clientes cada actualización. |
 | Liberación del bloqueo | Criterio de inactividad, detección de la liberación y difusión del cambio. |
