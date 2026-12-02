@@ -50,3 +50,7 @@ Acotamos la retención de asientos para atender el riesgo de denegación de inve
 Creamos las ramas `integration` y `laboratory` desde el estado publicado de `main`. La primera propuesta para el flujo de trabajo tomó como referencia las otras katas y se corrigió al recibir la aclaración sobre este proyecto.
 
 Los ambientes de esta kata son `integration`, `laboratory` y `main`, con todos los nombres en minúscula. La rama de trabajo se llama `feature`, y cada avance se publica en `integration` mediante una pull request desde esa rama. Registraremos aquí las entregas periódicas. El flujo de promoción a `laboratory` y `main` queda pendiente de definición. [Flujo de trabajo](../AGENTS.md)
+
+## 2 de diciembre de 2026 | Contrato del primer incremento
+
+Avanzamos de la especificación funcional al plan técnico. Redactamos el contrato preliminar para cargar y actualizar el mapa, iniciar el pago y liberar el asiento. El servidor debe resolver la comprobación de disponibilidad y el bloqueo como una sola operación, y publicar cada cambio después de registrarlo. Quedan pendientes el mecanismo de persistencia y concurrencia, el protocolo de tiempo real y la regla exacta de inactividad. [Contrato preliminar](specs/reservas-vuelos/plan.md#contrato-preliminar-del-primer-incremento)
