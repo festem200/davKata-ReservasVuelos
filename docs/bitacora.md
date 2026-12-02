@@ -13,7 +13,7 @@ Adoptamos **Spec-Driven Development (SDD)**, o desarrollo guiado por especificac
 - Revisamos las siete secciones de la prueba técnica *Sistema de Reservas de Vuelos en Tiempo Real*.
 - Creamos la estructura inicial de entrega con `backend/`, `frontend/`, `shared/`, `README.md` y los documentos obligatorios de arquitectura y uso de IA.
 - Documentamos las cuatro historias de usuario, sus escenarios de aceptación y los requisitos técnicos que guiarán la implementación.
-- Creamos el repositorio público para la entrega. [festem200/sistema-reservas-vuelos](https://github.com/festem200/sistema-reservas-vuelos)
+- Creamos el repositorio público para la entrega. [festem200/davKata-ReservasVuelos](https://github.com/festem200/davKata-ReservasVuelos)
 
 ### Verificaciones
 
@@ -32,3 +32,7 @@ Adoptamos **Spec-Driven Development (SDD)**, o desarrollo guiado por especificac
 - Definir el stack, el patrón arquitectónico y la persistencia.
 - Precisar el protocolo de tiempo real y la duración exacta del bloqueo temporal.
 - Implementar el prototipo y ejecutar los escenarios de aceptación.
+
+## 2 de diciembre de 2026 | Nombre del repositorio
+
+Renombramos `sistema-reservas-vuelos` a `davKata-ReservasVuelos` para seguir la convención de `davKata-CoreEcommerce` y `davKata-RastreoEnvios`. Actualizamos el remoto local `origin` y comprobamos que el repositorio conserva su historial y su visibilidad pública.
