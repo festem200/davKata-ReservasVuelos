@@ -82,3 +82,7 @@ Comparamos Serverless, Clean Architecture y monorepo con las decisiones de la ka
 ## 2 de diciembre de 2026 | Diseño de despliegue en AWS
 
 Revisamos el despliegue exitoso de `davKata-CoreEcommerce` como referencia. Propusimos una sola imagen para React y Express, ECR para almacenarla, ECS con Fargate para ejecutarla, un balanceador HTTPS y PostgreSQL en RDS. Para esta kata, el reemplazo de una tarea antes de iniciar la siguiente conserva un solo punto de recepción a costa de una interrupción durante las actualizaciones. Registramos las pruebas que deben verificar el orden de llegada, SSE y la reconexión en AWS. [Diseño de despliegue](aws.md)
+
+## 2 de diciembre de 2026 | Tablero y simulación de liderazgo
+
+Creamos las cuatro historias de usuario en GitHub Issues con sus criterios de aceptación y un checklist de salida a producción para el backend. La simulación distribuye dos historias por desarrollador, fija fechas de ejemplo y condiciona la salida a los resultados de `laboratory`. También redactamos ejemplos para explicar cómo interactúan la API y el mapa. [Planeación simulada](planeacion.md) · [Ejemplos de integración](ejemplos-integracion.md)
