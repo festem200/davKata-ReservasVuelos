@@ -2,6 +2,10 @@
 
 Registra por fecha las decisiones, los cambios realizados, las verificaciones y los pendientes de cada avance. Actualiza esta bitácora junto con la documentación o el código que cambie.
 
+## Preparación antes de implementar la aplicación
+
+Adoptamos SDD al inicio de la kata. Configuramos Spec Kit 1.4.7 con GitHub Copilot después de preparar las especificaciones y las pruebas en fase roja de TDD, antes de implementar la aplicación. [Registro de la configuración](#2-de-diciembre-de-2026--configuración-de-spec-kit-con-github-copilot) · [PR #42](https://github.com/festem200/davKata-ReservasVuelos/pull/42)
+
 ## 2 de diciembre de 2026 | Inicio del proyecto
 
 ### Primera decisión
