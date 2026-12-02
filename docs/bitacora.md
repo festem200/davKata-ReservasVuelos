@@ -70,3 +70,7 @@ Comparamos Angular y React para el alcance de la kata y elegimos React con TypeS
 ## 2 de diciembre de 2026 | Justificación del frontend para la sustentación
 
 Precisamos por qué elegimos React para el mapa de asientos. La pantalla recibe acciones locales, respuestas del inicio de pago y eventos de disponibilidad. `useReducer` permite expresar esos cambios como transiciones y probar cada una directamente. Documentamos el ejemplo del asiento 12A y la opción equivalente de Angular con signals para explicar la elección en la entrevista. [Decisión de frontend](architecture.md#decisión-de-frontend)
+
+## 2 de diciembre de 2026 | Justificación del monolito modular
+
+Documentamos por qué vuelos, reservas y actualizaciones se despliegan juntos con responsabilidades separadas. El caso del asiento 12A permite explicar cómo el módulo de reservas ordena las solicitudes, PostgreSQL registra el bloqueo y el módulo de actualizaciones lo comunica después de confirmarse la escritura. Distinguimos la arquitectura modular del despliegue con una sola instancia para el prototipo. [Justificación de arquitectura](architecture.md#por-qué-un-monolito-modular)
