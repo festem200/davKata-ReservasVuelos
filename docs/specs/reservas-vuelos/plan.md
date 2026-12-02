@@ -39,8 +39,16 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 2. Las dos pulsan **Iniciar pago** por el mismo asiento. Comprobar que continúa al pago la sesión cuya solicitud válida llegó primero al servidor. La otra recibe el aviso, ve el asiento bloqueado y puede elegir otro. Repetir con el orden de recepción invertido y verificar que cambia la sesión que obtiene el bloqueo. En ambos casos queda un solo bloqueo activo y el mapa se actualiza sin recargar la página.
 3. Sin confirmación, comprobar por separado la liberación a los 10 minutos y la liberación anticipada por inactividad, una vez definido su criterio. En ambos casos, las dos sesiones vuelven a ver el asiento disponible y una de ellas puede iniciar un nuevo pago.
 
+### Tareas del primer incremento
+
+- [ ] Preparar el modelo de un vuelo de prueba y sus asientos, con el estado y el vencimiento de cada bloqueo.
+- [ ] Implementar el inicio de pago y el orden de recepción por asiento según el diseño que se adopte. En la prueba, pausar el procesamiento de la primera solicitud tras registrar su llegada. Enviar la segunda y esperar a que quede registrada antes de reanudar. La primera debe obtener el bloqueo. Repetir invirtiendo las sesiones.
+- [ ] Conectar el mapa a los cambios en tiempo real y comprobar que ambas sesiones ven el bloqueo y la liberación sin recargar.
+- [ ] Incorporar la liberación por inactividad cuando estén definidos el umbral y las interacciones que cuentan como actividad.
+
 ## Decisiones de diseño pendientes
 
+- Revisar la [propuesta de concurrencia, persistencia y actualización en vivo](../../architecture.md#propuesta-para-el-primer-incremento) al elegir el stack del prototipo.
 - Seleccionar el patrón arquitectónico, el stack y la persistencia, y justificar la elección en [arquitectura](../../architecture.md).
 - Concretar el protocolo, las rutas y los formatos de la API y de las actualizaciones en tiempo real a partir del contrato preliminar.
 - Elegir cómo registrar y respetar el orden de llegada al servidor, y cómo aplicar de forma consistente el bloqueo, la liberación y la confirmación.

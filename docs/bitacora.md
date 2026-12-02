@@ -58,3 +58,7 @@ Avanzamos de la especificación funcional al plan técnico. Redactamos el contra
 ## 2 de diciembre de 2026 | Prioridad por orden de llegada
 
 Si dos solicitudes intentan iniciar el pago por el mismo asiento disponible, la primera solicitud válida según el orden de recepción del servidor obtiene el bloqueo. La otra sesión ve el asiento bloqueado y recibe un aviso para elegir otro. La selección en el mapa sigue siendo provisional. Añadimos al plan una prueba con dos sesiones que invierte el orden de recepción para verificar la prioridad. Queda pendiente elegir cómo registrar y respetar ese orden en la implementación. [Prioridad de solicitudes](specs/reservas-vuelos/plan.md#prioridad-de-solicitudes)
+
+## 2 de diciembre de 2026 | Propuesta técnica para el primer incremento
+
+Propusimos un solo servidor que procese las solicitudes por orden de llegada para cada asiento, PostgreSQL para registrar el bloqueo y SSE para enviar los cambios al mapa. Desglosamos el primer incremento en el modelo de asientos, el inicio de pago, las actualizaciones en vivo y la liberación por inactividad. Añadimos una pausa controlada a la prueba de concurrencia para comprobar la prioridad por llegada. [Propuesta técnica](architecture.md#propuesta-para-el-primer-incremento) · [Tareas](specs/reservas-vuelos/plan.md#tareas-del-primer-incremento)
