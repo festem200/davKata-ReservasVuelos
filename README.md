@@ -17,7 +17,7 @@ El proyecto está en etapa de especificación. Las instrucciones de instalación
 
 ## Flujo de ramas
 
-Los cambios parten de `integration` en una rama `feat/*` y vuelven a `integration` por pull request. La promoción continúa por `laboratory` y luego `main`, también por pull request. [Instrucciones de contribución](AGENTS.md)
+Los ambientes son `integration`, `laboratory` y `main`. Los avances se trabajan en la rama `feature` y se publican en `integration` por pull request. [Instrucciones de contribución](AGENTS.md)
 
 ## Documentación
 
