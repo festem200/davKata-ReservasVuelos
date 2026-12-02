@@ -2,7 +2,13 @@
 
 ## Decisión de frontend
 
-Elegimos **React con TypeScript y Vite** para la kata. La primera entrega necesita una aplicación de navegador con un flujo acotado de búsqueda, mapa, pago y ocupación. React permite separar esas vistas en componentes y Vite ofrece una plantilla de cliente con TypeScript. Angular también cubre el caso y aporta herramientas propias para formularios, navegación e inyección de dependencias. Para este prototipo priorizamos un cliente que consume la API y el flujo de eventos definido por el servidor. [React](https://react.dev/learn/build-a-react-app-from-scratch) · [Vite](https://vite.dev/guide/) · [Angular](https://angular.dev/overview)
+Elegimos **React con TypeScript y Vite** porque vamos a modelar el mapa de asientos con transiciones de estado explícitas y fáciles de probar. La pantalla debe responder al clic del usuario, a la respuesta del inicio de pago y a los eventos de disponibilidad, que pueden llegar casi al mismo tiempo.
+
+Por ejemplo, al elegir el asiento **12A**, la pantalla marca la selección local y el mapa sigue mostrando el asiento disponible. Si el servidor avisa que otro pasajero lo bloqueó, el mapa debe mostrarlo bloqueado aunque en esa sesión se hubiera seleccionado antes. La disponibilidad la decide el servidor. El frontend refleja el resultado y permite escoger otro asiento.
+
+En React usaremos `useReducer` para reunir los cambios del mapa en una función. Esa función toma el estado actual y una acción, y devuelve el nuevo estado. Podemos probarla directamente con un asiento inicialmente disponible, una selección local y un evento de bloqueo, y verificar qué se mostrará en cada paso sin montar el navegador. [React · `useReducer`](https://react.dev/reference/react/useReducer)
+
+Angular también admite este diseño con `signal` y `computed`, y permite probar una función de transición por separado. Para este mapa preferimos la API de `useReducer` porque expone el modelo de acciones y transiciones directamente en el componente que controla el flujo. Ese es el criterio de la elección para esta kata. Vite aporta la plantilla de React con TypeScript para iniciar el cliente. [Angular · Signals](https://angular.dev/guide/signals) · [Vite](https://vite.dev/guide/)
 
 ## Arquitectura del prototipo
 

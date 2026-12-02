@@ -66,3 +66,7 @@ Propusimos un solo servidor que procese las solicitudes por orden de llegada par
 ## 2 de diciembre de 2026 | Frontend, arquitectura y TDD
 
 Comparamos Angular y React para el alcance de la kata y elegimos React con TypeScript y Vite. Documentamos la arquitectura base del backend como monolito modular con Express, PostgreSQL y SSE, junto con el diagrama y las responsabilidades de cada módulo. Adoptamos TDD para convertir los criterios de aceptación de SDD en pruebas antes de implementar cada comportamiento. Quedan por cerrar el modelo de datos, los contratos HTTP y SSE y el criterio de inactividad. [Arquitectura](architecture.md) · [Estrategia de TDD](specs/reservas-vuelos/plan.md#desarrollo-guiado-por-pruebas)
+
+## 2 de diciembre de 2026 | Justificación del frontend para la sustentación
+
+Precisamos por qué elegimos React para el mapa de asientos. La pantalla recibe acciones locales, respuestas del inicio de pago y eventos de disponibilidad. `useReducer` permite expresar esos cambios como transiciones y probar cada una directamente. Documentamos el ejemplo del asiento 12A y la opción equivalente de Angular con signals para explicar la elección en la entrevista. [Decisión de frontend](architecture.md#decisión-de-frontend)
