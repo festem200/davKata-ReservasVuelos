@@ -78,3 +78,7 @@ Documentamos por qué vuelos, reservas y actualizaciones se despliegan juntos co
 ## 2 de diciembre de 2026 | Despliegue, dependencias y repositorio
 
 Comparamos Serverless, Clean Architecture y monorepo con las decisiones de la kata. Conservamos la instancia única de Express para ordenar solicitudes y entregar actualizaciones por SSE. Aplicaremos el principio de separar las reglas de reservas de los detalles técnicos para facilitar TDD. La estructura Git ya reúne frontend, backend y el espacio compartido en un monorepo. [Comparación de arquitectura](architecture.md#serverless-clean-architecture-y-monorepo)
+
+## 2 de diciembre de 2026 | Diseño de despliegue en AWS
+
+Revisamos el despliegue exitoso de `davKata-CoreEcommerce` como referencia. Propusimos una sola imagen para React y Express, ECR para almacenarla, ECS con Fargate para ejecutarla, un balanceador HTTPS y PostgreSQL en RDS. Para esta kata, el reemplazo de una tarea antes de iniciar la siguiente conserva un solo punto de recepción a costa de una interrupción durante las actualizaciones. Registramos las pruebas que deben verificar el orden de llegada, SSE y la reconexión en AWS. [Diseño de despliegue](aws.md)

@@ -75,3 +75,4 @@ Aplicaremos **TDD** a los criterios de aceptación que salgan de SDD. Para cada 
 - [ ] Implementar la búsqueda y comprobar los cambios de estado del vuelo con la lista abierta (HU-01).
 - [ ] Implementar la vista de ocupación y comprobar los tres cambios de estado con dos sesiones abiertas (HU-04).
 - [ ] Verificar la instalación y ejecución local, completar la documentación obligatoria y revisar la lista de entrega de la sección 7 del enunciado.
+- [ ] Publicar la demo completa en AWS y comprobar con dos sesiones el bloqueo, la actualización SSE y la reconexión durante un reemplazo de la tarea. [Diseño y verificación del despliegue](../../aws.md#verificación-en-aws)

@@ -24,5 +24,6 @@ Los ambientes son `integration`, `laboratory` y `main`. Los avances se trabajan 
 - [Especificación funcional](docs/specs/reservas-vuelos/spec.md)
 - [Especificación técnica y plan de desarrollo](docs/specs/reservas-vuelos/plan.md)
 - [Arquitectura y decisiones técnicas](docs/architecture.md)
+- [Diseño de despliegue en AWS](docs/aws.md)
 - [Uso de inteligencia artificial](docs/ia.md)
 - [Bitácora del proyecto](docs/bitacora.md)
