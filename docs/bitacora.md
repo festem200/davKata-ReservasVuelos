@@ -279,3 +279,5 @@ Chromium verificó ambos tipos de viaje en ocho anchos de 320 a 1920 píxeles, s
 ## 2 de diciembre de 2026 | Diagnóstico inicial de despliegue
 
 Revisamos el estado de integración, el stack, las migraciones y la configuración. Pasaron instalación, tipos y compilación del frontend. Confirmamos acceso administrativo a GitHub, acceso Owner al proyecto GCP y facturación habilitada. Quedan por acordar región, presupuesto, cuotas y arquitectura de comunicación entre frontend y API. [Diagnóstico](diagnostico-despliegue.md) · [Plan](https://github.com/festem200/davKata-ReservasVuelos/wiki/Plan-de-implementacion)
+
+El ambiente se utilizará durante una jornada. Santiago queda como candidata provisional sujeta a medición de latencia desde Colombia. Se añadió la necesidad de definir responsable, hora de retirada y conservación de evidencia antes de crear recursos. [Diagnóstico](diagnostico-despliegue.md#duración-y-retirada)
