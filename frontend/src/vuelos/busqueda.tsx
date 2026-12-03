@@ -23,6 +23,9 @@ export function Busqueda() {
 function BusquedaPorCodigo() {
   const [lectura, fijarLectura] = useState<string | null>(null);
   const vuelos = useEstadoEnVivo<Vuelo[]>(lectura ? '/api/vuelos/eventos' : null, 'vuelo.actualizado', lectura);
+  const errorOrigen = vuelos.campos?.includes('origen');
+  const errorDestino = vuelos.campos?.includes('destino');
+  const errorFecha = vuelos.campos?.includes('fecha');
 
   function buscar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -41,10 +44,14 @@ function BusquedaPorCodigo() {
     <section className="panel busqueda">
       <h1>Buscar vuelos</h1>
       <form className="formulario filtros" onSubmit={buscar}>
-        <label><EtiquetaCampo icono="ubicacion">Origen</EtiquetaCampo><input name="origen" placeholder="BOG" pattern="[a-zA-Z]{3}" maxLength={3} required /></label>
-        <label><EtiquetaCampo icono="ubicacion">Destino</EtiquetaCampo><input name="destino" placeholder="MDE" pattern="[a-zA-Z]{3}" maxLength={3} required /></label>
+        <label><EtiquetaCampo id="filtro-origen" icono="ubicacion">Origen</EtiquetaCampo><input name="origen" placeholder="BOG" pattern="[a-zA-Z]{3}" maxLength={3} required aria-labelledby="filtro-origen"
+          aria-invalid={errorOrigen || undefined} aria-describedby={errorOrigen ? 'error-origen' : undefined} />
+          {errorOrigen && <small className="error-campo" id="error-origen">Elige un aeropuerto de origen válido.</small>}</label>
+        <label><EtiquetaCampo id="filtro-destino" icono="ubicacion">Destino</EtiquetaCampo><input name="destino" placeholder="MDE" pattern="[a-zA-Z]{3}" maxLength={3} required aria-labelledby="filtro-destino"
+          aria-invalid={errorDestino || undefined} aria-describedby={errorDestino ? 'error-destino' : undefined} />
+          {errorDestino && <small className="error-campo" id="error-destino">Elige un aeropuerto de destino válido.</small>}</label>
         <label><EtiquetaCampo icono="calendario">Fecha</EtiquetaCampo><input type="date" name="fecha" required aria-describedby="calendario-origen"
-          aria-invalid={vuelos.codigo === 'FECHA_PASADA' || undefined} /></label>
+          aria-invalid={errorFecha || undefined} /></label>
         <button className="principal" type="submit"><Icono nombre="buscar" />Buscar vuelos</button>
       </form>
       <p className="ayuda" id="calendario-origen">La fecha corresponde a la zona horaria del aeropuerto de origen.</p>

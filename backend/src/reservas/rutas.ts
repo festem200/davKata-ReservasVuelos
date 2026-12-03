@@ -48,6 +48,9 @@ export function montarReservas(
   api.put('/itinerarios/:id/pasajeros', exigirEscritura, datosViaje, async (req, res) => {
     res.json(await itinerarios.guardarPasajeros(idDeBloqueo(req.params.id), res.locals.sesion, req.body?.pasajeros));
   });
+  api.post('/itinerarios/:id/reanudar', exigirEscritura, exigirSinCuerpo, async (req, res) => {
+    res.json(await itinerarios.reanudar(idDeBloqueo(req.params.id), res.locals.sesion));
+  });
   api.post('/itinerarios/:id/bloqueos', exigirEscritura, datosViaje, async (req, res) => {
     res.status(201).json(await conjuntos.iniciar(idDeBloqueo(req.params.id), res.locals.sesion, validarAsignaciones(req.body?.asignaciones)));
   });

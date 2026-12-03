@@ -159,6 +159,27 @@ test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos bolet
   }
 });
 
+test('el bloqueo vencido permite volver a la cabina del viaje con sus pasajeros', async ({ browser }) => {
+  const entorno = await crearEscenario({ nacional: true, inactividadMaximaMs: 180_000 });
+  const contexto = await browser.newContext(entorno.opcionesNavegador('A'));
+  try {
+    const ruta = await prepararViaje(entorno);
+    expect((await operarViaje(entorno, 'A', ruta + '/bloqueos', 'POST', { asignaciones })).estado).toBe(201);
+    entorno.avanzar(180_000);
+    const pagina = await contexto.newPage();
+    await pagina.goto(entorno.url + '/viaje' + ruta + '/pago');
+    await pagina.getByRole('button', { name: 'Volver a elegir asientos', exact: true }).click();
+    await expect(pagina).toHaveURL(/\/viaje\/[0-9a-f-]+\?paso=asientos$/);
+    expect(new URL(pagina.url()).pathname).not.toBe('/viaje' + ruta);
+    await expect(pagina.getByRole('button', { name: /Pasajero 2/ })).toBeVisible();
+    await expect(pagina.getByRole('button', { name: '12A disponible', exact: true })).toBeVisible();
+    await expect(pagina.getByRole('button', { name: 'Iniciar pago', exact: true })).toBeDisabled();
+  } finally {
+    await contexto.close();
+    await entorno.cerrar();
+  }
+});
+
 test('el comprobante muestra horarios, importe por pasajero y respeta movimiento reducido', async ({ browser }) => {
   const entorno = await crearEscenario({ nacional: true });
   const contexto = await browser.newContext({ ...entorno.opcionesNavegador('A'), reducedMotion: 'reduce', viewport: { width: 375, height: 850 } });

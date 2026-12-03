@@ -10,7 +10,8 @@ import { TarjetaTrayecto } from './tarjeta-trayecto.tsx';
 export function Itinerario({ id }: { id: string }) {
   const [borrador, fijarBorrador] = useState<Borrador>();
   const [error, fijarError] = useState<string>();
-  const [paso, fijarPaso] = useState<'pasajeros' | 'asientos'>('pasajeros');
+  const [paso, fijarPaso] = useState<'pasajeros' | 'asientos'>(() =>
+    new URLSearchParams(window.location.search).get('paso') === 'asientos' ? 'asientos' : 'pasajeros');
   const [asignaciones, fijarAsignaciones] = useState<Asignacion[]>([]);
   const [aeropuertos, fijarAeropuertos] = useState<Aeropuerto[]>([]);
   const [editor, fijarEditor] = useState<{ catalogo: Aeropuerto[]; tramo?: 'ida' | 'regreso' }>();
@@ -30,7 +31,8 @@ export function Itinerario({ id }: { id: string }) {
   if (borrador.estado === 'bloqueado' || borrador.estado === 'confirmado') {
     return <a className="enlace-accion" href={'/viaje/' + id + '/pago'}><Icono nombre={borrador.estado === 'confirmado' ? 'boleto' : 'tarjeta'} />{borrador.estado === 'confirmado' ? 'Consultar boletos' : 'Retomar pago'}</a>;
   }
-  if (borrador.estado === 'vencido') return <p>El viaje venció. <a href="/">Busca otro vuelo</a>.</p>;
+  if (borrador.estado === 'vencido') return <p>El bloqueo de asientos venció. <a href={'/viaje/' + id + '/pago'}>Recuperar mi viaje</a>.</p>;
+  const mostrarCabina = paso === 'asientos' && borrador.pasajeros.length === borrador.cantidadPasajeros;
   const ciudades = new Map(aeropuertos.map((aeropuerto) => [aeropuerto.codigo, aeropuerto.ciudadServida]));
 
   function abrirEditor(tramo?: 'ida' | 'regreso') {
@@ -59,9 +61,9 @@ export function Itinerario({ id }: { id: string }) {
   return <>
     {editor && <PortadaNacional aeropuertos={editor.catalogo} editar={borrador} provisionales={asignaciones}
       alActualizar={actualizar} cancelar={cerrarEditor} tramoInicial={editor.tramo} />}
-    <section hidden={Boolean(editor)} className={paso === 'asientos' ? 'panel viaje viaje-cabina' : 'panel viaje'}>
+    <section hidden={Boolean(editor)} className={mostrarCabina ? 'panel viaje viaje-cabina' : 'panel viaje'}>
       {aviso && <p role="status">{aviso}</p>}
-      {paso === 'pasajeros' ? <>
+      {!mostrarCabina ? <>
         <h1>Pasajeros</h1>
         <section className="viaje-elegido" aria-labelledby="titulo-vuelos-elegidos">
           <h2 id="titulo-vuelos-elegidos" ref={tituloResumen} tabIndex={-1}><Icono nombre="avion" />Vuelos elegidos</h2>

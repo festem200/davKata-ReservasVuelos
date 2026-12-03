@@ -5,6 +5,7 @@
     "entidad": "Aeronáutica Civil de Colombia",
     "licencia": "CC BY-SA 4.0",
     "fechaConsulta": "2026-12-02",
+    "periodoHistorico": { "desde": "2024-01", "hasta": "2024-12" },
     "seleccion": "Pares de aeropuertos colombianos tomados como referencia histórica. La oferta de demostración incluye salidas simuladas en ambos sentidos.",
     "simulados": [
       "fechas",

@@ -77,6 +77,31 @@ for (const nuevoEstado of ['retrasado', 'cancelado', 'agotado']) {
   });
 }
 
+test('un origen desconocido señala el campo que se debe corregir', async ({ escenario, sesiones }) => {
+  const pagina = sesiones.comprador;
+  await abrirPagina(pagina, escenario, '/');
+  const origen = pagina.getByLabel('Origen', { exact: true });
+  await origen.fill('ZZZ');
+  await pagina.getByLabel('Destino', { exact: true }).fill('MDE');
+  await pagina.getByLabel('Fecha', { exact: true }).fill('2026-12-18');
+  await pagina.getByRole('button', { name: 'Buscar vuelos' }).click();
+  await expect(origen).toHaveAttribute('aria-invalid', 'true', { timeout: 2000 });
+  await expect(origen).toHaveAccessibleDescription(/origen/i);
+});
+
+test('el mapa avisa cuando pierde por SSE la plaza elegida', async ({ escenario, sesiones }) => {
+  const pagina = sesiones.comprador;
+  await abrirPagina(pagina, escenario, '/vuelos/V001');
+  const sinRecargas = vigilarRecargas(pagina);
+  await asiento12A(pagina).click();
+  await obtenerBloqueo(escenario, 'B');
+  await expect(estadoDe12A(pagina)).toHaveText('bloqueado');
+  await expect(pagina.getByRole('alert')).toContainText('Elige otro', { timeout: 2000 });
+  await pagina.getByTestId('asiento-12B').click();
+  await expect(pagina.getByRole('button', { name: 'Iniciar pago' })).toBeEnabled();
+  sinRecargas();
+});
+
 test('HU-02.1 seleccionar 12A no cambia la disponibilidad para la otra sesión', async ({ escenario, sesiones }) => {
   const { comprador, observador } = sesiones;
   await abrirPagina(comprador, escenario, '/vuelos/V001');
@@ -130,6 +155,65 @@ test.describe('Liberación anticipada', () => {
   test('HU-02.5 el mapa vuelve a habilitar 12A al cumplirse el umbral simulado', async ({ escenario, sesiones }) => {
     await comprobarLiberacionDelMapa(escenario, sesiones.observador, umbralInactividadDePrueba);
   });
+});
+
+test.describe('Plazos reales del bloqueo en dos sesiones', () => {
+  test.use({ inactividadMaximaMs: 180_000 });
+  for (const conEdiciones of [false, true]) {
+    test(conEdiciones ? 'ambos mapas liberan a los diez minutos con ediciones' : 'ambos mapas liberan a los tres minutos sin edición',
+      async ({ escenario, sesiones }) => {
+        const mapas = [sesiones.comprador, sesiones.observador];
+        await Promise.all(mapas.map((pagina) => abrirPagina(pagina, escenario, '/vuelos/V001')));
+        const sinRecargas = mapas.map(vigilarRecargas);
+        const bloqueoId = await obtenerBloqueo(escenario, 'A');
+        await Promise.all(mapas.map((pagina) => expect(estadoDe12A(pagina)).toHaveText('bloqueado')));
+        if (conEdiciones) {
+          const pago = await sesiones.comprador.context().newPage();
+          await abrirPagina(pago, escenario, '/pago/' + bloqueoId);
+          for (let indice = 1; indice <= 4; indice += 1) {
+            escenario.avanzar(120_000);
+            const actividad = pago.waitForResponse((respuesta) => respuesta.url().endsWith('/actividad'));
+            await pago.getByLabel('Nombre del titular', { exact: true }).fill('Nombre de prueba ' + indice);
+            expect((await actividad).status()).toBe(200);
+          }
+          escenario.avanzar(119_999);
+        } else escenario.avanzar(179_999);
+        await escenario.procesarVencimientos();
+        await Promise.all(mapas.map((pagina) => expect(estadoDe12A(pagina)).toHaveText('bloqueado')));
+        escenario.avanzar(1);
+        await escenario.procesarVencimientos();
+        await Promise.all(mapas.map((pagina) => expect(estadoDe12A(pagina)).toHaveText('disponible')));
+        sinRecargas.forEach((verificar) => verificar());
+      });
+  }
+});
+
+test('Chromium usa el día del origen aunque el navegador esté en el día siguiente', async ({ browser }) => {
+  const salida = '2026-12-19T03:00:00Z';
+  const escenario = await crearEscenario({ modificarDatos: (datos) => {
+    datos.vuelos.push({ ...datos.vuelos[0], id: 'V-NOCHE', salida, llegada: '2026-12-19T04:00:00Z' });
+    datos.asientos.push({ vueloId: 'V-NOCHE', asientoId: '12A' });
+  } });
+  const contexto = await browser.newContext({ timezoneId: 'Asia/Tokyo' });
+  try {
+    escenario.avanzar(Date.parse('2026-12-19T00:30:00Z') - fechaInicial);
+    const pagina = await contexto.newPage();
+    await abrirPagina(pagina, escenario, '/');
+    await pagina.getByLabel('Origen', { exact: true }).fill('BOG');
+    await pagina.getByLabel('Destino', { exact: true }).fill('MDE');
+    const fecha = pagina.getByLabel('Fecha', { exact: true });
+    const buscar = pagina.getByRole('button', { name: 'Buscar vuelos' });
+    await fecha.fill('2026-12-17');
+    await buscar.click();
+    await expect(fecha).toHaveAttribute('aria-invalid', 'true');
+    await fecha.fill('2026-12-18');
+    await buscar.click();
+    await expect(pagina.getByRole('link', { name: 'Elegir vuelo V-NOCHE' })).toBeVisible();
+    await expect(pagina.getByRole('link', { name: 'Elegir vuelo V001' })).toHaveCount(0);
+  } finally {
+    await contexto.close();
+    await escenario.cerrar();
+  }
 });
 
 test('HU-03.2 la otra sesión ve 12A ocupado y deja de poder seleccionarlo', async ({ escenario, sesiones }) => {

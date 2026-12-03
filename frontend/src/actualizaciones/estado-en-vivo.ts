@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 
-type Estado<T> = { datos: T | null; sinConexion: boolean; error: string | null; codigo?: string };
+type Estado<T> = { datos: T | null; sinConexion: boolean; error: string | null; codigo?: string; campos?: string[] };
 const inicial: Estado<never> = { datos: null, sinConexion: false, error: null };
 
 export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura: string | null, sesion?: string) {
@@ -45,7 +45,8 @@ export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura
             if (controlador.signal.aborted || pendiente) continue;
             const codigo = error instanceof ProblemaApi ? error.datos.codigo : undefined;
             if (codigo === 'ADMIN_REQUERIDO') { sesionTerminada(error); return; }
-            guardar({ lectura: ruta, estado: { datos, sinConexion, error: mensajeDeError(error), codigo } });
+            const campos = error instanceof ProblemaApi ? error.datos.campos : undefined;
+            guardar({ lectura: ruta, estado: { datos, sinConexion, error: mensajeDeError(error), codigo, campos } });
           }
         }
       } finally {

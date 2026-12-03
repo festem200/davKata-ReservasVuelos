@@ -7,9 +7,9 @@ import type { Reloj } from '../infra/reloj.ts';
 import { capacidadDisponibleSql, datosVueloSql, vueloPublico } from '../vuelos/busqueda.ts';
 import type { FilaVuelo } from '../vuelos/busqueda.ts';
 
-type Itinerario = SeleccionViaje & { id: string; estado: Borrador['estado']; actualizadoEn: Date };
+type Itinerario = SeleccionViaje & { id: string; estado: Borrador['estado']; actualizadoEn: Date; reanudadoEnId: string | null };
 const datos = `id, tipo, ida_id AS "idaId", regreso_id AS "regresoId",
-  cantidad_pasajeros AS "cantidadPasajeros", estado, actualizado_en AS "actualizadoEn"`;
+  cantidad_pasajeros AS "cantidadPasajeros", estado, actualizado_en AS "actualizadoEn", reanudado_en_id AS "reanudadoEnId"`;
 export const plazoBorradorMs = 24 * 60 * 60 * 1000;
 const buscable = new Set(['programado', 'retrasado']);
 
@@ -64,7 +64,8 @@ export async function leerItinerario(cliente: Pool | PoolClient, id: string, ses
   const { rows: [viaje] } = await cliente.query<Itinerario>(`
     SELECT ${datos} FROM itinerarios WHERE id=$1 AND sesion_titular_id=$2 ${bloquear ? 'FOR UPDATE' : ''}
   `, [id, sesion]);
-  if (!viaje || (viaje.estado === 'borrador' && viaje.actualizadoEn.getTime() + plazoBorradorMs <= instante)) {
+  if (!viaje || ((viaje.estado === 'borrador' || viaje.estado === 'vencido') &&
+      viaje.actualizadoEn.getTime() + plazoBorradorMs <= instante)) {
     throw new ErrorPublico('RECURSO_NO_ENCONTRADO');
   }
   return viaje;
@@ -80,7 +81,7 @@ export async function publicarItinerario(cliente: Pool | PoolClient, viaje: Itin
       correo_demo AS "correoDemo", telefono_demo AS "telefonoDemo"
     FROM pasajeros WHERE itinerario_id=$1 ORDER BY orden
   `, [viaje.id]);
-  const { actualizadoEn: _privado, ...publico } = viaje;
+  const { actualizadoEn: _privado, reanudadoEnId: _reanudacion, ...publico } = viaje;
   return { ...publico, tramos: vuelos.map(vueloPublico), pasajeros };
 }
 
@@ -102,17 +103,22 @@ async function validarTramos(cliente: PoolClient, viaje: SeleccionViaje, instant
   if (rows.some(({ capacidad }) => viaje.cantidadPasajeros > capacidad)) invalido('cantidadPasajeros');
 }
 
-export function servicioItinerario(pool: Pool, ahora: Reloj) {
+async function crearBorrador(cliente: PoolClient, sesion: string, seleccion: SeleccionViaje, instante: number) {
+  const { rows: [viaje] } = await cliente.query<Itinerario>(`
+    INSERT INTO itinerarios (id, sesion_titular_id, tipo, ida_id, regreso_id, cantidad_pasajeros, actualizado_en)
+    VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING ${datos}
+  `, [randomUUID(), sesion, seleccion.tipo, seleccion.idaId, seleccion.regresoId,
+    seleccion.cantidadPasajeros, new Date(instante)]);
+  return viaje;
+}
+
+export function servicioItinerario(pool: Pool, ahora: Reloj, liberarGrupo: (id: string) => Promise<void>) {
   return {
     async crear(sesion: string, seleccion: SeleccionViaje) {
       return enTransaccion(pool, async (cliente) => {
         const instante = ahora();
         await validarTramos(cliente, seleccion, instante);
-        const { rows: [viaje] } = await cliente.query<Itinerario>(`
-          INSERT INTO itinerarios (id, sesion_titular_id, tipo, ida_id, regreso_id, cantidad_pasajeros, actualizado_en)
-          VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING ${datos}
-        `, [randomUUID(), sesion, seleccion.tipo, seleccion.idaId, seleccion.regresoId,
-          seleccion.cantidadPasajeros, new Date(instante)]);
+        const viaje = await crearBorrador(cliente, sesion, seleccion, instante);
         return publicarItinerario(cliente, viaje);
       });
     },
@@ -120,6 +126,35 @@ export function servicioItinerario(pool: Pool, ahora: Reloj) {
       return enTransaccion(pool, async (cliente) => publicarItinerario(
         cliente, await leerItinerario(cliente, id, sesion, ahora(), true),
       ));
+    },
+    async reanudar(id: string, sesion: string) {
+      const previo = await leerItinerario(pool, id, sesion, ahora());
+      if (previo.estado === 'bloqueado') {
+        const { rows: [grupo] } = await pool.query<{ id: string }>(
+          "SELECT id FROM conjuntos_bloqueo WHERE itinerario_id=$1 AND estado='activo'", [id]);
+        if (grupo) await liberarGrupo(grupo.id);
+      }
+      return enTransaccion(pool, async (cliente) => {
+        const viaje = await leerItinerario(cliente, id, sesion, ahora(), true);
+        if (viaje.estado !== 'vencido') throw new ErrorPublico('BLOQUEO_NO_VIGENTE');
+        const instante = ahora();
+        if (viaje.reanudadoEnId) {
+          return publicarItinerario(cliente, await leerItinerario(cliente, viaje.reanudadoEnId, sesion, instante, true));
+        }
+        await validarTramos(cliente, viaje, instante).catch((error: unknown) => {
+          if (error instanceof ErrorPublico && error.codigo === 'ENTRADA_INVALIDA') throw new ErrorPublico('VUELO_NO_ELEGIBLE');
+          throw error;
+        });
+        const borrador = await crearBorrador(cliente, sesion, viaje, instante);
+        await cliente.query(`
+          INSERT INTO pasajeros (itinerario_id,orden,nombre,apellidos,documento_demo,correo_demo,telefono_demo)
+          SELECT $2,orden,nombre,apellidos,documento_demo,correo_demo,telefono_demo
+          FROM pasajeros WHERE itinerario_id=$1
+        `, [id, borrador.id]);
+        await cliente.query('DELETE FROM pasajeros WHERE itinerario_id=$1', [id]);
+        await cliente.query('UPDATE itinerarios SET reanudado_en_id=$2 WHERE id=$1', [id, borrador.id]);
+        return publicarItinerario(cliente, borrador);
+      });
     },
     async actualizar(id: string, sesion: string, cambios: Record<string, unknown> | undefined, asignaciones: Asignacion[]) {
       return enTransaccion(pool, async (cliente) => {

@@ -4,7 +4,7 @@ import type { Asignacion, ResumenViaje } from '../../../shared/contratos.ts';
 import { ErrorPublico, identificador } from '../http/errores.ts';
 import { enTransaccion } from '../infra/postgres.ts';
 import type { Reloj } from '../infra/reloj.ts';
-import { exigirSalidaElegible } from '../vuelos/elegibilidad.ts';
+import { exigirVueloReservable } from '../vuelos/elegibilidad.ts';
 import type { crearAdmision } from './cola.ts';
 import { tomarMiembros } from './expiracion-conjunto.ts';
 import { leerItinerario, publicarItinerario } from './itinerario.ts';
@@ -57,10 +57,7 @@ export async function comprobarVuelos(cliente: PoolClient, viaje: Viaje, ahora: 
   `, [tramos]);
   await verificar?.();
   const instante = ahora();
-  for (const vuelo of vuelos) {
-    exigirSalidaElegible(vuelo.salida, instante);
-    if (vuelo.estado !== 'programado' && vuelo.estado !== 'retrasado') throw new ErrorPublico('VUELO_NO_ELEGIBLE');
-  }
+  for (const vuelo of vuelos) exigirVueloReservable(vuelo, instante);
   return instante;
 }
 
