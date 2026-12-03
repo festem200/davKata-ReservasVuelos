@@ -66,3 +66,5 @@ La [especificación del panel de HU-04](dashboard-hu-04.md#cobertura-tdd) detall
 4. Verificar el flujo ensamblado con dos sesiones de navegador. Vincular la prueba y su resultado al issue correspondiente antes de marcar el criterio de aceptación.
 
 Las pruebas del módulo validarán las reglas de dominio aisladas. Las pruebas de la API cubrirán las transacciones con PostgreSQL, y las pruebas de navegador verificarán lo que ven ambas sesiones. La validación en AWS se incorpora al [plan de infraestructura](../../iac.md) y al [checklist de salida](https://github.com/festem200/davKata-ReservasVuelos/issues/15).
+
+La revisión de [seguridad](../../seguridad.md) define la evidencia de titularidad, vencimiento y concurrencia para HU-02, y las comprobaciones de disponibilidad y recuperación en `laboratory`.
