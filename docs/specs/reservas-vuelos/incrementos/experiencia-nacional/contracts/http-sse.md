@@ -28,7 +28,7 @@ público, sin identidad de otra persona.
 | `POST /api/itinerarios` | Recibe tipo, ida, regreso opcional y cantidad. Devuelve ID y detalle del borrador propio tras validar tramos. |
 | `GET /api/itinerarios/:id` | Estado del borrador propio, tramos y avances recuperables. Las respuestas de errores no exponen datos del pasajero. |
 | `PATCH /api/itinerarios/:id` | Cambia tramos o cantidad en un borrador editable, conserva los datos compatibles e identifica las asignaciones provisionales invalidadas si el cliente las envía. Con un bloqueo vigente, responde con el contexto de pago para retomar o dejar que el bloqueo expire. |
-| `PUT /api/itinerarios/:id/pasajeros` | Registra los pasajeros ficticios del titular. Valida cantidad y campos, con errores señalados por ordinal y campo. |
+| `PUT /api/itinerarios/:id/pasajeros` | Registra los pasajeros ficticios del titular. Valida cantidad y campos, con errores señalados por ordinal y campo. Si se repite una cédula después de recortar espacios, responde `400 DOCUMENTO_DUPLICADO` con los campos repetidos y conserva los datos guardados. Cada viaje valida sus propios documentos. Un borrador anterior con cédulas repetidas debe corregirse antes de iniciar el bloqueo agrupado. |
 | `POST /api/itinerarios/:id/bloqueos` | Recibe asignaciones de pasajero, vuelo y plaza. `201` con resultado del conjunto y sus plazos, o `409` con las plazas en conflicto y cero altas del intento. |
 | `GET /api/itinerarios/:id/pago` | Devuelve campos del resumen, total COP, plazos y estado vigente del conjunto. Permite retomar el pago en la misma sesión. |
 | `POST /api/itinerarios/:id/pago/actividad` | Renueva inactividad del conjunto vigente. Recibe un cuerpo vacío y conserva el límite absoluto. |

@@ -323,3 +323,9 @@ Pasaron TypeScript, 48 pruebas de Node y 23 de Chromium. Probamos ambos tipos de
 En escritorio ubicamos el avión a la izquierda y el selector, el trayecto, los horarios, los totales y la leyenda a la derecha. El panel de información se mantiene a la vista en escritorio mientras se recorre la cabina. En móvil, la información aparece antes del mapa. La flecha del selector de vuelo tiene margen propio y deja espacio para el texto. Quitamos **Ir a la fila** del panel de Ocupación.
 
 La prueba inicial registró el desplazamiento interior del mapa y la falta de margen en la flecha. Verificamos 180 plazas en 30 filas, el recorrido hasta 30F con el desplazamiento de la página, el cambio de vuelo y la lectura en vivo. Ajustamos el fuselaje tras comprobar que la última columna se desbordaba a 375 píxeles. Pasaron TypeScript, 48 pruebas de Node y 24 de Chromium. [T089 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/159)
+
+## 2 de diciembre de 2026 | Selección consecutiva y cédulas de pasajeros
+
+Al elegir un asiento, queda activo el siguiente pasajero sin plaza en ese tramo. En el regreso se activa el primer pendiente del regreso. El selector de pasajeros sigue disponible para revisar o cambiar una asignación. La prueba de teclado comprobó que el foco se conserva en la plaza al avanzar.
+
+La fase roja confirmó que el borrador aceptaba cédulas repetidas y permitía bloquear plazas. Ahora el formulario conserva lo digitado y señala el número repetido. Se admite compartir correo o teléfono. Si un borrador anterior ya tenía cédulas repetidas, debe corregirse antes de bloquear asientos. Pasaron TypeScript, 49 pruebas de Node y 24 de Chromium. [T090 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/168)

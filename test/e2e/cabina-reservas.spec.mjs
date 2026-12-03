@@ -23,9 +23,12 @@ test('la cabina identifica pasajeros y tramos y conserva las plazas que siguen l
     await plaza.focus();
     await plaza.press('Enter');
     await expect(pagina.getByRole('button', { name: '12A seleccionado' })).toHaveAttribute('aria-pressed', 'true');
-    await pagina.getByRole('button', { name: /Pasajero 2/ }).click();
+    await expect(pagina.getByRole('button', { name: /Pasajero 2/ })).toHaveAttribute('aria-pressed', 'true');
     await expect(pagina.getByRole('button', { name: '12A seleccionado' })).toBeDisabled();
+    await expect(pagina.getByRole('button', { name: '12A seleccionado' })).toBeFocused();
     await pagina.getByRole('button', { name: '12B disponible' }).click();
+    await pagina.getByRole('button', { name: /Pasajero 1/ }).click();
+    await expect(pagina.getByRole('button', { name: '12A seleccionado' })).toBeEnabled();
     await pagina.getByRole('button', { name: 'Cabina de regreso' }).click();
     await pagina.getByRole('button', { name: '2B disponible' }).click();
     await pagina.getByRole('button', { name: 'Cabina de ida' }).click();
