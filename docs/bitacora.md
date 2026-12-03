@@ -389,3 +389,11 @@ El pago individual revalida el vuelo después de adquirir los bloqueos de base d
 El control local de la demo cambia el estado del vuelo desde el servidor. Se comprobó con `npm start` que retraso, cancelación y agotamiento se reflejan en la búsqueda sin recargar. El catálogo registra 2024 como el período consultado en el conjunto oficial de tráfico aéreo. Los datos de demostración conservan tres salidas por ruta y sentido el 31 de diciembre.
 
 Pasaron TypeScript, 56 pruebas de Node, 38 de Chromium y el análisis de sintaxis de GitHub Actions. La comprobación local de publicación conservó el digest al copiar un archivo OCI. Los flujos de publicación quedan listos para verificar las versiones alpha, rc y estable, y el digest de laboratorio y producción. [Tablero de la kata](https://github.com/users/festem200/projects/2)
+
+## 3 de diciembre de 2026 | Publicación y verificación en GKE
+
+`integration` publicó `v0.1.0-alpha.2`, `laboratory` publicó `v0.1.0-rc.1` y `main` publicó `v0.1.0`. La candidata y la versión desplegada registran el mismo digest `sha256:aa55bc9cf74982a2aad542156b555be86d901b10dff4cd1aec6b77f061d3be90`. También pasaron 13 pruebas de WebKit para búsqueda y pago. [Integración](https://github.com/festem200/davKata-ReservasVuelos/actions/runs/47060703785) · [Laboratorio](https://github.com/festem200/davKata-ReservasVuelos/actions/runs/47060999164) · [Producción](https://github.com/festem200/davKata-ReservasVuelos/actions/runs/47061441773)
+
+Dos sesiones independientes observaron el bloqueo de 30F en el vuelo L101 del 31 de diciembre antes del reemplazo. El rollout terminó a las 07:55:23 UTC. HTTPS presentó respuestas 502 intermitentes. Ambas sesiones reconectaron por SSE sin recargar. Cuando el titular volvió a consultar el bloqueo, recibió HTTP 409 y el inventario mostraba el asiento disponible. La continuidad del bloqueo tras el reemplazo queda pendiente.
+
+Una vez estabilizado HTTPS, se comprobaron tres regresos elegibles de Cali a Bogotá para el 31 de diciembre. Con un bloqueo nuevo, la segunda sesión vio el cambio en vivo y no pudo consultar el bloqueo del titular. [T118](https://github.com/festem200/davKata-ReservasVuelos/issues/223)
