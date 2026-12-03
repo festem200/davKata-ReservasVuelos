@@ -77,15 +77,15 @@
 
 ### Pruebas primero
 
-- [ ] T032 [US3] Escribir en `backend/test/vuelos-api.test.mjs` pruebas rojas para `GET /api/vuelos` y `GET /api/vuelos/eventos`, con filtros, zona de origen, salidas de hoy y `vuelo.actualizado`. Reusar HU-01.1 en `backend/test/reservas-api.test.mjs` para preservar los campos de horario y tarifa.
-- [ ] T033 [P] [US3] Ejecutar HU-01.2 y agregar a `test/e2e/reservas.spec.mjs` los casos rojos de fecha pasada y selección de un resultado cuya salida pasó después de mostrarse.
+- [X] T032 [US3] Escribir en `backend/test/vuelos-api.test.mjs` pruebas rojas para `GET /api/vuelos` y `GET /api/vuelos/eventos`, con filtros, zona de origen, salidas de hoy y `vuelo.actualizado`. Reusar HU-01.1 en `backend/test/reservas-api.test.mjs` para preservar los campos de horario y tarifa.
+- [X] T033 [P] [US3] Ejecutar HU-01.2 y agregar a `test/e2e/reservas.spec.mjs` los casos rojos de fecha pasada y selección de un resultado cuya salida pasó después de mostrarse.
 
 ### Implementación y comprobación
 
-- [ ] T034 [US3] Implementar la consulta y el calendario de búsqueda en `backend/src/vuelos/busqueda.ts` y `backend/src/vuelos/rutas.ts`, reusando la elegibilidad compartida. Apoyarse en [data-model.md](data-model.md#fechas-y-vigencia) para `Aeropuerto.zonaHoraria`, `Vuelo.origen`, `Vuelo.destino`, `Vuelo.salida`, `Vuelo.llegada`, `Vuelo.montoTarifa`, `Vuelo.moneda` y `Vuelo.estado`.
-- [ ] T035 [US3] Agregar el canal general de vuelos a `backend/src/actualizaciones/rutas.ts` y conectar `cambiarEstadoVuelo` en `backend/test/adaptador.ts` por la misma vía de persistencia y emisión, con las rutas literales antes de las parametrizadas según [el contrato SSE](contracts/http-sse.md#eventos-y-reconexión).
-- [ ] T036 [US3] Implementar el formulario y la lista en `frontend/src/vuelos/busqueda.tsx` y conectar `/` en `frontend/src/main.tsx`. Aplicar fecha de origen, aviso por salida pasada y actualización SSE con filtros vigentes.
-- [ ] T037 [US3] Ejecutar T032, T033 y HU-01.1 en verde, refactorizar y registrar los resultados de filtros, fechas y actualización de `retrasado`, `cancelado` y `agotado` en `docs/bitacora.md`.
+- [X] T034 [US3] Implementar la consulta y el calendario de búsqueda en `backend/src/vuelos/busqueda.ts` y `backend/src/vuelos/rutas.ts`, reusando la elegibilidad compartida. Apoyarse en [data-model.md](data-model.md#fechas-y-vigencia) para `Aeropuerto.zonaHoraria`, `Vuelo.origen`, `Vuelo.destino`, `Vuelo.salida`, `Vuelo.llegada`, `Vuelo.montoTarifa`, `Vuelo.moneda` y `Vuelo.estado`.
+- [X] T035 [US3] Agregar el canal general de vuelos a `backend/src/actualizaciones/rutas.ts` y conectar `cambiarEstadoVuelo` en `backend/test/adaptador.ts` por la misma vía de persistencia y emisión, con las rutas literales antes de las parametrizadas según [el contrato SSE](contracts/http-sse.md#eventos-y-reconexión).
+- [X] T036 [US3] Implementar el formulario y la lista en `frontend/src/vuelos/busqueda.tsx` y conectar `/` en `frontend/src/main.tsx`. Aplicar fecha de origen, aviso por salida pasada y actualización SSE con filtros vigentes.
+- [X] T037 [US3] Ejecutar T032, T033 y HU-01.1 en verde, refactorizar y registrar los resultados de filtros, fechas y actualización de `retrasado`, `cancelado` y `agotado` en `docs/bitacora.md`.
 
 ## Fase 6. US4 · HU-04 Consultar la ocupación del vuelo (P4)
 

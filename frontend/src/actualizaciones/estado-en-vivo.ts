@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 
 type Estado<T> = { datos: T | null; sinConexion: boolean; error: string | null; codigo?: string };
-const inicial = { datos: null, sinConexion: false, error: null };
+const inicial: Estado<never> = { datos: null, sinConexion: false, error: null };
 
 export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura: string | null) {
   const [resultado, guardar] = useState<{ lectura: string; estado: Estado<T> } | null>(null);

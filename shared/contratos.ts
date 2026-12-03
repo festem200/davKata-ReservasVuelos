@@ -5,3 +5,14 @@ export type Plazos = { venceEn: string; venceInactividadEn: string | null };
 export type Bloqueo = Omit<Asiento, 'estado'> & Plazos & { bloqueoId: string; estado: 'bloqueado' };
 export type Ocupacion = { disponibles: number; bloqueados: number; ocupados: number };
 export type Boleto = { codigoReserva: string; vueloId: string; asientoId: string; estado: 'ocupado' };
+export type Vuelo = {
+  id: string;
+  origen: string;
+  destino: string;
+  fecha: string;
+  salida: string;
+  llegada: string;
+  zonaHorariaOrigen: string;
+  tarifa: { monto: number; moneda: string };
+  estado: EstadoVuelo;
+};

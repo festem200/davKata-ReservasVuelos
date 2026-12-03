@@ -30,9 +30,10 @@ const datosDePrueba = {
 
 const adaptador = new URL('../../backend/test/adaptador.ts', import.meta.url);
 
-export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaximaMs = null } = {}) {
+export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaximaMs = null, modificarDatos } = {}) {
   let instante = fechaInicial;
   const datos = structuredClone(datosDePrueba);
+  modificarDatos?.(datos);
   const entorno = existsSync(adaptador)
     ? await (await import(adaptador)).crearEntornoDePruebas({
       datos: structuredClone(datos),

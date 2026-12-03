@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import type { PoolClient } from 'pg';
 import { fileURLToPath } from 'node:url';
+import type { EstadoVuelo } from '../../shared/contratos.ts';
 import type { AvisoInicioPago } from '../src/reservas/servicio.ts';
 import { crearAplicacion } from '../src/app.ts';
 import { cookieSesion } from '../src/http/sesion.ts';
@@ -103,6 +104,7 @@ export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs,
           }
         }
       },
+      cambiarEstadoVuelo: (vueloId: string, estado: EstadoVuelo) => aplicacion.cambiarEstadoVuelo(vueloId, estado),
       procesarVencimientos: () => aplicacion.procesarVencimientos(),
       async reiniciarAplicacion() {
         await detener();

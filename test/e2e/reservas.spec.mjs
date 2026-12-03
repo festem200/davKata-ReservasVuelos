@@ -1,6 +1,6 @@
 import { expect, test as base } from '@playwright/test';
 import { confirmarPago, leerOcupacion, obtenerBloqueo } from '../support/api.mjs';
-import { crearEscenario, diezMinutos, umbralInactividadDePrueba } from '../support/entorno.mjs';
+import { crearEscenario, diezMinutos, fechaInicial, umbralInactividadDePrueba } from '../support/entorno.mjs';
 
 const test = base.extend({
   inactividadMaximaMs: [null, { option: true }],
@@ -200,3 +200,23 @@ for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '555
     expect(escrituras.length).toBe(actividades.length + confirmaciones.length);
   });
 }
+
+test('HU-01 rechaza una fecha pasada y revalida la salida al abrir un resultado', async ({ escenario, sesiones }) => {
+  const pagina = sesiones.comprador;
+  await abrirPagina(pagina, escenario, '/');
+  await pagina.getByLabel('Origen', { exact: true }).fill('BOG');
+  await pagina.getByLabel('Destino', { exact: true }).fill('MDE');
+  const fecha = pagina.getByLabel('Fecha', { exact: true });
+  const buscar = pagina.getByRole('button', { name: 'Buscar vuelos', exact: true });
+  await fecha.fill('2026-12-14');
+  await buscar.click();
+  await expect(pagina.getByRole('alert')).toContainText('día actual del aeropuerto de origen');
+  await fecha.fill('2026-12-18');
+  await buscar.click();
+  const resultado = pagina.getByRole('link', { name: 'Elegir vuelo V001', exact: true });
+  await expect(resultado).toBeVisible();
+  escenario.avanzar(Date.parse(escenario.datos.vuelos[0].salida) - fechaInicial + 1);
+  await resultado.click();
+  await expect(pagina.getByRole('alert')).toContainText('Este vuelo ya salió');
+  await expect(pagina.getByRole('link', { name: 'Elegir otro vuelo' })).toBeVisible();
+});
