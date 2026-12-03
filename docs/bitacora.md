@@ -382,6 +382,10 @@ El código de seguridad se enmascara al digitar en los pagos simulados. El campo
 
 La cabina de compra presenta las 30 filas en el desplazamiento de la página. En escritorio la lista de pasajeros de un grupo grande tiene un límite de altura, de modo que el panel no prolonga el espacio debajo de la cola. Verificamos con diez pasajeros, a 320 y 1440 píxeles, que se puede llegar a la última fila con el teclado y seleccionar 30F. También comprobamos la cabina del panel de Ocupación. Pasaron TypeScript, 29 pruebas de Chromium y las tres pruebas enfocadas en WebKit. [T106](https://github.com/festem200/davKata-ReservasVuelos/issues/208)
 
+## 3 de diciembre de 2026 | Documentación del uso de inteligencia artificial
+
+Reorganizamos la documentación para explicar el uso de IA desde el levantamiento y el análisis hasta la especificación SDD, la planeación en GitHub, la preparación de pruebas TDD, la implementación, la infraestructura y la documentación continua. Añadimos el criterio de selección de Sol para especificación y análisis, y Luna para implementación, aclarando que el repositorio no registra tokens ni cifras de facturación. Se enlazó el mapa de skills de desarrollo y se conservaron ejemplos de prompts sin intentar reproducir la lista completa. [Uso de IA](ia.md) · [Mapa de skills](skills-desarrollo.md)
+
 ## 3 de diciembre de 2026 | Implementación de las tareas de convergencia
 
 El pago individual revalida el vuelo después de adquirir los bloqueos de base de datos. La búsqueda marca el campo rechazado y vuelve al tramo que debe cambiarse. El mapa informa al comprador cuando pierde su selección. Al vencer un bloqueo agrupado, su titular puede retomar la selección en un borrador nuevo con los mismos pasajeros si los vuelos siguen habilitados.
@@ -397,3 +401,7 @@ Pasaron TypeScript, 56 pruebas de Node, 38 de Chromium y el análisis de sintaxi
 Dos sesiones independientes observaron el bloqueo de 30F en el vuelo L101 del 31 de diciembre antes del reemplazo. El rollout terminó a las 07:55:23 UTC. HTTPS presentó respuestas 502 intermitentes. Ambas sesiones reconectaron por SSE sin recargar. Cuando el titular volvió a consultar el bloqueo, recibió HTTP 409 y el inventario mostraba el asiento disponible. La continuidad del bloqueo tras el reemplazo queda pendiente.
 
 Una vez estabilizado HTTPS, se comprobaron tres regresos elegibles de Cali a Bogotá para el 31 de diciembre. Con un bloqueo nuevo, la segunda sesión vio el cambio en vivo y no pudo consultar el bloqueo del titular. [T118](https://github.com/festem200/davKata-ReservasVuelos/issues/223)
+
+## 3 de diciembre de 2026 | Sustentación interactiva en el repositorio
+
+Incorporamos la sustentación interactiva y sus evidencias al repositorio para compartirlas desde la misma rama que el resto de la entrega. En Chromium se verificaron el reloj, la navegación desde Spec Kit a Planeación y la reproducción de los siete videos. El paso a producción usa la versión de parche `v0.1.1`. [Sustentación](sustentacion/Sustentacion-Reservas-vuelos.html)
