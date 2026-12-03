@@ -1,5 +1,8 @@
 # Contrato HTTP y SSE de reservas
 
+Este es el contrato de la primera entrega. Las operaciones de catálogo, itinerarios y acceso
+administrativo quedan en el [contrato HTTP y SSE de experiencia nacional](../incrementos/experiencia-nacional/contracts/http-sse.md).
+
 La interfaz sirve las vistas y `/api` bajo el mismo origen. Los nombres existentes del [contrato de HU-02](../contrato-hu-02.md), los [ejemplos](../../../ejemplos-integracion.md) y la suite se conservan. Las rutas de reanudación, actividad y consulta del panel completan la interfaz para FR-006, FR-010 y FR-012.
 
 ## Lecturas y búsqueda

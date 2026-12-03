@@ -1,0 +1,358 @@
+{
+  "reloj": "2026-12-02T14:00:00Z",
+  "procedencia": {
+    "url": "https://www.datos.gov.co/d/gb6w-ynu4",
+    "entidad": "Aeronáutica Civil de Colombia",
+    "licencia": "CC BY-SA 4.0",
+    "fechaConsulta": "2026-12-02",
+    "seleccion": "Pares observados de tráfico nacional con ambos aeropuertos en Colombia. Los trayectos se usan como referencia histórica.",
+    "simulados": [
+      "fechas",
+      "horarios",
+      "tarifas",
+      "cabinas",
+      "cupos",
+      "pasajeros"
+    ]
+  },
+  "aeropuertos": [
+    {
+      "codigo": "BOG",
+      "nombre": "El Dorado",
+      "ciudadServida": "Bogotá",
+      "municipio": "Bogotá",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    },
+    {
+      "codigo": "MDE",
+      "nombre": "José María Córdova",
+      "ciudadServida": "Medellín",
+      "municipio": "Rionegro",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    },
+    {
+      "codigo": "CTG",
+      "nombre": "Rafael Núñez",
+      "ciudadServida": "Cartagena",
+      "municipio": "Cartagena",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    },
+    {
+      "codigo": "CLO",
+      "nombre": "Alfonso Bonilla Aragón",
+      "ciudadServida": "Cali",
+      "municipio": "Palmira",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    }
+  ],
+  "rutas": [
+    {
+      "origen": "BOG",
+      "destino": "MDE"
+    },
+    {
+      "origen": "MDE",
+      "destino": "BOG"
+    },
+    {
+      "origen": "BOG",
+      "destino": "CTG"
+    },
+    {
+      "origen": "CTG",
+      "destino": "BOG"
+    },
+    {
+      "origen": "BOG",
+      "destino": "CLO"
+    },
+    {
+      "origen": "MDE",
+      "destino": "CTG"
+    }
+  ],
+  "cabinas": [
+    {
+      "id": "CAB-A",
+      "gruposColumnas": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "filas": [
+        {
+          "numero": 12,
+          "plazas": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "numero": 13,
+          "plazas": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "numero": 14,
+          "plazas": [
+            "A",
+            "B",
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAB-B",
+      "gruposColumnas": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "filas": [
+        {
+          "numero": 2,
+          "plazas": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "numero": 10,
+          "plazas": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "numero": 11,
+          "plazas": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    }
+  ],
+  "vuelos": [
+    {
+      "id": "DEMO-BM-01",
+      "origen": "BOG",
+      "destino": "MDE",
+      "salida": "2026-12-15T13:30:00Z",
+      "llegada": "2026-12-15T14:28:00Z",
+      "tarifaCOP": 210000,
+      "cabinaId": "CAB-A",
+      "estado": "programado",
+      "plazasNoDisponibles": {
+        "13C": "bloqueado",
+        "14F": "ocupado"
+      }
+    },
+    {
+      "id": "DEMO-BM-02",
+      "origen": "BOG",
+      "destino": "MDE",
+      "salida": "2026-12-15T17:00:00Z",
+      "llegada": "2026-12-15T17:58:00Z",
+      "tarifaCOP": 240000,
+      "cabinaId": "CAB-B",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
+      "id": "DEMO-MB-00",
+      "origen": "MDE",
+      "destino": "BOG",
+      "salida": "2026-12-15T12:50:00Z",
+      "llegada": "2026-12-15T13:48:00Z",
+      "tarifaCOP": 200000,
+      "cabinaId": "CAB-B",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
+      "id": "DEMO-MB-01",
+      "origen": "MDE",
+      "destino": "BOG",
+      "salida": "2026-12-17T21:15:00Z",
+      "llegada": "2026-12-17T22:13:00Z",
+      "tarifaCOP": 215000,
+      "cabinaId": "CAB-B",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
+      "id": "DEMO-BC-01",
+      "origen": "BOG",
+      "destino": "CTG",
+      "salida": "2026-12-15T15:00:00Z",
+      "llegada": "2026-12-15T16:30:00Z",
+      "tarifaCOP": 260000,
+      "cabinaId": "CAB-A",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
+      "id": "DEMO-CB-01",
+      "origen": "CTG",
+      "destino": "BOG",
+      "salida": "2026-12-17T12:00:00Z",
+      "llegada": "2026-12-17T13:30:00Z",
+      "tarifaCOP": 250000,
+      "cabinaId": "CAB-B",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
+      "id": "DEMO-BL-01",
+      "origen": "BOG",
+      "destino": "CLO",
+      "salida": "2026-12-15T17:00:00Z",
+      "llegada": "2026-12-15T18:00:00Z",
+      "tarifaCOP": 180000,
+      "cabinaId": "CAB-A",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
+      "id": "DEMO-MC-01",
+      "origen": "MDE",
+      "destino": "CTG",
+      "salida": "2026-12-15T18:45:00Z",
+      "llegada": "2026-12-15T20:05:00Z",
+      "tarifaCOP": 230000,
+      "cabinaId": "CAB-B",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    }
+  ],
+  "pasajeros": [
+    {
+      "id": "P1",
+      "nombre": "Ana Demo",
+      "apellidos": "Prueba Alfa",
+      "documentoDemo": "0000000101",
+      "correoDemo": "ana@example.test",
+      "telefonoDemo": "+573000001001"
+    },
+    {
+      "id": "P2",
+      "nombre": "Luis Demo",
+      "apellidos": "Prueba Beta",
+      "documentoDemo": "0000000102",
+      "correoDemo": "luis@example.test",
+      "telefonoDemo": "+573000001002"
+    }
+  ],
+  "escenarios": {
+    "consultasOrigen": [
+      "Bogotá",
+      "Bogota",
+      "BOG"
+    ],
+    "consultasMedellin": [
+      "Medellín",
+      "Rionegro",
+      "José María Córdova",
+      "MDE"
+    ],
+    "cambioOrigen": {
+      "anterior": "BOG",
+      "nuevo": "MDE",
+      "destinoInvalido": "CLO",
+      "destinoCompatible": "CTG"
+    },
+    "sinVuelos": {
+      "origen": "BOG",
+      "destino": "MDE",
+      "fecha": "2026-12-16"
+    },
+    "soloIda": {
+      "idaId": "DEMO-BM-01",
+      "pasajeros": [
+        "P1"
+      ]
+    },
+    "idaRegreso": {
+      "idaId": "DEMO-BM-01",
+      "regresoId": "DEMO-MB-01",
+      "regresoIncompatibleId": "DEMO-MB-00",
+      "pasajeros": [
+        "P1",
+        "P2"
+      ],
+      "totalCOP": 850000,
+      "asignaciones": [
+        {
+          "pasajeroId": "P1",
+          "vueloId": "DEMO-BM-01",
+          "asientoId": "12A"
+        },
+        {
+          "pasajeroId": "P2",
+          "vueloId": "DEMO-BM-01",
+          "asientoId": "12B"
+        },
+        {
+          "pasajeroId": "P1",
+          "vueloId": "DEMO-MB-01",
+          "asientoId": "2A"
+        },
+        {
+          "pasajeroId": "P2",
+          "vueloId": "DEMO-MB-01",
+          "asientoId": "2B"
+        }
+      ]
+    },
+    "conflicto": {
+      "vueloId": "DEMO-BM-01",
+      "asientoCompartido": "12A",
+      "asientoQueSigueLibre": "12F"
+    },
+    "panel": {
+      "vueloId": "DEMO-BM-01",
+      "otroVueloId": "DEMO-MB-01",
+      "asientoId": "12A",
+      "totalesIniciales": {
+        "disponibles": 15,
+        "bloqueados": 1,
+        "ocupados": 1
+      }
+    }
+  }
+}
