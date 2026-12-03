@@ -80,6 +80,7 @@ test('HU-02.1 seleccionar 12A no cambia la disponibilidad para la otra sesión',
   const { comprador, observador } = sesiones;
   await abrirPagina(comprador, escenario, '/vuelos/V001');
   await abrirPagina(observador, escenario, '/vuelos/V001');
+  await expect(comprador.getByRole('group', { name: 'Mapa de cabina' }).getByText('Frente del avión', { exact: true })).toBeVisible();
   await expect(estadoDe12A(observador)).toHaveText(/^disponible$/i);
   const antes = await leerOcupacion(escenario);
 

@@ -7,8 +7,8 @@
 | 1. Portada | Solo ida o ida y regreso, origen, destino dependiente, fecha(s), pasajeros y **Buscar vuelos**. Iconos con etiquetas. Después del buscador, destinos colombianos ilustrados y campaña de demostración. |
 | 2. Vuelo de ida | Encabezado con trayecto y fecha. Cada opción muestra salida, llegada, duración, valor total del tramo para los viajeros y estado. Seleccionar una opción elegible y continuar. |
 | 3. Vuelo de regreso | En ida y regreso, mostrar la ruta inversa y las salidas posteriores a la llegada de la ida. Indicar la selección de ida en el resumen. En solo ida el paso se omite. |
-| 4. Pasajeros | Un grupo de campos por viajero. Nombre, apellidos, cédula, correo y teléfono ficticios. Errores junto al campo y resumen parcial del viaje. |
-| 5–6. Cabina de ida y regreso | La vista indica avión o configuración, tramo, cabina en dos dimensiones y pasajero activo. Muestra filas numeradas, columnas, pasillos y una leyenda. El resumen presenta un asiento por pasajero y tramo. El mapa de regreso solo aparece si corresponde. |
+| 4. Pasajeros | Un grupo de campos por viajero con las etiquetas **Nombre**, **Apellidos**, **Cédula**, **Correo** y **Teléfono**. Errores junto al campo y resumen parcial del viaje. |
+| 5–6. Cabina de ida y regreso | En escritorio, la leyenda queda a la izquierda, la silueta cenital del avión al centro y el resumen a la derecha. El mapa distingue el frente y la parte trasera y muestra las filas, los pasillos y las plazas del inventario del vuelo. En móvil se elige el pasajero antes de llegar al mapa y la cabina conserva la relación entre filas y columnas. El resumen identifica la ruta, el vuelo, la fecha y el asiento de cada pasajero por tramo. |
 | 7. Pago simulado | Al pulsar **Iniciar pago** se solicita un bloqueo de conjunto. Con la concesión se abre el formulario ficticio con plazo y resumen en COP. Ante conflicto, se indica la plaza en la cabina correspondiente. |
 | 8. Confirmación | Mostrar código del viaje, pasajeros y boletos por viajero con los tramos y plazas elegidos. Validar también al recargar. |
 

@@ -10,10 +10,15 @@ test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos bolet
     const pagina = await contexto.newPage();
     await pagina.goto(entorno.url + '/viaje' + viaje);
     const primero = pagina.getByRole('group', { name: 'Pasajero 1' });
-    await primero.getByLabel('Cédula ficticia').fill('invalido');
+    await expect(primero.getByLabel('Cédula', { exact: true })).toBeVisible();
+    await expect(primero.getByLabel('Correo', { exact: true })).toBeVisible();
+    await expect(primero.getByLabel('Teléfono', { exact: true })).toBeVisible();
+    await expect(pagina.getByText('Usa únicamente datos ficticios.', { exact: true })).toHaveCount(0);
+    const cedula = primero.getByLabel('Cédula');
+    await cedula.fill('invalido');
     await pagina.getByRole('button', { name: 'Continuar a asientos' }).click();
-    await expect(primero.getByLabel('Cédula ficticia')).toHaveAttribute('aria-invalid', 'true');
-    await primero.getByLabel('Cédula ficticia').fill('10001');
+    await expect(cedula).toHaveAttribute('aria-invalid', 'true');
+    await cedula.fill('10001');
     await pagina.getByRole('button', { name: 'Continuar a asientos' }).click();
     await pagina.getByRole('button', { name: '12A disponible' }).click();
     await pagina.getByRole('button', { name: /Pasajero 2/ }).click();
@@ -23,7 +28,7 @@ test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos bolet
     await pagina.getByRole('button', { name: /Pasajero 1/ }).click();
     await pagina.getByRole('button', { name: '2A disponible' }).click();
     await pagina.getByRole('button', { name: 'Volver a pasajeros' }).click();
-    await expect(primero.getByLabel('Cédula ficticia')).toHaveValue('10001');
+    await expect(cedula).toHaveValue('10001');
     await pagina.getByRole('button', { name: 'Continuar a asientos' }).click();
     await pagina.getByRole('button', { name: 'Iniciar pago' }).click();
     await expect(pagina).toHaveURL(/\/viaje\/[a-f0-9-]+\/pago/);

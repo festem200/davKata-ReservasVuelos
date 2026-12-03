@@ -6,9 +6,9 @@ import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 const campos = [
   ['nombre', 'Nombre', 'text'],
   ['apellidos', 'Apellidos', 'text'],
-  ['documentoDemo', 'Cédula ficticia', 'text'],
-  ['correoDemo', 'Correo ficticio', 'email'],
-  ['telefonoDemo', 'Teléfono ficticio', 'tel'],
+  ['documentoDemo', 'Cédula', 'text'],
+  ['correoDemo', 'Correo', 'email'],
+  ['telefonoDemo', 'Teléfono', 'tel'],
 ] as const;
 
 export function Pasajeros({ borrador, avanzar }: { borrador: Borrador; avanzar: (actual: Borrador) => void }) {
@@ -36,7 +36,6 @@ export function Pasajeros({ borrador, avanzar }: { borrador: Borrador; avanzar: 
   }
   return <form onSubmit={(evento) => void guardar(evento)}>
     <h1>Pasajeros</h1>
-    <p>Usa únicamente datos ficticios.</p>
     {Array.from({ length: borrador.cantidadPasajeros }, (_, indice) => {
       const orden = indice + 1;
       const pasajero = borrador.pasajeros.find((p) => p.orden === orden) as PasajeroDemo | undefined;

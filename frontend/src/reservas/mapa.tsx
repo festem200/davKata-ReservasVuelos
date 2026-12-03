@@ -1,18 +1,19 @@
 import { useEffect, useReducer, useState } from 'react';
-import type { Asiento, Bloqueo } from '../../../shared/contratos.ts';
+import type { Bloqueo, DatosCabina } from '../../../shared/contratos.ts';
 import { useEstadoEnVivo } from '../actualizaciones/estado-en-vivo.ts';
 import { consultar, mensajeDeError, ProblemaApi, rutaVuelo } from '../api.ts';
 import { mapaInicial, reducirMapa } from './estado-mapa.ts';
+import { Cabina } from './cabina.tsx';
 
 export function Mapa({ vueloId }: { vueloId: string }) {
   const ruta = rutaVuelo(vueloId);
-  const lectura = useEstadoEnVivo<Asiento[]>(ruta + '/eventos', 'asiento.actualizado', ruta + '/asientos');
+  const lectura = useEstadoEnVivo<DatosCabina>(ruta + '/eventos', 'asiento.actualizado', ruta + '/cabina');
   const [mapa, despachar] = useReducer(reducirMapa, mapaInicial);
   const [enviando, enviar] = useState(false);
   const [aviso, avisar] = useState('');
 
   useEffect(() => {
-    if (lectura.datos) despachar({ tipo: 'inventario-recibido', asientos: lectura.datos });
+    if (lectura.datos) despachar({ tipo: 'inventario-recibido', asientos: lectura.datos.plazas });
   }, [lectura.datos]);
 
   async function iniciarPago() {
@@ -42,22 +43,13 @@ export function Mapa({ vueloId }: { vueloId: string }) {
     {lectura.error && <p role="alert">{lectura.error}</p>}
     {lectura.codigo === 'VUELO_YA_SALIO' && <a className="enlace-accion" href="/">Elegir otro vuelo</a>}
     {!lectura.datos && !lectura.error && <p role="status">Consultando disponibilidad…</p>}
-    {lectura.datos?.length === 0 && <p>Este vuelo no tiene asientos para seleccionar.</p>}
-    <div className="asientos" aria-label="Mapa de asientos">
-      {Object.entries(mapa.disponibilidad).map(([asientoId, estado]) => <button
-        key={asientoId}
-        type="button"
-        className="asiento"
-        data-testid={'asiento-' + asientoId}
-        aria-pressed={mapa.seleccion === asientoId}
-        disabled={estado !== 'disponible' || Boolean(lectura.error)}
-        onClick={() => { avisar(''); despachar({ tipo: 'seleccionar', asientoId }); }}
-      >
-        <strong>{asientoId}</strong>
-        <span data-testid={'estado-' + asientoId}>{estado}</span>
-      </button>)}
-    </div>
-    {lectura.datos && lectura.datos.length > 0 &&
+    {lectura.datos && <Cabina datos={{
+      ...lectura.datos,
+      plazas: lectura.datos.plazas.map((p) => ({ ...p, estado: mapa.disponibilidad[p.asientoId] ?? p.estado })),
+    }} activo={mapa.seleccion ?? undefined} seleccionados={mapa.seleccion ? [mapa.seleccion] : []}
+      deshabilitada={Boolean(lectura.error)}
+      alSeleccionar={({ asientoId }) => { avisar(''); despachar({ tipo: 'seleccionar', asientoId }); }} />}
+    {lectura.datos && lectura.datos.plazas.length > 0 &&
       <button className="principal" type="button" onClick={iniciarPago}
         disabled={!mapa.seleccion || enviando || Boolean(lectura.error)}>
         {enviando ? 'Bloqueando asiento…' : 'Iniciar pago'}

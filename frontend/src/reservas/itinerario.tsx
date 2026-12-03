@@ -39,8 +39,8 @@ export function Itinerario({ id }: { id: string }) {
   }
   if (catalogo) return <PortadaNacional aeropuertos={catalogo} editar={borrador} provisionales={asignaciones} alActualizar={actualizar}
     cancelar={() => fijarCatalogo(undefined)} />;
-  return <section className="panel viaje">
-    <p className="ayuda">{borrador.tramos.map(({ origen, destino }) => origen + ' → ' + destino).join(' · ')}</p>
+  return <section className={paso === 'asientos' ? 'panel viaje viaje-cabina' : 'panel viaje'}>
+    {paso === 'pasajeros' && <p className="ayuda">{borrador.tramos.map(({ origen, destino }) => origen + ' → ' + destino).join(' · ')}</p>}
     <div className="acciones-viaje"><button className="secundario" onClick={() => {
       fijarAviso(undefined);
       void consultar<Aeropuerto[]>('/api/aeropuertos').then(fijarCatalogo, (problema: unknown) => fijarAviso(mensajeDeError(problema)));
