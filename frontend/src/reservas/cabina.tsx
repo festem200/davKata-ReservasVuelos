@@ -16,16 +16,19 @@ export function LeyendaCabina({ seleccionable = false }: { seleccionable?: boole
   </dl>;
 }
 
-export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, deshabilitada = false, conLeyenda = true }: {
+export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, deshabilitada = false, conLeyenda = true,
+  desplazamiento = 'interno' }: {
   datos: DatosCabina;
   seleccionados?: string[];
   activo?: string;
   alSeleccionar?: (asiento: PlazaCabina) => void;
   deshabilitada?: boolean;
   conLeyenda?: boolean;
+  desplazamiento?: 'interno' | 'pagina';
 }) {
   const plazasSinPosicion = datos.plazas.filter(({ fila, columna }) => fila === null || columna === null);
   const cabinaExtensa = datos.filas.length > 12;
+  const desplazarFilas = cabinaExtensa && desplazamiento === 'interno';
   const identificadorFilas = useId();
   const regionFilas = useRef<HTMLDivElement>(null);
   const posiciones = new Map(datos.plazas.map((a) => [a.fila + '/' + a.columna, a]));
@@ -73,17 +76,19 @@ export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, desha
           </div>}
         </div>
         <div className="cabina-cuerpo">
-          {cabinaExtensa && <label className="cabina-salto">
+          {desplazarFilas && <label className="cabina-salto">
             Ir a la fila
-            <select defaultValue="" aria-controls={identificadorFilas} onChange={(evento) => irAFila(evento.currentTarget.value)}>
-              <option value="" disabled>Elige una fila</option>
-              {datos.filas.map((fila) => <option key={fila} value={fila}>{fila}</option>)}
-            </select>
+            <span className="campo-desplegable">
+              <select defaultValue="" aria-controls={identificadorFilas} onChange={(evento) => irAFila(evento.currentTarget.value)}>
+                <option value="" disabled>Elige una fila</option>
+                {datos.filas.map((fila) => <option key={fila} value={fila}>{fila}</option>)}
+              </select>
+            </span>
           </label>}
-          <div ref={regionFilas} id={identificadorFilas} className={cabinaExtensa ? 'cabina-desplazable' : undefined}
+          <div ref={regionFilas} id={identificadorFilas} className={desplazarFilas ? 'cabina-desplazable' : undefined}
             role={cabinaExtensa ? 'region' : undefined}
             aria-label={cabinaExtensa ? 'Filas de la cabina' : undefined}
-            tabIndex={cabinaExtensa ? 0 : undefined}>
+            tabIndex={desplazarFilas ? 0 : undefined}>
             <div className="cabina-cuadricula" style={estilo}>
               <span className="cabina-columna-fija" aria-hidden="true" />
               {columnas.map((columna) => <b className="columna-cabina cabina-columna-fija" key={columna}

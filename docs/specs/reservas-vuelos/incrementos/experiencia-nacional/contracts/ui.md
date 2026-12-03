@@ -27,8 +27,8 @@
   provisional. Bloqueado u ocupado no se ofrece para elegir. El mapa de cabina es un componente
   reutilizable de consulta o selección. Los pasillos no son celdas elegibles.
 - La cabina de la demo indica **Airbus A320**, **180 asientos** y **30 filas**. El mapa permite
-  recorrer las plazas dentro del fuselaje y saltar con **Ir a la fila**, con las letras visibles
-  al desplazarse.
+  recorrer las plazas. En la compra, se puede saltar con **Ir a la fila** y las letras se mantienen
+  visibles al recorrer el mapa dentro del fuselaje.
 - La interfaz muestra mensajes de carga, vacío, error y datos atrasados sin confundirlos con
   disponibilidad cero. Se puede navegar en teléfono sin desplazamiento horizontal de la página.
 - Mantener los selectores observables de la compra anterior mientras exista el flujo individual.
@@ -49,5 +49,9 @@
 - Mostrar cabina y totales del vuelo activo. Al cambiar de vuelo, desechar mensajes y lecturas del
   anterior. La reconexión reemplaza la instantánea completa. El mapa es de consulta y solo
   presenta código y estado de plazas, sin datos de compradores.
+- En escritorio, ubicar el avión a la izquierda y el selector, los datos del vuelo, los totales y
+  la leyenda a la derecha. En pantallas estrechas, mostrar primero la información y luego la cabina.
+  Renderizar el fuselaje completo en el flujo de la página, de la primera a la última fila, sin
+  selector de fila. La flecha del selector de vuelo queda separada del borde y del texto.
 
 [Especificación del incremento](../spec.md) · [Contrato HTTP y SSE](http-sse.md)

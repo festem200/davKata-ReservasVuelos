@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { crearEscenario } from '../support/entorno.mjs';
+import { crearEscenario, instalarCabinaComercial } from '../support/entorno.mjs';
 import { consulta } from '../support/api.mjs';
 
 test('el panel exige ingreso y refleja en vivo el asiento exacto del vuelo seleccionado', async ({ page }) => {
@@ -49,6 +49,54 @@ test('el panel exige ingreso y refleja en vivo el asiento exacto del vuelo selec
     await expect(page.getByRole('img', { name: '12A ocupado' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Cerrar sesión' }).click();
     await expect(page.getByRole('heading', { name: 'Ingreso administrativo' })).toBeVisible();
+  } finally {
+    await entorno.cerrar();
+  }
+});
+
+test('el panel de Ocupación muestra las 30 filas con el desplazamiento de la página', async ({ page }) => {
+  const entorno = await crearEscenario({ nacional: true });
+  try {
+    await instalarCabinaComercial(entorno, 'DEMO-BM-01');
+    await page.goto(entorno.url + '/admin/ocupacion');
+    await page.getByLabel('Usuario').fill('operador-demo');
+    await page.getByLabel('Contraseña').fill('solo-para-pruebas-kata');
+    await page.getByRole('button', { name: 'Ingresar' }).click();
+    const selector = page.getByLabel('Vuelo', { exact: true });
+    await selector.selectOption('DEMO-BM-01');
+    const mapa = page.getByRole('group', { name: 'Mapa de cabina' });
+    const filas = mapa.getByRole('region', { name: 'Filas de la cabina' });
+    await expect(mapa.getByText('180 asientos · 30 filas')).toBeVisible();
+    await expect(filas.getByRole('img')).toHaveCount(180);
+    expect(await filas.evaluate((el) => el.scrollHeight === el.clientHeight)).toBe(true);
+    await expect(mapa.getByLabel('Ir a la fila')).toHaveCount(0);
+    expect(await selector.evaluate((el) => {
+      const flecha = getComputedStyle(el.parentElement, '::after');
+      const separacion = Number.parseFloat(flecha.insetInlineEnd);
+      const espacioTexto = Number.parseFloat(getComputedStyle(el).paddingInlineEnd);
+      return flecha.content !== 'none' && separacion >= 12 && espacioTexto >= separacion + 12;
+    })).toBe(true);
+
+    for (const width of [320, 375, 768, 896, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [cabina, control] = await Promise.all([mapa.boundingBox(), selector.boundingBox()]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await filas.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      if (width <= 768) expect(control.y + control.height).toBeLessThan(cabina.y);
+      else expect(cabina.x + cabina.width).toBeLessThan(control.x);
+    }
+
+    await mapa.getByText('Frente del avión').hover();
+    await page.mouse.wheel(0, await filas.evaluate((el) => el.clientHeight));
+    await expect(filas.getByRole('img', { name: '30F disponible' })).toBeInViewport();
+    await expect(mapa.getByText('Parte trasera')).toBeInViewport();
+    await expect(selector).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    expect(await filas.evaluate((el) => el.scrollTop)).toBe(0);
+
+    await selector.selectOption('DEMO-MB-01');
+    await expect(mapa.getByRole('img', { name: '2A disponible' })).toBeVisible();
+    await expect(mapa.getByRole('img', { name: '30F disponible' })).toHaveCount(0);
   } finally {
     await entorno.cerrar();
   }
