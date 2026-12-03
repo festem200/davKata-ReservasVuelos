@@ -49,7 +49,8 @@ test('las migraciones crean y protegen el inventario, los bloqueos y las reserva
     const { migrar } = await cargarModulo(new URL('../src/infra/migraciones.ts', import.meta.url), 'El ejecutor de migraciones');
     await Promise.all([migrar(pool), migrar(pool)]);
     const tipos = await query(`SELECT table_name, column_name, data_type FROM information_schema.columns
-      WHERE table_schema = current_schema() AND column_name IN ('salida', 'monto_tarifa', 'vence_en', 'confirmada_en')
+      WHERE table_schema = current_schema() AND table_name IN ('vuelos','bloqueos','reservas')
+        AND column_name IN ('salida', 'monto_tarifa', 'vence_en', 'confirmada_en')
       ORDER BY column_name`);
     assert.deepEqual(tipos.rows.map(({ column_name, data_type }) => [column_name, data_type]), [
       ['confirmada_en', 'timestamp with time zone'], ['monto_tarifa', 'numeric'],

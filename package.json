@@ -13,7 +13,8 @@
     "build": "vite build --config frontend/vite.config.ts",
     "pretest:e2e": "npm run build",
     "start": "node backend/src/servidor.ts",
-    "demo:seed": "node backend/src/demo.ts"
+    "demo:seed": "node backend/src/demo.ts",
+    "demo:admin": "node backend/src/admin/provisionar.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

@@ -13,8 +13,8 @@ cabinas, ocho salidas simuladas, dos pasajeros ficticios, un reloj fijo y asigna
 Esta prueba verifica los datos y las precondiciones. La carga en el adaptador, las migraciones y
 las pruebas sobre la aplicación se ejecutan durante las [tareas](tasks.md).
 
-Para la demostración de diciembre, aplicar T063 y ejecutar `npm run demo:seed -- 2026-12` en
-una base exclusiva de demo. Validar del 1 al 31 con un reloj de prueba anterior a las
+Para la demostración de diciembre, ejecutar `npm run demo:seed -- 2026-12` en una base
+exclusiva de demo. La carga inicial genera 558 salidas. Validar del 1 al 31 con un reloj de prueba anterior a las
 salidas. Usar una fecha futura respecto al día de la sustentación cuando se ensaye con el
 reloj normal. El caso sin salidas de la tabla usa el fixture de ocho vuelos en un entorno aislado.
 
@@ -32,6 +32,7 @@ SPECIFY_FEATURE_DIRECTORY=docs/specs/reservas-vuelos/incrementos/experiencia-nac
 | Caso | Datos y acciones | Resultado observable |
 | --- | --- | --- |
 | Búsqueda nacional y cambio de origen | Escribir Bogotá a mano y buscar también por BOG. Elegir Cali y cambiar el origen a MDE. Repetir con Cartagena. | El Dorado aparece en las sugerencias. Cali se invalida al cambiar a MDE. Cartagena se conserva. Con teclado y en teléfono, se puede elegir otra opción y buscar. |
+| Distribución del buscador y la cabina | Revisar solo ida e ida y regreso a 320, 375, 600, 768, 1024, 1280, 1440 y 1920 píxeles. Abrir la cabina de seis columnas a 320 píxeles. | Los controles quedan dentro del formulario y no se superponen. Se crean filas cuando falta espacio. La cabina compacta las plazas y conserva filas, pasillo y códigos. |
 | Calendario mensual para la sustentación | Cargar la demo en una base de pruebas. Buscar para dos pasajeros en los seis trayectos, cada día del 1 al 31 de diciembre de 2026, con el reloj anterior a la primera salida. Elegir un vuelo del 31 en el navegador. Adelantar el reloj hasta después de la primera salida de ese día y repetir la consulta. | Las 186 búsquedas iniciales ofrecen al menos tres salidas a distintas horas. El vuelo elegido permite continuar. Al avanzar el reloj, desaparecen las salidas pasadas y se conservan las futuras que sigan siendo elegibles. |
 | Ruta válida sin salidas | Buscar BOG a MDE el 16 de diciembre con el reloj del fixture. | Mensaje de sin salidas para esa fecha y filtros conservados. Una ruta inexistente o un código no seleccionado requieren corregir campos, con mensaje distinto. |
 | Solo ida y regreso | Elegir el vuelo DEMO-BM-01. Comparar DEMO-MB-00 y DEMO-MB-01 como regreso en sus fechas. | Solo ida continúa a pasajeros. El regreso temprano no es seleccionable. Con los tramos aptos se pasa a los datos de pasajeros. |
@@ -53,5 +54,7 @@ npm test
 npm run test:e2e
 ```
 
-Preparar la sesión administrativa mediante una cuenta de ambiente de prueba. Usar únicamente los
-pasajeros del fixture y una base de desarrollo o de pruebas separada de los datos de una demo viva.
+Preparar la sesión administrativa de la demo con `npm run demo:admin -- operador-demo`
+y la credencial definida en `DEMO_ADMIN_PASSWORD`. La compra y el panel se comprueban en
+contextos independientes del navegador. Usar únicamente los pasajeros del fixture y una base
+de desarrollo o de pruebas separada de los datos de una demo viva.

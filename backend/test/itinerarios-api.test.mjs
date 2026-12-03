@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { consulta } from '../../test/support/api.mjs';
 import { crearEscenario } from '../../test/support/entorno.mjs';
 import colombia from '../../docs/specs/reservas-vuelos/incrementos/experiencia-nacional/fixtures/colombia.json' with { type: 'json' };
 
-export function operarViaje(escenario, sesion, ruta, method = 'GET', cuerpo) {
-  return consulta(escenario, '/api/itinerarios' + ruta, {
-    method,
-    headers: { ...escenario.cabecerasSesion(sesion), ...(cuerpo === undefined ? {} : { 'content-type': 'application/json' }) },
-    body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
-  });
-}
+import { operarViaje } from '../../test/support/viajes.mjs';
 
 test('el borrador valida los tramos, los pasajeros y su sesión titular', async (t) => {
   const escenario = await crearEscenario({ nacional: true });
@@ -30,7 +23,9 @@ test('el borrador valida los tramos, los pasajeros y su sesión titular', async 
   assert.deepEqual(invalido.cuerpo.campos, ['pasajeros.1.correoDemo']);
   assert.equal((await operar('/' + id + '/pasajeros', 'PUT', { pasajeros })).estado, 200);
   assert.equal((await operar('/' + id)).cuerpo.pasajeros.length, 2);
-  const ajuste = await operar('/' + id, 'PATCH', { tipo: 'solo-ida', idaId: viaje.idaId, cantidadPasajeros: 1 });
+  const anterior = { vueloId: viaje.regresoId, pasajeroOrden: 1, asientoId: '2A' };
+  const ajuste = await operar('/' + id, 'PATCH', { tipo: 'solo-ida', idaId: viaje.idaId, cantidadPasajeros: 1, asignaciones: [anterior] });
   assert.equal(ajuste.estado, 200);
   assert.deepEqual(ajuste.cuerpo.pasajeros.map(({ nombre }) => nombre), [pasajeros[0].nombre]);
+  assert.deepEqual(ajuste.cuerpo.asignacionesInvalidadas, [anterior]);
 });

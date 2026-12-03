@@ -17,7 +17,7 @@ export async function leerAsientos(escenario) {
 }
 
 export async function leerOcupacion(escenario) {
-  const respuesta = await consulta(escenario, `${vuelo}/ocupacion`);
+  const respuesta = await consulta(escenario, `${vuelo}/ocupacion`, { headers: await escenario.cabecerasAdmin() });
   assert.equal(respuesta.estado, 200, 'La ocupación del vuelo debe estar disponible.');
   return respuesta.cuerpo;
 }
@@ -44,10 +44,10 @@ export async function obtenerBloqueo(escenario, sesion, asientoId) {
   return respuesta.cuerpo.bloqueoId;
 }
 
-export async function abrirEventos(t, escenario, sesion) {
+export async function abrirEventos(t, escenario, sesion, vueloId = 'V001') {
   const conexion = new AbortController();
   t.after(() => conexion.abort());
-  const respuesta = await fetch(new URL(`${vuelo}/eventos`, escenario.url), {
+  const respuesta = await fetch(new URL(`/api/vuelos/${encodeURIComponent(vueloId)}/eventos`, escenario.url), {
     headers: { ...escenario.cabecerasSesion(sesion), accept: 'text/event-stream' },
     signal: AbortSignal.any([conexion.signal, AbortSignal.timeout(5_000)]),
   });

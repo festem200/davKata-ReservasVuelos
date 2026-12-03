@@ -4,6 +4,7 @@ type ErrorApi = {
   asientoId?: string;
   vueloId?: string;
   estado?: 'bloqueado' | 'ocupado';
+  campos?: string[];
 };
 
 export class ProblemaApi extends Error {

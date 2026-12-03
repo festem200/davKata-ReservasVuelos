@@ -4,7 +4,7 @@ import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 type Estado<T> = { datos: T | null; sinConexion: boolean; error: string | null; codigo?: string };
 const inicial: Estado<never> = { datos: null, sinConexion: false, error: null };
 
-export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura: string | null) {
+export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura: string | null, sesion?: string) {
   const [resultado, guardar] = useState<{ lectura: string; estado: Estado<T> } | null>(null);
   const actualizar = useRef<() => void>(() => {});
 
@@ -19,6 +19,15 @@ export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura
     let pendiente = false;
     let sinConexion = false;
     let datos: T | null = null;
+    const tipos = tipo.split(' ');
+
+    function sesionTerminada(error: unknown) {
+      if (!(error instanceof ProblemaApi) || error.datos.codigo !== 'ADMIN_REQUERIDO' || controlador.signal.aborted) return;
+      clearTimeout(reintento);
+      conexion?.close();
+      controlador.abort();
+      guardar({ lectura: ruta, estado: { datos: null, sinConexion: false, error: error.message, codigo: 'ADMIN_REQUERIDO' } });
+    }
 
     async function leer() {
       pendiente = true;
@@ -35,6 +44,7 @@ export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura
           } catch (error) {
             if (controlador.signal.aborted || pendiente) continue;
             const codigo = error instanceof ProblemaApi ? error.datos.codigo : undefined;
+            if (codigo === 'ADMIN_REQUERIDO') { sesionTerminada(error); return; }
             guardar({ lectura: ruta, estado: { datos, sinConexion, error: mensajeDeError(error), codigo } });
           }
         }
@@ -57,9 +67,10 @@ export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura
           estado: { ...(actual?.lectura === ruta ? actual.estado : inicial), sinConexion },
         }));
         if (datos === null) void leer();
+        if (sesion) void consultar(sesion, { signal: controlador.signal }).catch(sesionTerminada);
         if (fuente.readyState === EventSource.CLOSED) reintento = setTimeout(conectar, 1_000);
       };
-      fuente.addEventListener(tipo, leer);
+      for (const evento of tipos) fuente.addEventListener(evento, leer);
     }
 
     conectar();
@@ -70,7 +81,7 @@ export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura
       controlador.abort();
       actualizar.current = () => {};
     };
-  }, [eventos, tipo, lectura]);
+  }, [eventos, tipo, lectura, sesion]);
 
   return { ...(resultado?.lectura === lectura ? resultado?.estado : inicial), actualizar };
 }

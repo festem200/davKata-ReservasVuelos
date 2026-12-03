@@ -27,12 +27,13 @@ público, sin identidad de otra persona.
 | --- | --- |
 | `POST /api/itinerarios` | Recibe tipo, ida, regreso opcional y cantidad. Devuelve ID y detalle del borrador propio tras validar tramos. |
 | `GET /api/itinerarios/:id` | Estado del borrador propio, tramos y avances recuperables. Las respuestas de errores no exponen datos del pasajero. |
-| `PATCH /api/itinerarios/:id` | Cambia tramos o cantidad en un borrador editable, conserva los datos compatibles e identifica las asignaciones invalidadas. Con un bloqueo vigente, responde con el contexto de pago para retomar o dejar que el bloqueo expire. |
+| `PATCH /api/itinerarios/:id` | Cambia tramos o cantidad en un borrador editable, conserva los datos compatibles e identifica las asignaciones provisionales invalidadas si el cliente las envía. Con un bloqueo vigente, responde con el contexto de pago para retomar o dejar que el bloqueo expire. |
 | `PUT /api/itinerarios/:id/pasajeros` | Registra los pasajeros ficticios del titular. Valida cantidad y campos, con errores señalados por ordinal y campo. |
 | `POST /api/itinerarios/:id/bloqueos` | Recibe asignaciones de pasajero, vuelo y plaza. `201` con resultado del conjunto y sus plazos, o `409` con las plazas en conflicto y cero altas del intento. |
 | `GET /api/itinerarios/:id/pago` | Devuelve campos del resumen, total COP, plazos y estado vigente del conjunto. Permite retomar el pago en la misma sesión. |
 | `POST /api/itinerarios/:id/pago/actividad` | Renueva inactividad del conjunto vigente. Recibe un cuerpo vacío y conserva el límite absoluto. |
 | `POST /api/itinerarios/:id/pago/confirmacion` | Recibe solo `pagoFicticio: true`. `201` con código y boletos al confirmar el conjunto. Un reintento propio devuelve `200` con la misma confirmación. La falta de vigencia o elegibilidad produce `409` y cero boletos nuevos. |
+| `GET /api/itinerarios/:id/pago/confirmacion` | Recupera el código y los boletos ya emitidos para la sesión compradora titular. |
 
 Los importes de vuelos y asientos son devueltos por el servidor. La UI muestra la suma del
 resumen. Los campos de tarjeta permanecen en el formulario. El flujo individual y el agrupado
@@ -63,3 +64,6 @@ o reconexión recupera cambios perdidos. Si llega un evento mientras hay una lec
 vuelve a invalidar la instantánea. Cambiar de vuelo cancela la suscripción previa y descarta las
 lecturas atrasadas. Expiración y cierre de sesión producen salida del panel en lugar de reconexiones
 indefinidas.
+
+La búsqueda puede volver a consultar la capacidad al recibir `capacidad.actualizada` en el canal
+general. Este evento incluye únicamente el identificador del vuelo.

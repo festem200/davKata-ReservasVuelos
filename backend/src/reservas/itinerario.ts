@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
-import type { Borrador, PasajeroDemo, SeleccionViaje } from '../../../shared/contratos.ts';
+import type { Asignacion, Borrador, PasajeroDemo, SeleccionViaje } from '../../../shared/contratos.ts';
 import { ErrorPublico, identificador } from '../http/errores.ts';
 import { enTransaccion } from '../infra/postgres.ts';
 import type { Reloj } from '../infra/reloj.ts';
@@ -115,10 +115,15 @@ export function servicioItinerario(pool: Pool, ahora: Reloj) {
         cliente, await leerItinerario(cliente, id, sesion, ahora(), true),
       ));
     },
-    async actualizar(id: string, sesion: string, seleccion: SeleccionViaje) {
+    async actualizar(id: string, sesion: string, cambios: Record<string, unknown> | undefined, asignaciones: Asignacion[]) {
       return enTransaccion(pool, async (cliente) => {
         const actual = await leerItinerario(cliente, id, sesion, ahora(), true);
         if (actual.estado !== 'borrador') return publicarItinerario(cliente, actual);
+        const seleccion = validarSeleccion({
+          ...actual, ...cambios,
+          regresoId: cambios?.tipo === 'solo-ida' && cambios.regresoId === undefined ? null
+            : cambios?.regresoId === undefined ? actual.regresoId : cambios.regresoId,
+        });
         const instante = ahora();
         await validarTramos(cliente, seleccion, instante);
         const { rows: [viaje] } = await cliente.query<Itinerario>(`
@@ -126,7 +131,10 @@ export function servicioItinerario(pool: Pool, ahora: Reloj) {
             actualizado_en=$6 WHERE id=$1 RETURNING ${datos}
         `, [id, seleccion.tipo, seleccion.idaId, seleccion.regresoId, seleccion.cantidadPasajeros, new Date(instante)]);
         await cliente.query('DELETE FROM pasajeros WHERE itinerario_id=$1 AND orden>$2', [id, seleccion.cantidadPasajeros]);
-        return publicarItinerario(cliente, viaje);
+        const borrador = await publicarItinerario(cliente, viaje);
+        const ids = new Set([viaje.idaId, viaje.regresoId]);
+        return { ...borrador, asignacionesInvalidadas: asignaciones.filter((plaza) =>
+          !ids.has(plaza.vueloId) || plaza.pasajeroOrden > viaje.cantidadPasajeros) };
       });
     },
     async guardarPasajeros(id: string, sesion: string, entrada: unknown) {

@@ -63,6 +63,14 @@ npm run build
 npm start
 ```
 
-Abre `http://127.0.0.1:3000`. Busca `BOG` a `MDE` en una fecha futura del mes cargado. La búsqueda muestra las salidas que aún puedes elegir según la hora de Bogotá. Selecciona un asiento, inicia el pago y completa el formulario con datos ficticios. El boleto muestra el código de la reserva. Abre **Ocupación** desde otro contexto del navegador, elige el mismo vuelo y comprueba los cambios de bloqueo y confirmación.
+Abre `http://127.0.0.1:3000`. Busca Bogotá a Medellín en una fecha futura del mes cargado.
+La búsqueda muestra las salidas que aún puedes elegir según la hora de Bogotá. Registra los
+pasajeros ficticios, elige los asientos, inicia el pago y completa el formulario. El boleto muestra
+el código de la reserva. En otro contexto, inicia sesión desde **Ocupación**, elige el mismo vuelo
+y comprueba los cambios de la plaza y los totales.
+
+Para crear la cuenta de la demo, define `DEMO_ADMIN_PASSWORD` en la terminal y ejecuta
+`npm run demo:admin -- operador-demo` con la misma `DATABASE_URL`. Tus credenciales se
+introducen en `/admin/ingreso`.
 
 `PORT` cambia el puerto local. Mantén el mismo `SESSION_SECRET` durante un reinicio para recuperar los bloqueos vigentes.

@@ -38,4 +38,30 @@ export type Borrador = SeleccionViaje & {
   estado: 'borrador' | 'bloqueado' | 'vencido' | 'confirmado';
   tramos: Vuelo[];
   pasajeros: PasajeroDemo[];
+  asignacionesInvalidadas?: Asignacion[];
+  pago?: ResumenViaje;
+};
+export type Asignacion = { pasajeroOrden: number; vueloId: string; asientoId: string };
+export type ResumenViaje = Plazos & { asignaciones: Asignacion[]; tramos: Vuelo[]; totalCOP: number };
+export type ConfirmacionViaje = {
+  codigoConfirmacion: string;
+  totalCOP: number;
+  boletos: {
+    pasajeroOrden: number; nombre: string; apellidos: string;
+    asignaciones: { vueloId: string; asientoId: string; codigoReserva: string }[];
+  }[];
+};
+export type PlazaCabina = Asiento & { fila: number | null; columna: string | null };
+export type DatosCabina = {
+  configuracionId: string | null;
+  filas: number[];
+  columnas: string[];
+  pasillos: number[];
+  plazas: PlazaCabina[];
+};
+export type OcupacionCabina = {
+  vuelo: Pick<Vuelo, 'id' | 'origen' | 'destino' | 'salida'>;
+  cabina: DatosCabina;
+  totales: Ocupacion;
+  leidoEn: string;
 };

@@ -192,3 +192,54 @@ test('HU-04.3 al confirmar baja bloqueados y sube ocupados', async (t) => {
   await confirmarReserva(escenario, 'A', bloqueoId);
   assert.deepEqual(await leerOcupacion(escenario), { disponibles: 2, bloqueados: 0, ocupados: 1 });
 });
+
+test('el bloqueo agrupado y el individual respetan ambos órdenes de admisión', async (t) => {
+  for (const ganaGrupo of [false, true]) {
+    await t.test(ganaGrupo ? 'grupo llega primero' : 'individual llega primero', async (t) => {
+      const { asignaciones, prepararViaje, operarViaje } = await import('../../test/support/viajes.mjs');
+      const { consulta } = await import('../../test/support/api.mjs');
+      const { diferida } = await import('../../test/support/entorno.mjs');
+      const primero = diferida();
+      const segundo = diferida();
+      const continuar = diferida();
+      const escenario = await crearEscenario({ nacional: true, alRegistrarInicioDePago({ sesion }) {
+        if (sesion === (ganaGrupo ? 'A' : 'B')) { primero.resolve(); return continuar.promise; }
+        segundo.resolve();
+      } });
+      t.after(() => { continuar.resolve(); return escenario.cerrar(); });
+      const ruta = await prepararViaje(escenario);
+      const lote = () => operarViaje(escenario, 'A', ruta + '/bloqueos', 'POST', { asignaciones });
+      const individual = () => consulta(escenario, '/api/vuelos/DEMO-BM-01/asientos/12A/bloqueos',
+        { method: 'POST', headers: escenario.cabecerasSesion('B') });
+      if (!ganaGrupo) {
+        // El rojo falla inmediatamente si todavía no existe la operación de grupo.
+        const incompatible = await operarViaje(escenario, 'A', ruta + '/bloqueos', 'POST', { asignaciones: [] });
+        assert.equal(incompatible.estado, 400);
+      }
+      const primeraSolicitud = (ganaGrupo ? lote : individual)();
+      await Promise.race([primero.promise, primeraSolicitud.then((r) => assert.fail('no registró el primer turno: ' + r.estado))]);
+      const segundaSolicitud = (ganaGrupo ? individual : lote)();
+      await segundo.promise;
+      continuar.resolve();
+      const [alta, conflicto] = await Promise.all([primeraSolicitud, segundaSolicitud]);
+      assert.equal(alta.estado, 201);
+      assert.equal(conflicto.estado, 409);
+      assert.equal(conflicto.cuerpo.asientoId, '12A');
+      assert.equal((await escenario.leerBloqueosActivos('DEMO-MB-01', '2B')).length, ganaGrupo ? 1 : 0);
+    });
+  }
+});
+
+test('el primer aviso del lote se observa después de persistir las cuatro plazas', async (t) => {
+  const { prepararViaje, operarViaje, asignaciones } = await import('../../test/support/viajes.mjs');
+  const escenario = await crearEscenario({ nacional: true });
+  t.after(() => escenario.cerrar());
+  const ruta = await prepararViaje(escenario);
+  const eventos = await abrirEventos(t, escenario, 'B', 'DEMO-BM-01');
+  const notificado = eventos.esperar('asiento.actualizado', (a) => a.estado === 'bloqueado').then(async () => {
+    for (const plaza of asignaciones) assert.equal((await escenario.leerBloqueosActivos(plaza.vueloId, plaza.asientoId)).length, 1);
+  });
+  const alta = await operarViaje(escenario, 'A', ruta + '/bloqueos', 'POST', { asignaciones });
+  assert.equal(alta.estado, 201);
+  await notificado;
+});

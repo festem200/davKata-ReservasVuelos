@@ -7,6 +7,7 @@ import { promisify } from 'node:util';
 import pg from 'pg';
 import { servicioDePago } from '../src/reservas/pago.ts';
 import { servicioDeBloqueos } from '../src/reservas/servicio.ts';
+import { buscarVuelos } from '../src/vuelos/busqueda.ts';
 import { crearBaseAislada } from './base-aislada.ts';
 
 const ejecutar = promisify(execFile);
@@ -40,7 +41,15 @@ test('la demo carga tres horarios diarios en diciembre y conserva el inventario 
       const diasDeRuta = cobertura.filter((fila) => fila.origen === origen && fila.destino === destino);
       assert.deepEqual(diasDeRuta.map((fila) => fila.fecha), fechas, origen + ' a ' + destino);
       assert.ok(diasDeRuta.every((fila) => fila.horarios >= 3 && fila.elegible), origen + ' a ' + destino);
+      const reloj = Date.parse('2026-12-01T05:00Z');
+      for (const fecha of fechas) {
+        const vuelos = await buscarVuelos(pool, { origen, destino, fecha, pasajeros: 2 }, reloj);
+        assert.ok(vuelos.filter((vuelo) => vuelo.elegible).length >= 3, origen + ' a ' + destino + ' el ' + fecha);
+      }
     }
+    const ultimoDia = await buscarVuelos(pool, { origen: 'BOG', destino: 'MDE', fecha: '2026-12-31', pasajeros: 2 },
+      Date.parse('2026-12-31T13:31Z'));
+    assert.deepEqual(ultimoDia.map(({ id }) => id), ['M102-20261231', 'M103-20261231']);
     const antes = await pool.query('SELECT vuelo_id FROM vuelos ORDER BY vuelo_id');
     const { rows: dias } = await pool.query(`
       SELECT (salida AT TIME ZONE 'America/Bogota')::date::text AS fecha,

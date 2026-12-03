@@ -1,15 +1,12 @@
 export function crearCola() {
-  const turnos = new Map<string, Promise<void>>();
+  let ultimo = Promise.resolve();
   return async function enOrden<T>(
-    vueloId: string,
-    asientoId: string,
     registrar: () => void | Promise<void>,
     ejecutar: () => Promise<T>,
   ) {
-    const clave = JSON.stringify([vueloId, asientoId]);
-    const anterior = turnos.get(clave);
+    const anterior = ultimo;
     const turno = Promise.withResolvers<void>();
-    turnos.set(clave, turno.promise);
+    ultimo = turno.promise;
     try {
       const notificacion = Promise.resolve().then(registrar);
       const [registro] = await Promise.allSettled([notificacion, anterior]);
@@ -17,7 +14,12 @@ export function crearCola() {
       return await ejecutar();
     } finally {
       turno.resolve();
-      if (turnos.get(clave) === turno.promise) turnos.delete(clave);
     }
   };
+}
+
+export function crearAdmision(avisar?: (plaza: { sesion: string; vueloId: string; asientoId: string }) => void | Promise<void>) {
+  const enOrden = crearCola();
+  return <T>(plaza: { sesion: string; vueloId: string; asientoId: string }, ejecutar: () => Promise<T>) =>
+    enOrden(() => avisar?.(plaza), ejecutar);
 }
