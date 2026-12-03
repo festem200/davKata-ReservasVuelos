@@ -83,9 +83,7 @@ Documentamos por qué vuelos, reservas y actualizaciones se despliegan juntos co
 
 Comparamos Serverless, Clean Architecture y monorepo con las decisiones de la kata. Conservamos la instancia única de Express para ordenar solicitudes y entregar actualizaciones por SSE. Aplicaremos el principio de separar las reglas de reservas de los detalles técnicos para facilitar TDD. La estructura Git ya reúne frontend, backend y el espacio compartido en un monorepo. [Comparación de arquitectura](architecture.md#serverless-clean-architecture-y-monorepo)
 
-## 2 de diciembre de 2026 | Diseño de despliegue en AWS
 
-Revisamos el despliegue exitoso de `davKata-CoreEcommerce` como referencia. Propusimos una sola imagen para React y Express, ECR para almacenarla, ECS con Fargate para ejecutarla, un balanceador HTTPS y PostgreSQL en RDS. Para esta kata, el reemplazo de una tarea antes de iniciar la siguiente conserva un solo punto de recepción a costa de una interrupción durante las actualizaciones. Registramos las pruebas que deben verificar el orden de llegada, SSE y la reconexión en AWS. [Diseño de despliegue](aws.md)
 
 ## 2 de diciembre de 2026 | Tablero y simulación de liderazgo
 
@@ -97,7 +95,7 @@ Publicamos en la Wiki una portada y dos guías para consultar los ejemplos de AP
 
 ## 2 de diciembre de 2026 | Especificación de IaC y desglose para TDD
 
-Separamos la responsabilidad de publicar la imagen de la aplicación de la responsabilidad de aprovisionar y actualizar AWS. La propuesta conecta ambos repositorios mediante el digest de la imagen y la evidencia de sus pruebas. Registramos 13 subtareas bajo las cuatro historias y cuatro bajo la tarea principal de IaC. La matriz de TDD convierte los 14 criterios en casos funcionales e identifica las decisiones que deben cerrarse antes de escribir las pruebas. [Especificación de IaC](iac.md) · [Plan TDD](specs/reservas-vuelos/plan-tdd.md) · [Trabajo de IaC](https://github.com/festem200/davKata-ReservasVuelos/issues/18)
+Documentamos la planificación de TDD y sus criterios funcionales. [Plan TDD](specs/reservas-vuelos/plan-tdd.md)
 
 ## 2 de diciembre de 2026 | Fase roja de TDD
 
@@ -175,9 +173,8 @@ Documentamos la denegación de inventario (OWASP OAT-021), DoS y los controles d
 
 ## 2 de diciembre de 2026 | Diagramas de diseño para revisión
 
-Preparamos los diagramas del monolito modular, el despliegue en AWS y el modelo lógico PostgreSQL. Usamos los archivos editables de draw.io y las vistas PNG de `davKata-CoreEcommerce` como referencia de formato. Vinculamos las vistas con los contratos vigentes y con los criterios de ciberseguridad. [Diagramas](diagrams/README.md)
+Preparamos los diagramas del monolito modular y el modelo lógico PostgreSQL. [Diagramas](diagrams/README.md)
 
-El diseño de AWS muestra HTTPS en el ALB, ECS y RDS en redes privadas, permisos OIDC, secretos y registros. Conserva una sola tarea en la demo. La evolución propuesta incorpora un punto común de orden por asiento, una tabla *outbox* transaccional y distribución a cada tarea para SSE. Quedan por definir la salida de red desde ECS, la adopción de WAF y los servicios de coordinación y distribución para varias tareas. [Seguridad en AWS](aws.md#seguridad-del-despliegue) · [Escalamiento](aws.md#evolución-con-varias-tareas)
 
 Exportamos los tres archivos con draw.io y revisamos visualmente sus PNG. Validamos las referencias de las celdas en XML, las imágenes y los enlaces locales de los documentos de diseño. El incremento queda listo para revisar antes de implementar.
 
@@ -217,13 +214,13 @@ Pasaron seis casos de API y cuatro de Chromium. Se comprobaron las tres transici
 
 Configuramos la carga idempotente de vuelos, la compilación de React y el arranque de Express con PostgreSQL. Reproducimos y corregimos la pérdida de reconexión tras un `503` transitorio. Revisamos los errores públicos y el alcance del pago ficticio. La demo se ejecutó con una base distinta de la de pruebas. En dos contextos de Chromium se comprobó búsqueda, selección, bloqueo, pago, boleto y ocupación. La revisión adaptable incluyó 375, 768, 1024 y 1440 píxeles.
 
-Node.js 24 y PostgreSQL 18.7 ejecutaron 31 pruebas de Node y 15 de Chromium en verde. También pasaron TypeScript, la compilación y la auditoría de dependencias de producción. La versión candidata de integración es `0.1.0-alpha.1`. Sigue la comprobación de su imagen y la preparación de evidencia para AWS. [Guía de inicio](specs/reservas-vuelos/quickstart.md)
+Node.js 24 y PostgreSQL 18.7 ejecutaron 31 pruebas de Node y 15 de Chromium en verde. También pasaron TypeScript, la compilación y la auditoría de dependencias de producción. La versión candidata de integración es `0.1.0-alpha.1`. Sigue la comprobación de su imagen y la preparación de evidencia de la demo. [Guía de inicio](specs/reservas-vuelos/quickstart.md)
 
 ## 2 de diciembre de 2026 | Evidencia de la imagen candidata
 
 Construimos `v0.1.0-alpha.1` para Linux x86-64 desde el commit integrado del PR #105 y cotejamos su digest con el manifiesto local. Reemplazamos el contenedor sobre PostgreSQL persistente. La pestaña titular mantuvo su cookie y el plazo original, la sesión ajena recibió `404` y el panel reconectó. La confirmación posterior mostró el boleto y actualizó los totales sin recarga.
 
-Cotejamos el checklist del enunciado con el arranque, el recorrido en dos sesiones y la documentación obligatoria. Queda preparada la evidencia de T046. La publicación en AWS requiere concretar el ambiente, la región, la cuenta y el dominio. [Evidencia de la candidata](aws.md#evidencia-de-la-candidata-de-integración) · [Contrato de IaC](iac.md#registro-de-la-candidata)
+Cotejamos el checklist con el arranque, el recorrido en dos sesiones y la documentación obligatoria. Queda preparada la evidencia de T046.
 
 ## 2 de diciembre de 2026 | Calendario mensual de la demo
 

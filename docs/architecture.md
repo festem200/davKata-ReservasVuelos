@@ -36,21 +36,20 @@ Para el prototipo ejecutaremos una sola instancia de la API, así las solicitude
 
 | Decisión | Qué define | Aplicación a la kata |
 | --- | --- | --- |
-| Serverless | Cómo se ejecuta y escala la aplicación en infraestructura gestionada. | Para la demo elegimos una instancia de Express que recibe las solicitudes y mantiene las conexiones SSE. En un diseño con funciones que ejecutan solicitudes en instancias distintas, habría que compartir el orden de recepción por asiento y coordinar la entrega de los cambios a los clientes conectados. [Concurrencia de AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
+| Serverless | Cómo se ejecuta y escala la aplicación en infraestructura gestionada. | Para la demo elegimos una instancia de Express que recibe las solicitudes y mantiene las conexiones SSE. En un diseño con funciones que ejecutan solicitudes en instancias distintas, habría que compartir el orden de recepción por asiento y coordinar la entrega de los cambios a los clientes conectados. |
 | Clean Architecture | Cómo se orientan las dependencias del código para separar las reglas de negocio de los detalles técnicos. | Aplicaremos ese principio dentro del módulo de reservas. Las reglas de disponibilidad y vencimiento se podrán probar por separado, con Express, PostgreSQL y SSE en los bordes. Esta separación encaja dentro del monolito modular. [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html#the-dependency-rule) |
 | Monorepo | Dónde se versiona el código de varias aplicaciones o paquetes. | Ya adoptamos esa estructura con `frontend/`, `backend/` y `shared/` en el mismo repositorio Git. Así, el contrato y el cliente que lo consume pueden evolucionar en la misma pull request. Los módulos internos del backend, como vuelos y reservas, separan las responsabilidades de negocio. [Monorepos](https://nx.dev/docs/kb/what-is-a-monorepo) |
 
-La [propuesta de despliegue en AWS](aws.md) combina el monolito modular con Fargate, la opción serverless para contenedores en la que AWS administra las máquinas que los ejecutan. [AWS Fargate](https://aws.amazon.com/fargate/)
 
 ## Por qué PostgreSQL para las reservas
 
-Elegimos PostgreSQL para modelar la relación entre vuelos, asientos, bloqueos y reservas, proteger sus reglas de integridad y consultar la ocupación a partir de los datos guardados. La propuesta en AWS usa Amazon RDS para PostgreSQL. [Diseño en AWS](aws.md#componentes-propuestos)
+Elegimos PostgreSQL para modelar la relación entre vuelos, asientos, bloqueos y reservas, proteger sus reglas de integridad y consultar la ocupación a partir de los datos guardados.
+
 
 - **Identificar cada asiento dentro de su vuelo.** El asiento 12A puede existir en varios vuelos. Una restricción única sobre el par vuelo y asiento permite identificar cada asiento del inventario sin duplicarlo. Las claves foráneas pueden vincular una reserva con un asiento que exista en ese vuelo. [Restricciones de PostgreSQL](https://www.postgresql.org/docs/current/ddl-constraints.html)
 - **Confirmar la reserva completa en una transacción.** Si el bloqueo sigue vigente y corresponde al comprador, la operación registra la reserva y pasa el asiento a ocupado. Si la transacción falla, descarta ambos cambios. La API registra el orden de llegada para decidir quién tiene prioridad cuando dos personas solicitan el mismo asiento. [Transacciones de PostgreSQL](https://www.postgresql.org/docs/current/tutorial-transactions.html) · [Orden de llegada](#propuesta-para-el-primer-incremento)
 - **Consultar la ocupación del vuelo.** El panel puede obtener sus tres totales contando los asientos del vuelo agrupados por estado. Para el primer diseño, la consulta puede calcular esos totales a partir del inventario. [Agregaciones de PostgreSQL](https://www.postgresql.org/docs/current/tutorial-agg.html) · [Panel de ocupación](specs/reservas-vuelos/dashboard-hu-04.md)
 
-Amazon DynamoDB también es una alternativa viable. Podríamos identificar el asiento por vuelo y código, actualizarlo con la condición de que siga disponible y usar una transacción para confirmar la reserva. Su diseño parte de las consultas que se necesitan, como buscar vuelos por ruta y fecha o leer los asientos de un vuelo. La elección de PostgreSQL se basa en que las relaciones, las restricciones de integridad y los conteos por estado se pueden expresar directamente en el mismo modelo. Esta decisión es de diseño y se podrá revisar con resultados de carga y costos cuando se mida el prototipo. [Escrituras condicionales en DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [Transacciones en DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html) · [Modelado en DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)
 
 ## Concurrencia y estado en tiempo real
 
@@ -62,7 +61,7 @@ La selección del asiento es provisional. Cuando dos sesiones intentan iniciar e
 2. **Persistencia.** Usar PostgreSQL para comprobar la disponibilidad y guardar el bloqueo en una operación atómica. El servidor procesa las solicitudes según el orden registrado y responde después de que la base de datos confirma el resultado. [Transacciones en PostgreSQL](https://www.postgresql.org/docs/current/tutorial-transactions.html)
 3. **Actualización en vivo.** El cliente consulta e inicia el pago mediante HTTP. Usar Server-Sent Events (SSE) para que el servidor publique a las sesiones del vuelo los cambios ya guardados. Al reconectar, el cliente recupera el estado vigente y vuelve a recibir las actualizaciones. [Estándar de Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
 
-Si el despliegue requiere varias instancias, el orden de recepción necesita coordinación compartida y cada instancia necesita recibir los cambios confirmados para difundirlos a sus clientes SSE. [Evolución con varias tareas](aws.md#evolución-con-varias-tareas)
+Si el despliegue requiere varias instancias, el orden de recepción necesita coordinación compartida y cada instancia necesita recibir los cambios confirmados para difundirlos a sus clientes SSE.
 
 ## Denegación de inventario y sustentación
 
