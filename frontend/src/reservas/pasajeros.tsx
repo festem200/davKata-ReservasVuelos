@@ -13,7 +13,7 @@ const campos = [
 
 export function Pasajeros({ borrador, avanzar }: { borrador: Borrador; avanzar: (actual: Borrador) => void }) {
   const [error, fijarError] = useState<string>();
-  const [invalidos, fijarInvalidos] = useState<string[]>([]);
+  const [erroresCampo, fijarErroresCampo] = useState<Record<string, string>>({});
   const [guardando, fijarGuardando] = useState(false);
   async function guardar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -22,14 +22,18 @@ export function Pasajeros({ borrador, avanzar }: { borrador: Borrador; avanzar: 
       Object.fromEntries(campos.map(([clave]) => [clave, datos.get(`pasajeros.${indice + 1}.${clave}`)])));
     fijarGuardando(true);
     fijarError(undefined);
-    fijarInvalidos([]);
+    fijarErroresCampo({});
     try {
       avanzar(await consultar<Borrador>('/api/itinerarios/' + borrador.id + '/pasajeros', {
         method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pasajeros }),
       }));
     } catch (problema) {
       fijarError(mensajeDeError(problema));
-      if (problema instanceof ProblemaApi) fijarInvalidos(problema.datos.campos ?? []);
+      if (problema instanceof ProblemaApi) {
+        const mensaje = problema.datos.codigo === 'DOCUMENTO_DUPLICADO'
+          ? 'Esta cédula ya está registrada en esta reserva.' : 'Revisa este campo.';
+        fijarErroresCampo(Object.fromEntries((problema.datos.campos ?? []).map((campo) => [campo, mensaje])));
+      }
     } finally {
       fijarGuardando(false);
     }
@@ -42,13 +46,15 @@ export function Pasajeros({ borrador, avanzar }: { borrador: Borrador; avanzar: 
       return <fieldset key={orden} className="pasajero"><legend>Pasajero {orden}</legend>
         <div className="formulario">{campos.map(([clave, etiqueta, tipo]) => {
           const nombre = `pasajeros.${orden}.${clave}`;
-          const invalido = invalidos.includes(nombre);
-          return <label key={clave}>{etiqueta}
-            <input required aria-invalid={invalido} name={nombre} type={tipo} defaultValue={pasajero?.[clave] ?? ''}
-              maxLength={clave === 'correoDemo' ? 254 : 100} inputMode={clave === 'documentoDemo' ? 'numeric' : undefined}
-              aria-describedby={invalido ? nombre + '-error' : undefined} />
-            {invalido && <small className="error-campo" id={nombre + '-error'}>Revisa este campo.</small>}
-          </label>;
+          const errorCampo = erroresCampo[nombre];
+          return <div key={clave}>
+            <label>{etiqueta}
+              <input required aria-invalid={Boolean(errorCampo)} name={nombre} type={tipo} defaultValue={pasajero?.[clave] ?? ''}
+                maxLength={clave === 'correoDemo' ? 254 : 100} inputMode={clave === 'documentoDemo' ? 'numeric' : undefined}
+                aria-describedby={errorCampo ? nombre + '-error' : undefined} />
+            </label>
+            {errorCampo && <small className="error-campo" id={nombre + '-error'}>{errorCampo}</small>}
+          </div>;
         })}</div>
       </fieldset>;
     })}

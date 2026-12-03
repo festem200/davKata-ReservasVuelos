@@ -26,6 +26,12 @@
 - Las celdas accesibles informan código, estado y, solo en la vista de compra, su selección
   provisional. Bloqueado u ocupado no se ofrece para elegir. El mapa de cabina es un componente
   reutilizable de consulta o selección. Los pasillos no son celdas elegibles.
+- Al abrir cada tramo, activar el primer pasajero sin asiento. Al asignarle una plaza,
+  activar el siguiente pendiente del tramo y anunciar el cambio. La lista permite activar
+  cualquier pasajero para revisar o corregir su selección.
+- Cada pasajero debe tener una cédula distinta dentro del mismo viaje. Si se repite, indicar
+  el campo de cada repetición, conservar lo digitado y permanecer en Pasajeros. Compartir
+  correo o teléfono está permitido.
 - La cabina de la demo indica **Airbus A320**, **180 asientos** y **30 filas**. El mapa permite
   recorrer las plazas. En la compra, se puede saltar con **Ir a la fila** y las letras se mantienen
   visibles al recorrer el mapa dentro del fuselaje.

@@ -2,6 +2,7 @@ import type { ErrorRequestHandler } from 'express';
 
 const errores = {
   ENTRADA_INVALIDA: [400, 'Revisa los campos de la solicitud.'],
+  DOCUMENTO_DUPLICADO: [400, 'Cada pasajero debe tener una cédula distinta.'],
   FECHA_PASADA: [400, 'Elige el día actual del aeropuerto de origen o una fecha posterior.'],
   ADMIN_REQUERIDO: [401, 'Ingresa con una cuenta administrativa válida.'],
   SESION_REQUERIDA: [403, 'Vuelve al mapa para establecer tu sesión.'],

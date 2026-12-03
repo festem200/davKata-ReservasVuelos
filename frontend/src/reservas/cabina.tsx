@@ -50,13 +50,15 @@ export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, desha
 
   function mostrarPlaza(plaza: PlazaCabina) {
     const seleccionado = seleccionados.includes(plaza.asientoId);
+    const asignadoAOtro = seleccionado && activo !== plaza.asientoId;
     const estado = seleccionado ? 'seleccionado' : plaza.estado;
     const etiqueta = plaza.asientoId + ' ' + estado;
     const contenido = <><strong>{plaza.asientoId}</strong><span aria-hidden="true">{estado === 'ocupado' ? '×' : estado === 'bloqueado' ? '–' : estado === 'seleccionado' ? '✓' : '○'}</span></>;
     return alSeleccionar ? <button type="button" aria-label={etiqueta} aria-pressed={seleccionado}
       data-testid={'asiento-' + plaza.asientoId} className={'plaza-cabina ' + estado}
-      disabled={deshabilitada || plaza.estado !== 'disponible' || (seleccionado && activo !== plaza.asientoId)}
-      onClick={() => alSeleccionar(plaza)}>{contenido}
+      disabled={deshabilitada || plaza.estado !== 'disponible'} aria-disabled={asignadoAOtro || undefined}
+      tabIndex={asignadoAOtro ? -1 : undefined}
+      onClick={() => { if (!asignadoAOtro) alSeleccionar(plaza); }}>{contenido}
       <span aria-hidden="true" className="texto-oculto" data-testid={'estado-' + plaza.asientoId}>{plaza.estado}</span>
     </button>
       : <span aria-label={etiqueta} role="img" className={'plaza-cabina ' + estado}>{contenido}</span>;

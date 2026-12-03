@@ -51,6 +51,12 @@ function validarPasajeros(valor: unknown, cantidad: number) {
       documentoDemo: obtener('documentoDemo'), correoDemo: obtener('correoDemo'), telefonoDemo: obtener('telefonoDemo') };
   });
   if (campos.length) throw new ErrorPublico('ENTRADA_INVALIDA', { campos });
+  const documentos = new Set<string>();
+  for (const { orden, documentoDemo } of pasajeros) {
+    if (documentos.has(documentoDemo)) campos.push(`pasajeros.${orden}.documentoDemo`);
+    documentos.add(documentoDemo);
+  }
+  if (campos.length) throw new ErrorPublico('DOCUMENTO_DUPLICADO', { campos });
   return pasajeros;
 }
 
