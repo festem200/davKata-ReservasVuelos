@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Asignacion, Borrador, DatosCabina, ResumenViaje, Vuelo } from '../../../shared/contratos.ts';
 import { consultar, mensajeDeError, ProblemaApi, rutaVuelo } from '../api.ts';
 import { useEstadoEnVivo } from '../actualizaciones/estado-en-vivo.ts';
+import { Icono } from '../iconos.tsx';
 import { Cabina, LeyendaCabina } from './cabina.tsx';
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' });
@@ -104,8 +105,9 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
       </p>
       <h3>Pasajeros</h3>
       <ul className="lista-pasajeros">{borrador.pasajeros.map((p) => <li key={p.orden}>
-        <button className="secundario" type="button" aria-pressed={pasajeroOrden === p.orden} onClick={() => fijarPasajero(p.orden)}>
-          Pasajero {p.orden} · {p.nombre} {p.apellidos}
+        <button className="secundario tarjeta-pasajero" type="button" aria-pressed={pasajeroOrden === p.orden} onClick={() => fijarPasajero(p.orden)}>
+          <span className="avatar-pasajero"><Icono nombre="persona" /></span>
+          <span className="identidad-pasajero"><small>Pasajero {p.orden}</small><strong>{p.nombre} {p.apellidos}</strong></span>
         </button>
         <p>{borrador.tramos.map((vuelo, i) => (i ? 'Regreso ' : 'Ida ') +
           (asignaciones.find((asiento) => asiento.vueloId === vuelo.id && asiento.pasajeroOrden === p.orden)?.asientoId ?? 'sin elegir')).join(' · ')}</p>
@@ -118,7 +120,7 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
     <section className="plano-cabina">
       {borrador.tramos.length > 1 && <div className="acciones-viaje tramos-cabina">
         {borrador.tramos.map(({ id }, i) => <button key={id} type="button" className="secundario"
-          aria-pressed={tramo === i} onClick={() => cambiarTramo(i)}>{i === 0 ? 'Cabina de ida' : 'Cabina de regreso'}</button>)}
+          aria-pressed={tramo === i} onClick={() => cambiarTramo(i)}><Icono nombre={i === 0 ? 'avion' : 'volver'} />{i === 0 ? 'Cabina de ida' : 'Cabina de regreso'}</button>)}
       </div>}
       <h2 className="texto-oculto">{tramo ? 'Cabina de regreso' : 'Cabina de ida'} · {id}</h2>
       {lectura.sinConexion && <p role="status">Reconectando con la cabina…</p>}
@@ -130,8 +132,8 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
     </section>
     <div className="acciones-viaje acciones-cabina">
       <button className="principal" disabled={enviando || asignaciones.length !== borrador.tramos.length * borrador.cantidadPasajeros}
-        onClick={() => void iniciar()}>{enviando ? 'Bloqueando…' : 'Iniciar pago'}</button>
-      <button className="secundario" onClick={atras}>Volver a pasajeros</button>
+        onClick={() => void iniciar()}><Icono nombre="tarjeta" />{enviando ? 'Bloqueando…' : 'Iniciar pago'}</button>
+      <button className="secundario" onClick={atras}><Icono nombre="volver" />Volver a pasajeros</button>
     </div>
   </div>;
 }

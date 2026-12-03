@@ -3,6 +3,7 @@ import type { Aeropuerto, Asignacion, Borrador } from '../../../shared/contratos
 import { consultar, mensajeDeError } from '../api.ts';
 import { Pasajeros } from './pasajeros.tsx';
 import { AsientosViaje } from './asientos-viaje.tsx';
+import { Icono } from '../iconos.tsx';
 import { PortadaNacional } from '../vuelos/portada.tsx';
 
 export function Itinerario({ id }: { id: string }) {
@@ -21,7 +22,7 @@ export function Itinerario({ id }: { id: string }) {
   if (error) return <p role="alert">{error}</p>;
   if (!borrador) return <p role="status">Cargando tu viaje…</p>;
   if (borrador.estado === 'bloqueado' || borrador.estado === 'confirmado') {
-    return <a className="enlace-accion" href={'/viaje/' + id + '/pago'}>{borrador.estado === 'confirmado' ? 'Consultar boletos' : 'Retomar pago'}</a>;
+    return <a className="enlace-accion" href={'/viaje/' + id + '/pago'}><Icono nombre={borrador.estado === 'confirmado' ? 'boleto' : 'tarjeta'} />{borrador.estado === 'confirmado' ? 'Consultar boletos' : 'Retomar pago'}</a>;
   }
   if (borrador.estado === 'vencido') return <p>El viaje venció. <a href="/">Busca otro vuelo</a>.</p>;
 
@@ -44,7 +45,7 @@ export function Itinerario({ id }: { id: string }) {
     <div className="acciones-viaje"><button className="secundario" onClick={() => {
       fijarAviso(undefined);
       void consultar<Aeropuerto[]>('/api/aeropuertos').then(fijarCatalogo, (problema: unknown) => fijarAviso(mensajeDeError(problema)));
-    }}>Cambiar vuelos</button></div>
+    }}><Icono nombre="editar" />Cambiar vuelos</button></div>
     {aviso && <p role="status">{aviso}</p>}
     {paso === 'pasajeros' ? <Pasajeros borrador={borrador} avanzar={(actual) => { fijarBorrador(actual); fijarPaso('asientos'); }} />
       : <AsientosViaje borrador={borrador} asignaciones={asignaciones} fijarAsignaciones={fijarAsignaciones}

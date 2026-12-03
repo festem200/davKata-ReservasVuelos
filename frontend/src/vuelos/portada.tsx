@@ -4,15 +4,10 @@ import type { Aeropuerto, Asignacion, Borrador, SeleccionViaje, Vuelo } from '..
 import { useEstadoEnVivo } from '../actualizaciones/estado-en-vivo.ts';
 import { consultar, mensajeDeError } from '../api.ts';
 import { SelectorAeropuerto } from './selector-aeropuerto.tsx';
+import { EtiquetaCampo, Icono } from '../iconos.tsx';
 
 const moneda = new Intl.NumberFormat('es-CO', { currency: 'COP', style: 'currency', maximumFractionDigits: 0 });
 const hora = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', timeStyle: 'short' });
-
-function IconoFecha() {
-  return <svg className="icono-campo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <rect x="4" y="6" width="16" height="15" rx="2" /><path d="M8 3v6m8-6v6M4 11h16" />
-  </svg>;
-}
 
 export function PortadaNacional({ aeropuertos, editar, provisionales, alActualizar, cancelar }: {
   aeropuertos: Aeropuerto[]; editar?: Borrador; provisionales?: Asignacion[];
@@ -99,6 +94,7 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
       volverAlBuscador.current = !esRegreso;
       fijarPaso(esRegreso ? 'ida' : 'buscar');
     }}>
+      <Icono nombre="volver" />
       {esRegreso ? 'Volver a los vuelos de ida' : 'Editar búsqueda'}
     </button>
     <h1 id="titulo-resultados" ref={tituloPaso} tabIndex={-1}>{esRegreso ? 'Vuelos de regreso' : 'Vuelos de ida'}</h1>
@@ -119,7 +115,7 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
         </div>
         <div className="precio-vuelo"><strong>{moneda.format(vuelo.tarifa.monto * pasajeros)}</strong>
           <button type="button" className="principal" disabled={!vuelo.elegible || Boolean(temprano) || enviando}
-            aria-label={'Elegir vuelo ' + vuelo.id} onClick={() => void elegir(vuelo)}>Elegir vuelo</button>
+            aria-label={'Elegir vuelo ' + vuelo.id} onClick={() => void elegir(vuelo)}><Icono nombre="avion" />Elegir vuelo</button>
         </div>
       </li>;
     })}</ul>
@@ -134,8 +130,8 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
       </div>
       <form className="filtros-nacionales" onSubmit={buscar}>
         <fieldset className="tipo-viaje"><legend>Tipo de viaje</legend>
-          <label><input name="tipo" type="radio" checked={tipo === 'solo-ida'} onChange={() => fijarTipo('solo-ida')} /> Solo ida</label>
-          <label><input name="tipo" type="radio" checked={tipo === 'ida-regreso'} onChange={() => fijarTipo('ida-regreso')} /> Ida y regreso</label>
+          <label><input name="tipo" type="radio" checked={tipo === 'solo-ida'} onChange={() => fijarTipo('solo-ida')} /><EtiquetaCampo icono="avanzar">Solo ida</EtiquetaCampo></label>
+          <label><input name="tipo" type="radio" checked={tipo === 'ida-regreso'} onChange={() => fijarTipo('ida-regreso')} /><EtiquetaCampo icono="cambio">Ida y regreso</EtiquetaCampo></label>
         </fieldset>
         <div className="campos-busqueda" data-tipo={tipo}>
           <SelectorAeropuerto campo="origen" etiqueta="Origen" opciones={aeropuertos} codigo={origen}
@@ -143,16 +139,14 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
           <SelectorAeropuerto key={origen} campo="destino" etiqueta="Destino" opciones={opciones} codigo={destino}
             deshabilitado={!origen} alElegir={(codigo) => { fijarDestino(codigo); fijarCampos([]); }}
             error={campos.includes('destino') ? 'Elige un destino habilitado.' : undefined} />
-          <label className="campo-salida"><span className="etiqueta-campo"><IconoFecha /> Salida</span><input type="date" value={salida} required onChange={(e) => fijarSalida(e.target.value)} /></label>
-          {tipo === 'ida-regreso' && <label className="campo-regreso"><span className="etiqueta-campo"><IconoFecha /> Regreso</span><input type="date" min={salida} value={regreso} required onChange={(e) => fijarRegreso(e.target.value)} /></label>}
-          <label className="campo-pasajeros"><span className="etiqueta-campo"><svg className="icono-campo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <circle cx="12" cy="7" r="3" /><path d="M5 21v-3a7 7 0 0 1 14 0v3" />
-          </svg> Pasajeros</span><input type="number" min="1" max="100" value={pasajeros || ''} required onChange={(e) => fijarPasajeros(Number(e.target.value))} /></label>
-          <button className="principal" type="submit">Buscar vuelos</button>
+          <label className="campo-salida"><EtiquetaCampo icono="calendario">Salida</EtiquetaCampo><input type="date" value={salida} required onChange={(e) => fijarSalida(e.target.value)} /></label>
+          {tipo === 'ida-regreso' && <label className="campo-regreso"><EtiquetaCampo icono="calendario">Regreso</EtiquetaCampo><input type="date" min={salida} value={regreso} required onChange={(e) => fijarRegreso(e.target.value)} /></label>}
+          <label className="campo-pasajeros"><EtiquetaCampo icono="personas">Pasajeros</EtiquetaCampo><input type="number" min="1" max="100" value={pasajeros || ''} required onChange={(e) => fijarPasajeros(Number(e.target.value))} /></label>
+          <button className="principal" type="submit"><Icono nombre="buscar" />Buscar vuelos</button>
         </div>
         {error && <p role="alert">{error}</p>}
       </form>
-      {cancelar && <div className="acciones-viaje"><button type="button" className="secundario" onClick={cancelar}>Volver a mi viaje</button></div>}
+      {cancelar && <div className="acciones-viaje"><button type="button" className="secundario" onClick={cancelar}><Icono nombre="volver" />Volver a mi viaje</button></div>}
     </section>
     {!editar && <section className="destinos-portada" aria-labelledby="destinos-titulo">
       <h2 id="destinos-titulo">Destinos nacionales</h2>

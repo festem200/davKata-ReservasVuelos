@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import type { Borrador, ConfirmacionViaje, Plazos, ResumenViaje } from '../../../shared/contratos.ts';
+import type { Aeropuerto, Borrador, ConfirmacionViaje, Plazos, ResumenViaje } from '../../../shared/contratos.ts';
 import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 import { FormularioTarjeta } from './pago.tsx';
 import { BoletosViaje } from './boleto.tsx';
@@ -13,6 +13,7 @@ const reloj = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle:
 
 export function PagoViaje({ id }: { id: string }) {
   const [viaje, fijarViaje] = useState<Borrador>();
+  const [aeropuertos, fijarAeropuertos] = useState<Aeropuerto[]>([]);
   const [pago, fijarPago] = useState<ResumenViaje>();
   const [confirmacion, fijarConfirmacion] = useState<ConfirmacionViaje>();
   const [error, fijarError] = useState<string>();
@@ -31,6 +32,9 @@ export function PagoViaje({ id }: { id: string }) {
       else fijarPago(await consultar(ruta + '/pago', opciones));
     }
     void leer().catch((problema: unknown) => { if (!cancelar.signal.aborted) fijarError(mensajeDeError(problema)); });
+    void consultar<Aeropuerto[]>('/api/aeropuertos', opciones).then((catalogo) => {
+      if (!cancelar.signal.aborted) fijarAeropuertos(catalogo);
+    }, () => {});
     return () => cancelar.abort();
   }, [ruta]);
   function avisar(problema: unknown) {
@@ -61,7 +65,7 @@ export function PagoViaje({ id }: { id: string }) {
       fijarEnviando(false);
     }
   }
-  if (confirmacion) return <BoletosViaje confirmacion={confirmacion} />;
+  if (confirmacion && viaje) return <BoletosViaje confirmacion={confirmacion} tramos={viaje.tramos} aeropuertos={aeropuertos} />;
   return <section className="panel viaje">
     <h1>Pago simulado</h1>
     {error && <p role="alert">{error}</p>}

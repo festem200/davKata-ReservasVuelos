@@ -10,10 +10,14 @@
 | 4. Pasajeros | Un grupo de campos por viajero con las etiquetas **Nombre**, **Apellidos**, **Cédula**, **Correo** y **Teléfono**. Errores junto al campo y resumen parcial del viaje. |
 | 5–6. Cabina de ida y regreso | En escritorio, la leyenda queda a la izquierda, la silueta cenital del avión al centro y el resumen a la derecha. El mapa distingue el frente y la parte trasera y muestra las filas, los pasillos y las plazas del inventario del vuelo. En móvil se elige el pasajero antes de llegar al mapa y la cabina conserva la relación entre filas y columnas. El resumen identifica la ruta, el vuelo, la fecha y el asiento de cada pasajero por tramo. |
 | 7. Pago simulado | Al pulsar **Iniciar pago** se solicita un bloqueo de conjunto. Con la concesión se abre el formulario ficticio con plazo y resumen en COP. Ante conflicto, se indica la plaza en la cabina correspondiente. |
-| 8. Confirmación | Mostrar código del viaje, pasajeros y boletos por viajero con los tramos y plazas elegidos. Validar también al recargar. |
+| 8. Confirmación | Agradecer la compra con una imagen de DaviAir. Mostrar el origen, destino y horarios por tramo, con una animación del avión que respeta movimiento reducido. Presentar referencias de seis dígitos, boletos por pasajero y un comprobante de pago simulado con valor por pasajero y total COP confirmado. |
 
 ## Interacciones y estados
 
+- Usar una familia de iconos de línea para las etiquetas de campos y los botones de acción. En la
+  cabina, el selector de pasajero agrupa un avatar de perfil, el número y el nombre. El botón
+  activo cambia de color y conserva `aria-pressed`. Los iconos son decorativos y el texto visible
+  sigue siendo el nombre accesible. El contenido puede envolver en pantalla estrecha.
 - Los selectores admiten búsqueda por ciudad, nombre e IATA. Mostrar etiquetas, foco, coincidencias,
   estado sin resultados y selección confirmada. Con teclado se puede navegar por las sugerencias,
   escoger una y cerrar la lista. El destino indica que primero necesita un origen cuando falta.
@@ -46,6 +50,10 @@
 - `/admin/ingreso` recibe credenciales de una cuenta habilitada y muestra un error genérico ante
   credenciales inválidas. `/admin/ocupacion` lista vuelos elegibles y
   `/admin/vuelos/:vueloId/ocupacion` muestra la cabina y sus totales.
+- El selector filtra por número de vuelo, códigos de ruta o fecha y muestra número, ruta y salida
+  en las sugerencias. La cabina se cambia solo al elegir una opción. Se conserva la clave completa
+  del vuelo en el enlace y en la API. Mostrar el número y la fecha como datos separados. Combinar
+  filtros de origen, destino y fecha con la búsqueda, y ofrecer una acción para restablecerlos.
 - DaviAir usa un símbolo propio de avión y una paleta roja para las acciones principales.
   El ingreso administrativo presenta la ilustración a la izquierda y el formulario a la derecha
   en escritorio. En móvil, el formulario aparece primero y los campos conservan sus etiquetas visibles.

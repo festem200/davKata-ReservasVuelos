@@ -32,7 +32,7 @@ público, sin identidad de otra persona.
 | `POST /api/itinerarios/:id/bloqueos` | Recibe asignaciones de pasajero, vuelo y plaza. `201` con resultado del conjunto y sus plazos, o `409` con las plazas en conflicto y cero altas del intento. |
 | `GET /api/itinerarios/:id/pago` | Devuelve campos del resumen, total COP, plazos y estado vigente del conjunto. Permite retomar el pago en la misma sesión. |
 | `POST /api/itinerarios/:id/pago/actividad` | Renueva inactividad del conjunto vigente. Recibe un cuerpo vacío y conserva el límite absoluto. |
-| `POST /api/itinerarios/:id/pago/confirmacion` | Recibe solo `pagoFicticio: true`. `201` con código y boletos al confirmar el conjunto. Un reintento propio devuelve `200` con la misma confirmación. La falta de vigencia o elegibilidad produce `409` y cero boletos nuevos. |
+| `POST /api/itinerarios/:id/pago/confirmacion` | Recibe solo `pagoFicticio: true`. `201` con código y boletos al confirmar el conjunto. Incluye `referencia` de seis dígitos para el viaje y cada asignación, además de los códigos previos de la API. Un reintento propio devuelve `200` con la misma confirmación. La falta de vigencia o elegibilidad produce `409` y cero boletos nuevos. |
 | `GET /api/itinerarios/:id/pago/confirmacion` | Recupera el código y los boletos ya emitidos para la sesión compradora titular. |
 
 Los importes de vuelos y asientos son devueltos por el servidor. La UI muestra la suma del

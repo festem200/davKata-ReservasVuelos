@@ -76,6 +76,10 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 - [X] T089 Distribuir la cabina completa a la izquierda y la información del vuelo a la derecha en `frontend/src/vuelos/ocupacion.tsx`. Usar el desplazamiento de la página sin selector de fila en el panel. Separar la flecha del selector de vuelo del borde y del texto. Verificar el A320 de 180 plazas y la distribución adaptable en `test/e2e/ocupacion-admin.spec.mjs`.
 - [X] T090 Activar al siguiente pasajero pendiente al asignar un asiento por tramo y conservar la edición manual. Validar cédulas repetidas dentro del viaje al guardar pasajeros y antes del bloqueo agrupado. Comprobar la interfaz y el contrato de la API con dos pasajeros.
 - [X] T091 Retirar **Ir a la fila** de la cabina de compra y verificar que se pueda recorrer hasta 30F y seleccionar la plaza con el teclado en móvil y escritorio.
+- [X] T092 Añadir un avatar a los pasajeros de la cabina e iconos alusivos junto al texto de los campos y botones de acción. Verificar búsqueda, pasajeros, compra, pago e ingreso administrativo con sus nombres accesibles.
+- [X] T093 Generar referencias persistentes de seis dígitos para el viaje y los boletos, incluidas las confirmaciones anteriores. Conservar las claves existentes y comprobar formato, unicidad y reintento.
+- [X] T094 Separar el número y la fecha en Ocupación. Incorporar un buscador con sugerencias y filtros combinables de fecha, origen y destino. Conservar la cabina activa y verificar el cambio de vuelo por teclado y puntero.
+- [X] T095 Organizar la confirmación con imagen de DaviAir, ruta animada por tramo y comprobante con importe por pasajero y total COP persistido. Probar la confirmación, la recarga y el movimiento reducido.
 
 ## Dependencias y trabajo en paralelo
 

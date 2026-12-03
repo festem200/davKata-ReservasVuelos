@@ -4,6 +4,7 @@ import type { Aeropuerto, Vuelo } from '../../../shared/contratos.ts';
 import { consultar, mensajeDeError } from '../api.ts';
 import { useEstadoEnVivo } from '../actualizaciones/estado-en-vivo.ts';
 import { PortadaNacional } from './portada.tsx';
+import { EtiquetaCampo, Icono } from '../iconos.tsx';
 
 export function Busqueda() {
   const [catalogo, fijarCatalogo] = useState<Aeropuerto[]>();
@@ -40,11 +41,11 @@ function BusquedaPorCodigo() {
     <section className="panel busqueda">
       <h1>Buscar vuelos</h1>
       <form className="formulario filtros" onSubmit={buscar}>
-        <label>Origen<input name="origen" placeholder="BOG" pattern="[a-zA-Z]{3}" maxLength={3} required /></label>
-        <label>Destino<input name="destino" placeholder="MDE" pattern="[a-zA-Z]{3}" maxLength={3} required /></label>
-        <label>Fecha<input type="date" name="fecha" required aria-describedby="calendario-origen"
+        <label><EtiquetaCampo icono="ubicacion">Origen</EtiquetaCampo><input name="origen" placeholder="BOG" pattern="[a-zA-Z]{3}" maxLength={3} required /></label>
+        <label><EtiquetaCampo icono="ubicacion">Destino</EtiquetaCampo><input name="destino" placeholder="MDE" pattern="[a-zA-Z]{3}" maxLength={3} required /></label>
+        <label><EtiquetaCampo icono="calendario">Fecha</EtiquetaCampo><input type="date" name="fecha" required aria-describedby="calendario-origen"
           aria-invalid={vuelos.codigo === 'FECHA_PASADA' || undefined} /></label>
-        <button className="principal" type="submit">Buscar vuelos</button>
+        <button className="principal" type="submit"><Icono nombre="buscar" />Buscar vuelos</button>
       </form>
       <p className="ayuda" id="calendario-origen">La fecha corresponde a la zona horaria del aeropuerto de origen.</p>
       {vuelos.error && <p role="alert">{vuelos.error}</p>}
@@ -71,6 +72,6 @@ function Resultado({ vuelo }: { vuelo: Vuelo }) {
       <div><dt>Tarifa</dt><dd>{tarifa.format(vuelo.tarifa.monto)}</dd></div>
       <div><dt>Estado</dt><dd data-testid={'estado-vuelo-' + vuelo.id} aria-live="polite">{vuelo.estado}</dd></div>
     </dl>
-    <a className="enlace-accion" href={'/vuelos/' + encodeURIComponent(vuelo.id)} aria-label={'Elegir vuelo ' + vuelo.id}>Elegir vuelo</a>
+    <a className="enlace-accion" href={'/vuelos/' + encodeURIComponent(vuelo.id)} aria-label={'Elegir vuelo ' + vuelo.id}><Icono nombre="avion" />Elegir vuelo</a>
   </li>;
 }

@@ -343,3 +343,11 @@ La fase roja confirmó que el borrador aceptaba cédulas repetidas y permitía b
 Retiramos **Ir a la fila** de la cabina de compra y la lógica de salto asociada. Se puede recorrer el mapa con desplazamiento y teclado. Las letras de las columnas permanecen visibles al recorrer las filas.
 
 La prueba inicial encontró el selector dentro del mapa de compra. La versión corregida permitió llegar hasta 30F y elegir la plaza con el teclado a 320 y 1440 píxeles, sin desbordamiento horizontal. Pasaron TypeScript y 24 pruebas de Chromium. [T091 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/177)
+
+## 3 de diciembre de 2026 | Iconos, búsqueda de Ocupación y comprobante de viaje
+
+Añadimos avatares de perfil a la selección de pasajeros e iconos de línea junto a las etiquetas de los formularios y las acciones. La cabina destaca al pasajero activo y conserva su nombre accesible. Ocupación usa el mismo patrón de sugerencias que el buscador público, separa el número del vuelo de la fecha y permite combinar filtros por origen, destino y fecha sin cambiar el vuelo actual hasta hacer una selección. [Iconos](https://github.com/festem200/davKata-ReservasVuelos/issues/180) · [Filtros](https://github.com/festem200/davKata-ReservasVuelos/issues/184)
+
+Agregamos referencias numéricas de seis dígitos mediante una secuencia compartida y una migración aditiva. Las claves existentes se conservaron y las tres referencias anteriores de la demo quedaron completas y distintas. La confirmación presenta una imagen de DaviAir, horarios de cada tramo y un comprobante que distribuye el total guardado entre los viajeros de tarifa uniforme. La animación del avión respeta movimiento reducido. [Referencias](https://github.com/festem200/davKata-ReservasVuelos/issues/183) · [Confirmación](https://github.com/festem200/davKata-ReservasVuelos/issues/185)
+
+Las pruebas rojas reprodujeron la ausencia de iconos y del comprobante, el selector de vuelo sin escritura y la falta de referencias persistentes. Pasaron TypeScript, 49 pruebas de Node y 26 de Chromium. Revisamos las vistas a 375 y 1440 píxeles y aplicamos la migración en la demo local.
