@@ -10,8 +10,8 @@
 
 ## Fase 1. Preparación del proyecto
 
-- [ ] T001 Reproducir las dos variantes de HU-02.3 con el comando focalizado de `docs/specs/reservas-vuelos/quickstart.md` y confirmar que `backend/test/reservas-api.test.mjs` se detiene en la lectura del mapa con `501`.
-- [ ] T002 Fijar Express 5, `pg`, React, React DOM, TypeScript, Vite y sus tipos compatibles con Node.js 24 en `package.json` y `package-lock.json`. Configurar ESM y comprobación de tipos en `backend/tsconfig.json`, `frontend/tsconfig.json` y `frontend/vite.config.ts` conservando los comandos de pruebas actuales.
+- [X] T001 Reproducir las dos variantes de HU-02.3 con el comando focalizado de `docs/specs/reservas-vuelos/quickstart.md` y confirmar que `backend/test/reservas-api.test.mjs` se detiene en la lectura del mapa con `501`.
+- [X] T002 Fijar Express 5, `pg`, React, React DOM, TypeScript, Vite y sus tipos compatibles con Node.js 24 en `package.json` y `package-lock.json`. Configurar ESM y comprobación de tipos en `backend/tsconfig.json`, `frontend/tsconfig.json` y `frontend/vite.config.ts` conservando los comandos de pruebas actuales.
 
 ## Fase 2. Fundamentos compartidos
 
