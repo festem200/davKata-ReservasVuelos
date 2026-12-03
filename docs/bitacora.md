@@ -433,3 +433,8 @@ La vista previa comprobó que la captura carga, la nueva diapositiva aparece ent
 Sincronizamos la versión actual de la presentación con los recursos de video, agregamos los diagramas de arquitectura e infraestructura que faltaban en la copia del repositorio y dejamos las credenciales fuera de la versión compartible. La presentación indica que el acceso de evaluación se entrega por un canal privado.
 
 El paquete ocupa aproximadamente 11 MB y sus referencias locales están completas. Tras integrar el PR #234, configuramos GitHub Pages desde `integration` y `/docs`. Verificamos el build en estado `built`, la ruta pública con HTTP 200 y los recursos de video y diagramas con HTTP 200. La contraseña de administración no está publicada. Pendiente: ninguno.
+
+
+## 3 de diciembre de 2026 | Retiro del botón Guion
+
+Quitamos el botón Guion y el cuadro de diálogo asociado del pie de la presentación, manteniendo las notas internas de cada escena. Dejamos el control de pantalla completa y la navegación. Pendiente: integrar el cambio y verificar la versión publicada.
