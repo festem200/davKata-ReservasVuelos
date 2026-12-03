@@ -267,11 +267,6 @@ td a { font-weight: 650; }
 .scene-links [aria-current="step"]:hover { color: var(--paper); }
 .navigation-arrow { min-width: 44px; }
 .navigation-caption { font-size: .84rem; color: var(--dim); line-height: 1.3; text-align: center; }
-dialog { width: min(640px,calc(100% - 24px)); max-height: 90vh; color: var(--paper); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 23px; }
-dialog::backdrop { background: #251820b8; }
-.dialog-head { display: flex; gap: 16px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 14px; }
-dialog p, dialog li { color: var(--dim); margin-top: 9px; }
-dialog h4 { margin: 17px 0 0; color: var(--gold); }
 
 #pruebas { align-self: start; max-height: calc(100vh - 126px); overflow-y: auto; }
 .evidence-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
@@ -753,17 +748,9 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
   </nav>
   <span class="navigation-caption">Flechas para avanzar o retroceder · F para pantalla completa</span>
   <div class="footer-tools">
-    <button type="button" id="notes-open" aria-label="Abrir guion">Guion</button>
     <button type="button" id="fullscreen">Pantalla completa</button>
   </div>
 </footer>
-<dialog id="notes" aria-labelledby="notes-title">
-  <div class="dialog-head"><h3 id="notes-title">Guion</h3><form method="dialog"><button type="submit">Cerrar</button></form></div>
-  <p id="notes-time"></p>
-  <div id="notes-content"></div>
-  <h4>Atajos</h4>
-  <p>Flechas o espacio para avanzar por pasos. Teclas 1 a 9 para saltar a una escena. F para pantalla completa.</p>
-</dialog>
 
 <script>
 'use strict';
@@ -774,7 +761,6 @@ const sceneLinks = byId('scene-links');
 const previous = byId('previous');
 const next = byId('next');
 const specIndex = scenes.findIndex((scene) => scene.id === 'speckit');
-const notesDialog = byId('notes');
 let index = Math.max(0, scenes.findIndex((scene) => '#' + scene.id === location.hash));
 const reveals = scenes.map((scene) => [...scene.querySelectorAll('[data-scene-step]')]);
 let step = 0;
@@ -865,13 +851,6 @@ evidenceChoices.forEach((button) => {
     });
   });
 });
-byId('notes-open').addEventListener('click', () => {
-  const scene = scenes[index];
-  byId('notes-title').textContent = 'Guion · ' + scene.dataset.title;
-  byId('notes-time').textContent = scene.dataset.window;
-  byId('notes-content').replaceChildren(scene.querySelector('.speaker').content.cloneNode(true));
-  notesDialog.showModal();
-});
 
 async function toggleFullscreen() {
   if (document.fullscreenElement) {
@@ -893,7 +872,7 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (notesDialog.open || event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
+  if (event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
   const key = event.key;
   const target = event.target;
   if (target instanceof HTMLElement && target.closest('input, textarea, select, video, [contenteditable="true"]')) return;
