@@ -75,6 +75,19 @@ export async function cargarModulo(url, nombre) {
   return import(url);
 }
 
+export async function instalarCabinaComercial(entorno, vueloId) {
+  await entorno.conClienteDePruebas(async (cliente) => {
+    await cliente.query("UPDATE vuelos SET configuracion_cabina_id='A320-180' WHERE vuelo_id=$1", [vueloId]);
+    await cliente.query(`
+      INSERT INTO asientos (vuelo_id, asiento_id)
+      SELECT $1, fila::text || columna FROM configuraciones_cabina
+      CROSS JOIN LATERAL unnest(filas) AS f(fila)
+      CROSS JOIN LATERAL unnest(columnas) AS c(columna)
+      WHERE id='A320-180' ON CONFLICT DO NOTHING
+    `, [vueloId]);
+  });
+}
+
 export function diferida() {
   return Promise.withResolvers();
 }

@@ -315,3 +315,9 @@ La portada pública usa la paleta roja de DaviAir y gradientes en la imagen prin
 La prueba roja detectó que el buscador aparecía sin la transición solicitada. Agregamos transiciones CSS de opacidad y posición para el buscador, las sugerencias y los resultados. Con movimiento reducido las vistas aparecen de inmediato. Verificamos la selección con teclado, el cierre de sugerencias con Escape y el foco al abrir los resultados o volver al buscador.
 
 Pasaron TypeScript, 48 pruebas de Node y 23 de Chromium. Probamos ambos tipos de viaje entre 320 y 1920 píxeles y revisamos visualmente la portada local a 375 y 1440 píxeles. [T088 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/157)
+
+## 2 de diciembre de 2026 | Cabina completa en el panel de Ocupación
+
+En escritorio ubicamos el avión a la izquierda y el selector, el trayecto, los horarios, los totales y la leyenda a la derecha. El panel de información se mantiene a la vista en escritorio mientras se recorre la cabina. En móvil, la información aparece antes del mapa. La flecha del selector de vuelo tiene margen propio y deja espacio para el texto. Quitamos **Ir a la fila** del panel de Ocupación.
+
+La prueba inicial registró el desplazamiento interior del mapa y la falta de margen en la flecha. Verificamos 180 plazas en 30 filas, el recorrido hasta 30F con el desplazamiento de la página, el cambio de vuelo y la lectura en vivo. Ajustamos el fuselaje tras comprobar que la última columna se desbordaba a 375 píxeles. Pasaron TypeScript, 48 pruebas de Node y 24 de Chromium. [T089 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/159)

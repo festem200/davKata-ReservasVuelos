@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { crearEscenario } from '../support/entorno.mjs';
+import { crearEscenario, instalarCabinaComercial } from '../support/entorno.mjs';
 import { prepararViaje } from '../support/viajes.mjs';
 import { consulta } from '../support/api.mjs';
 
@@ -45,16 +45,7 @@ test('la cabina identifica pasajeros y tramos y conserva las plazas que siguen l
 test('el pasajero puede recorrer las 30 filas y elegir un asiento al fondo del A320', async ({ page }) => {
   const entorno = await crearEscenario({ nacional: true });
   try {
-    await entorno.conClienteDePruebas(async (cliente) => {
-      await cliente.query(`
-        UPDATE vuelos SET configuracion_cabina_id='A320-180' WHERE vuelo_id='DEMO-BM-01';
-        INSERT INTO asientos (vuelo_id, asiento_id)
-        SELECT 'DEMO-BM-01', fila::text || columna FROM configuraciones_cabina
-        CROSS JOIN LATERAL unnest(filas) AS f(fila)
-        CROSS JOIN LATERAL unnest(columnas) AS c(columna)
-        WHERE id='A320-180' ON CONFLICT DO NOTHING
-      `);
-    });
+    await instalarCabinaComercial(entorno, 'DEMO-BM-01');
     await page.setViewportSize({ width: 320, height: 820 });
     await page.goto(entorno.url + '/vuelos/DEMO-BM-01');
     const mapa = page.getByRole('group', { name: 'Mapa de cabina' });
