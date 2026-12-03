@@ -188,3 +188,9 @@ Las dos variantes de HU-02.3 fallaron en la lectura del mapa con `501`, como exi
 ## 2 de diciembre de 2026 | Persistencia, sesión y entorno de pruebas
 
 Verificamos el rojo de persistencia y sesión. PostgreSQL 18.7 pasó las restricciones de referencias, estados y unicidad, y la aplicación concurrente de migraciones. La sesión firmada conservó la identidad del navegador y rechazó escrituras sin credencial válida o con otro origen. Express sirvió el HTML compilado y el adaptador sembró un esquema aislado por escenario. Queda pendiente la lectura funcional del mapa y el inicio de pago. [Tareas T003 a T011](specs/reservas-vuelos/tasks.md)
+
+## 2 de diciembre de 2026 | MVP de bloqueo en dos sesiones
+
+Con el adaptador activo, el rojo inicial de la lectura fue `404`. Tras implementar el mapa, ambas variantes llegaron al registro pendiente del inicio de pago. La cola por asiento y la transacción con bloqueo de fila hicieron pasar los dos órdenes de HU-02.3. Las lecturas de disponibilidad y ocupación usan la misma instantánea de inventario. Adelantamos la lectura de totales para verificar que HU-02.1 conserva la ocupación al seleccionar.
+
+Pasaron 14 pruebas de Node para prioridad, sesión de actividad, reinicio, plazos, SSE y reductor, y cuatro casos de Chromium para selección provisional, bloqueo y liberación sin recarga. La siguiente historia implementa la continuación del pago y la confirmación. [Tareas T012 a T024](specs/reservas-vuelos/tasks.md)

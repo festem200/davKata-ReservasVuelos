@@ -1,0 +1,6 @@
+export type EstadoAsiento = 'disponible' | 'bloqueado' | 'ocupado';
+export type EstadoVuelo = 'programado' | 'retrasado' | 'cancelado' | 'agotado';
+export type Asiento = { vueloId: string; asientoId: string; estado: EstadoAsiento };
+export type Plazos = { venceEn: string; venceInactividadEn: string | null };
+export type Bloqueo = Omit<Asiento, 'estado'> & Plazos & { bloqueoId: string; estado: 'bloqueado' };
+export type Ocupacion = { disponibles: number; bloqueados: number; ocupados: number };
