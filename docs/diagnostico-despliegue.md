@@ -18,5 +18,10 @@ El frontend usa rutas relativas para HTTP y SSE. La sesión usa una cookie `Http
 - `festem200` tiene permisos administrativos en el repositorio de GitHub.
 - `festem2000@gmail.com` tiene el rol Owner en `kata-e1-reserva-vuelo`; el proyecto está activo y la facturación habilitada. No se han comprobado permisos heredados ni políticas de organización.
 - La compilación produce contenido estático; falta verificar la habilitación y compatibilidad de Firebase en el proyecto.
-- Faltan región, cuotas, presupuesto y estimación de costos. Las APIs de GKE, Artifact Registry, Cloud SQL Admin y Firebase no figuraban entre las habilitadas al revisar el proyecto. No se han habilitado servicios ni creado recursos.
+- El ambiente se necesita únicamente para una jornada. Santiago (`southamerica-west1`) es una región candidata; se debe comparar la latencia real desde Colombia con otras regiones disponibles antes de considerarla óptima.
+- Faltan cuotas, estimación y control del gasto. Las APIs de GKE, Artifact Registry, Cloud SQL Admin y Firebase no figuraban entre las habilitadas al revisar el proyecto. No se han habilitado servicios ni creado recursos.
 - Terraform y Firebase CLI no estaban disponibles en el entorno al hacer el diagnóstico. Las credenciales y los valores sensibles no deben registrarse en el repositorio.
+
+## Duración y retirada
+
+El ambiente es temporal. Antes de crearlo se debe registrar la hora de finalización y un responsable para ejecutar y verificar su retirada: aplicación, clúster, base de datos, balanceador, IP, NAT, registros e imágenes. Revisar también copias, almacenamiento y el estado remoto, que pueden seguir generando cargos. La eliminación de la base y sus copias destruye los datos; confirmar qué evidencia debe conservarse antes de retirarlos. Las alertas de presupuesto no detienen el gasto automáticamente.
