@@ -432,4 +432,4 @@ La vista previa comprobó que la captura carga, la nueva diapositiva aparece ent
 
 Sincronizamos la versión actual de la presentación con los recursos de video, agregamos los diagramas de arquitectura e infraestructura que faltaban en la copia del repositorio y dejamos las credenciales fuera de la versión compartible. La presentación indica que el acceso de evaluación se entrega por un canal privado.
 
-El paquete ocupa aproximadamente 11 MB y sus referencias locales están completas. El repositorio es público y GitHub Pages todavía no está configurado. Pendiente: revisar esta copia y autorizar la activación pública de Pages desde `integration` y `/docs`.
+El paquete ocupa aproximadamente 11 MB y sus referencias locales están completas. Tras integrar el PR #234, configuramos GitHub Pages desde `integration` y `/docs`. Verificamos el build en estado `built`, la ruta pública con HTTP 200 y los recursos de video y diagramas con HTTP 200. La contraseña de administración no está publicada. Pendiente: ninguno.
