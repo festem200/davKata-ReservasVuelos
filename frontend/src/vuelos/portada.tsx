@@ -30,7 +30,8 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
   const [error, fijarError] = useState<string>();
   const [campos, fijarCampos] = useState<string[]>([]);
   const [enviando, fijarEnviando] = useState(false);
-  const resultado = useRef<HTMLHeadingElement>(null);
+  const tituloPaso = useRef<HTMLHeadingElement>(null);
+  const volverAlBuscador = useRef(false);
   const opciones = destinos?.origen === origen ? destinos.opciones : [];
   const esRegreso = paso === 'regreso';
   const ruta = paso === 'buscar' ? null : '/api/vuelos?' + new URLSearchParams({
@@ -51,7 +52,10 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
   }, [origen]);
 
   useEffect(() => {
-    if (paso !== 'buscar') resultado.current?.focus();
+    if (paso !== 'buscar' || volverAlBuscador.current) {
+      tituloPaso.current?.focus();
+      volverAlBuscador.current = false;
+    }
   }, [paso]);
 
   function buscar(evento: FormEvent<HTMLFormElement>) {
@@ -89,11 +93,15 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
     }
   }
 
-  if (paso !== 'buscar') return <section className="resultados nacionales">
-    <button type="button" className="secundario" onClick={() => { fijarError(undefined); fijarPaso(esRegreso ? 'ida' : 'buscar'); }}>
+  if (paso !== 'buscar') return <section key={paso} className="resultados nacionales" aria-labelledby="titulo-resultados">
+    <button type="button" className="secundario" onClick={() => {
+      fijarError(undefined);
+      volverAlBuscador.current = !esRegreso;
+      fijarPaso(esRegreso ? 'ida' : 'buscar');
+    }}>
       {esRegreso ? 'Volver a los vuelos de ida' : 'Editar búsqueda'}
     </button>
-    <h1 ref={resultado} tabIndex={-1}>{esRegreso ? 'Vuelos de regreso' : 'Vuelos de ida'}</h1>
+    <h1 id="titulo-resultados" ref={tituloPaso} tabIndex={-1}>{esRegreso ? 'Vuelos de regreso' : 'Vuelos de ida'}</h1>
     <p>{esRegreso ? destino + ' → ' + origen : origen + ' → ' + destino} · {esRegreso ? regreso : salida} · {pasajeros} {pasajeros === 1 ? 'pasajero' : 'pasajeros'}</p>
     <p className="ayuda">Horarios y tarifas de demostración.</p>
     {esRegreso && ida && <p className="ayuda">Ida elegida {ida.id} · Llega a las {hora.format(new Date(ida.llegada))}</p>}
@@ -118,8 +126,12 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
   </section>;
 
   return <>
-    <section className="portada-vuelos" aria-labelledby="titulo-busqueda">
-      <h1 id="titulo-busqueda">{editar ? 'Cambiar vuelos' : 'Vuela por Colombia'}</h1>
+    <section className={editar ? 'portada-vuelos portada-edicion' : 'portada-vuelos'} aria-labelledby="titulo-busqueda">
+      <div className="encabezado-portada">
+        <h1 id="titulo-busqueda" ref={tituloPaso} tabIndex={-1}>
+          {editar ? 'Cambiar vuelos' : <>Vuela por <span>Colombia</span></>}
+        </h1>
+      </div>
       <form className="filtros-nacionales" onSubmit={buscar}>
         <fieldset className="tipo-viaje"><legend>Tipo de viaje</legend>
           <label><input name="tipo" type="radio" checked={tipo === 'solo-ida'} onChange={() => fijarTipo('solo-ida')} /> Solo ida</label>
