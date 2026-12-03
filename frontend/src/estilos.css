@@ -304,6 +304,7 @@ input, select {
 .ruta-cabina { font-weight: 750; margin-block: 0 .4rem; }
 .guia-cabina > p:not(.ruta-cabina) { margin-block: .5rem 1rem; color: #68535b; }
 .plano-cabina { grid-area: plano; }
+.plano-cabina .cabina-fuselaje { overflow: visible; margin-block-end: 0; }
 .viajeros-cabina { grid-area: viajeros; }
 .acciones-cabina { grid-area: acciones; margin: 0; }
 .acciones-cabina button { flex: 1 1 10rem; }
@@ -433,10 +434,19 @@ input, select {
 .identidad-pasajero strong { color: #481f2c; font-size: .92rem; }
 .lista-pasajeros p { font-size: .9rem; margin-block: .3rem .65rem; }
 @media (min-width: 48rem) {
-  .vista-cabina { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "guia guia" "plano viajeros" "plano acciones"; }
+  .vista-cabina {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "guia guia" "plano viajeros" "plano acciones";
+  }
+  .viajeros-cabina .lista-pasajeros {
+    max-block-size: min(43svh, 24rem);
+    overflow: auto;
+    padding: .4rem;
+  }
 }
 @media (min-width: 63rem) {
-  .vista-cabina { grid-template-columns: minmax(0, .86fr) minmax(0, 1.8fr) minmax(0, 1fr); grid-template-areas: "guia plano viajeros" "guia plano acciones"; }
+  .vista-cabina { grid-template-columns: minmax(0, .86fr) minmax(0, 1.8fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "guia plano viajeros" "guia plano acciones"; }
   .tarjeta-cabina .leyenda-cabina { display: grid; gap: .65rem; }
 }
 @container (max-width: 20rem) {
@@ -519,7 +529,7 @@ input, select {
   scroll-padding-block-start: 1.75rem;
 }
 .cabina-desplazable:focus-visible { outline-offset: -2px; }
-.cabina-desplazable .cabina-columna-fija {
+:is(.cabina-desplazable, .plano-cabina) .cabina-columna-fija {
   position: sticky;
   inset-block-start: 0;
   z-index: 1;

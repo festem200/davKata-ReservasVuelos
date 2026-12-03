@@ -131,7 +131,13 @@ test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos bolet
     await vencimiento.selectText();
     await pagina.keyboard.insertText('0928');
     await expect(vencimiento).toHaveValue('09/28');
-    await pagina.getByLabel('Código de seguridad', { exact: true }).fill('123');
+    const codigoSeguridad = pagina.getByLabel('Código de seguridad', { exact: true });
+    await expect(codigoSeguridad).toHaveAttribute('type', 'password', { timeout: 2000 });
+    await expect(codigoSeguridad).toHaveAttribute('inputmode', 'numeric');
+    await codigoSeguridad.fill('12');
+    expect(await codigoSeguridad.evaluate((campo) => campo.checkValidity())).toBe(false);
+    await codigoSeguridad.fill('123');
+    expect(await codigoSeguridad.evaluate((campo) => campo.checkValidity())).toBe(true);
     const confirmada = pagina.waitForRequest((r) => r.url().endsWith('/pago/confirmacion') && r.method() === 'POST');
     await pagina.getByRole('button', { name: 'Confirmar reserva' }).click();
     expect((await confirmada).postDataJSON()).toEqual({ pagoFicticio: true });
