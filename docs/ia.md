@@ -16,7 +16,7 @@ Esas instrucciones guiaron la creación de la bitácora y de la estructura de en
 
 ## Refactorización y criterio propio
 
-Pendiente de registrar los casos de código generado que requieran correcciones, la decisión técnica aplicada y la verificación del resultado.
+Codex apoyó la implementación de las tareas de Spec Kit y la verificación de cada incremento en PostgreSQL y Chromium. En la revisión de código, las pruebas detectaron propiedades de parámetro que Node 24 no ejecuta con el borrado de tipos. Se cambiaron a campos explícitos y se activó la verificación de sintaxis borrable en TypeScript. La prueba del panel también llevó a asociar la etiqueta del selector por identificador y a reabrir el canal cuando el navegador recibe un `503` transitorio. [Bitácora](bitacora.md)
 
 ## Impacto
 
