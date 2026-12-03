@@ -47,17 +47,19 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 
 ## Arrancar la demo local
 
-Con el contenedor PostgreSQL anterior, crea una base independiente para la demo. La carga idempotente crea vuelos de Bogotá a Medellín y Cartagena para el día siguiente en Bogotá y muestra sus identificadores y horarios.
+Con el contenedor PostgreSQL anterior, crea una base independiente para la demo. La carga usa el mes actual de Bogotá por defecto y acepta un mes explícito en formato `AAAA-MM`.
+
+Cada día del mes tiene tres vuelos de `BOG` a `MDE`, a las **08:30**, **12:00** y **17:15**, hora de Bogotá, con nueve asientos por vuelo. Diciembre de 2026 contiene 93 salidas de esa ruta. Volver a cargar el mismo mes conserva los vuelos, sus estados y las reservas existentes. La carga mantiene el vuelo de ejemplo de `BOG` a `CTG` para el día siguiente.
 
 ```bash
 docker exec kata-reservas-pg createdb -U kata kata_reservas_demo
 export DATABASE_URL='postgresql://kata:kata-local@127.0.0.1:55432/kata_reservas_demo'
 export SESSION_SECRET="$(openssl rand -hex 32)"
-npm run demo:seed
+npm run demo:seed -- 2026-12
 npm run build
 npm start
 ```
 
-Abre `http://127.0.0.1:3000`. Busca `BOG` a `MDE` para el día siguiente en Bogotá. Elige un resultado, selecciona un asiento, inicia el pago y completa el formulario con datos ficticios. El boleto muestra el código de la reserva. Abre **Ocupación** desde otro contexto del navegador, elige el mismo vuelo y comprueba los cambios de bloqueo y confirmación.
+Abre `http://127.0.0.1:3000`. Busca `BOG` a `MDE` en una fecha futura del mes cargado. La búsqueda muestra las salidas que aún puedes elegir según la hora de Bogotá. Selecciona un asiento, inicia el pago y completa el formulario con datos ficticios. El boleto muestra el código de la reserva. Abre **Ocupación** desde otro contexto del navegador, elige el mismo vuelo y comprueba los cambios de bloqueo y confirmación.
 
 `PORT` cambia el puerto local. Mantén el mismo `SESSION_SECRET` durante un reinicio para recuperar los bloqueos vigentes. Para un despliegue tras un único ALB HTTPS, configura `TRUST_PROXY=1` y limita el acceso a la tarea al balanceador. [Verificación en AWS](../../aws.md#verificación-en-aws)

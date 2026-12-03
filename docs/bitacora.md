@@ -224,3 +224,9 @@ Node.js 24 y PostgreSQL 18.7 ejecutaron 31 pruebas de Node y 15 de Chromium en v
 Construimos `v0.1.0-alpha.1` para Linux x86-64 desde el commit integrado del PR #105 y cotejamos su digest con el manifiesto local. Reemplazamos el contenedor sobre PostgreSQL persistente. La pestaña titular mantuvo su cookie y el plazo original, la sesión ajena recibió `404` y el panel reconectó. La confirmación posterior mostró el boleto y actualizó los totales sin recarga.
 
 Cotejamos el checklist del enunciado con el arranque, el recorrido en dos sesiones y la documentación obligatoria. Queda preparada la evidencia de T046. La publicación en AWS requiere concretar el ambiente, la región, la cuenta y el dominio. [Evidencia de la candidata](aws.md#evidencia-de-la-candidata-de-integración) · [Contrato de IaC](iac.md#registro-de-la-candidata)
+
+## 2 de diciembre de 2026 | Calendario mensual de la demo
+
+Ampliamos la carga de vuelos ficticios de Bogotá a Medellín para ofrecer diariamente salidas a las 08:30, 12:00 y 17:15, hora de Bogotá. El comando acepta un mes explícito y usa el mes actual de Bogotá si se ejecuta sin argumentos. Se conservó la opción de Cartagena del día siguiente.
+
+La prueba primero reprodujo que el cargador anterior cubría un solo día. En verde verificamos 93 salidas para los 31 días de diciembre, nueve asientos por vuelo y conservación de estados y reservas tras volver a cargar el mes. Cargamos la base local y verificamos en Chromium las tres salidas del 15 y el 31 de diciembre y el acceso al mapa. Pasaron 32 pruebas de Node, 15 de Chromium y la comprobación de tipos. [Guía de inicio](specs/reservas-vuelos/quickstart.md) · [Seguimiento](https://github.com/festem200/davKata-ReservasVuelos/issues/107)
