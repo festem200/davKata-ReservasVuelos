@@ -43,7 +43,7 @@ SPECIFY_FEATURE_DIRECTORY=docs/specs/reservas-vuelos/incrementos/experiencia-nac
 | Panel protegido y mapa en vivo | Abrir enlace directo con y sin sesión administrativa. Desde otro contexto, bloquear, liberar y ocupar 12A. Después desconectar, realizar otra transición, reconectar y cambiar a DEMO-MB-01. | La sesión de compra no ve datos administrativos. El mapa señala la plaza exacta, los totales coinciden y al reconectar se recupera el estado vigente. No se mezclan las dos cabinas. |
 | Cierre de sesión y datos privados | Con SSE administrativo abierto, cerrar sesión y probar el enlace y el canal. Revisar cuerpos y eventos públicos. | El canal termina y las lecturas se bloquean. Pasajeros, tarjetas y credenciales no forman parte de los datos públicos. |
 | Recarga de demo y compatibilidad | Cargar el mismo período dos veces sobre un esquema con un vuelo, una reserva y un bloqueo anteriores. | El vuelo administrado por la demo muestra 180 plazas tras la ampliación. Los identificadores, estados, reservas y bloqueos permanecen. La segunda carga conserva el número de vuelos y de plazas. |
-| Airbus A320 en el navegador | Buscar un vuelo de la demo, abrir su cabina y usar **Ir a la fila** para seleccionar 30F. | El mapa muestra el modelo, 30 filas, 180 plazas y pasillo central. La fila final queda a la vista y el resumen cambia a 30F. |
+| Airbus A320 en el navegador | Buscar un vuelo de la demo, abrir su cabina y recorrer el mapa hasta seleccionar 30F. | El mapa muestra el modelo, 30 filas, 180 plazas y pasillo central. Se puede llegar a la última fila desplazando el mapa, también con el teclado. El resumen cambia a 30F. |
 
 ## Pruebas de la aplicación
 
