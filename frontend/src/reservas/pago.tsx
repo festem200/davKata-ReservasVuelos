@@ -53,10 +53,11 @@ export function Pago({ bloqueoId }: { bloqueoId: string }) {
   }
 
   if (boleto) return <Boleto boleto={boleto} />;
-  const terminado = fallo?.codigo === 'VUELO_YA_SALIO' || fallo?.codigo === 'BLOQUEO_NO_VIGENTE'
+  const vueloInvalido = fallo?.codigo === 'VUELO_YA_SALIO' || fallo?.codigo === 'VUELO_NO_ELEGIBLE';
+  const terminado = vueloInvalido || fallo?.codigo === 'BLOQUEO_NO_VIGENTE'
     || fallo?.codigo === 'RECURSO_NO_ENCONTRADO';
   const vueloId = bloqueo?.vueloId ?? fallo?.vueloId;
-  const mapa = vueloId && fallo?.codigo !== 'VUELO_YA_SALIO' ? '/vuelos/' + encodeURIComponent(vueloId) : '/';
+  const mapa = vueloId && !vueloInvalido ? '/vuelos/' + encodeURIComponent(vueloId) : '/';
   return <section className="panel">
     <h1>Pago simulado</h1>
     {fallo && <p role="alert">{fallo.mensaje}</p>}

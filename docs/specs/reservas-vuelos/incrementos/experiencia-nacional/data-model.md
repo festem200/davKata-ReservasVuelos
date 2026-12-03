@@ -44,7 +44,9 @@ de vuelos ajenos al calendario administrado. Al actualizar ese calendario a `A32
 los códigos de plaza faltantes de la nueva configuración y conserva las claves, bloqueos y reservas
 de las plazas ya presentes. Otra carga de la misma versión no agrega plazas.
 
-El borrador es privado y temporal. Tras el vencimiento o descarte se eliminan sus datos temporales
-de pasajeros cuando no hay confirmación. La confirmación conserva solo los datos del viajero
+El borrador es privado y temporal. Al vencer el bloqueo de plazas se conserva el borrador durante
+el plazo temporal de reanudación. La sesión titular puede volver a elegir plazas si los tramos
+siguen elegibles. Al vencer o descartar el borrador se eliminan sus datos temporales de
+pasajeros cuando no hay confirmación. La confirmación conserva solo los datos del viajero
 necesarios para componer el boleto. Los campos de tarjeta quedan en la vista. SSE, los datos del
 panel y los registros de diagnóstico excluyen identidad de pasajeros, credenciales y pago.

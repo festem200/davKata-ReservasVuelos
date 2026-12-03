@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { crearEscenario } from '../support/entorno.mjs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
 export async function escogerAeropuerto(pagina, etiqueta, termino, codigo) {
   const campo = pagina.getByRole('combobox', { name: etiqueta });
@@ -46,6 +48,46 @@ test('el buscador nacional admite teclado, teléfono, cambio de origen y una bú
   }
 });
 
+test('la búsqueda nacional señala la fecha rechazada y conserva la ruta', async ({ page }) => {
+  const entorno = await crearEscenario({ nacional: true });
+  try {
+    await page.goto(entorno.url);
+    await escogerAeropuerto(page, 'Origen', 'Bogotá', 'BOG');
+    await escogerAeropuerto(page, 'Destino', 'Medellín', 'MDE');
+    const fecha = page.getByLabel('Salida', { exact: true });
+    await fecha.fill('2026-12-01');
+    await page.getByRole('button', { name: 'Buscar vuelos' }).click();
+    await expect(fecha).toHaveAttribute('aria-invalid', 'true', { timeout: 2000 });
+    await expect(fecha).toHaveAccessibleDescription(/fecha/i);
+    await expect(page.getByRole('combobox', { name: 'Destino', exact: true })).toHaveValue(/Medellín/);
+  } finally {
+    await entorno.cerrar();
+  }
+});
+
+test('el calendario de demo permite elegir una salida del 31 de diciembre', async ({ page }) => {
+  const entorno = await crearEscenario({ nacional: true });
+  try {
+    const base = new URL(process.env.TEST_DATABASE_URL);
+    const esquema = await entorno.conClienteDePruebas(async (cliente) =>
+      (await cliente.query('SELECT current_schema() AS nombre')).rows[0].nombre);
+    base.searchParams.set('options', '-c search_path=' + esquema);
+    await promisify(execFile)(process.execPath, ['backend/src/demo.ts', '2026-12'], {
+      env: { ...process.env, DATABASE_URL: base.href },
+    });
+    await page.goto(entorno.url);
+    await escogerAeropuerto(page, 'Origen', 'Bogotá', 'BOG');
+    await escogerAeropuerto(page, 'Destino', 'Cali', 'CLO');
+    await page.getByLabel('Salida', { exact: true }).fill('2026-12-31');
+    await page.getByRole('button', { name: 'Buscar vuelos' }).click();
+    await expect(page.getByRole('button', { name: /Elegir vuelo L10/ })).toHaveCount(3);
+    await page.getByRole('button', { name: 'Elegir vuelo L101', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Pasajeros', exact: true })).toBeVisible();
+  } finally {
+    await entorno.cerrar();
+  }
+});
+
 test('la ida y regreso identifica el tramo inverso que sale demasiado temprano', async ({ page }) => {
   const entorno = await crearEscenario({ nacional: true });
   try {
@@ -60,6 +102,26 @@ test('la ida y regreso identifica el tramo inverso que sale demasiado temprano',
     await expect(page.getByRole('heading', { name: 'Vuelos de regreso' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Elegir vuelo DEMO-MB-00' })).toBeDisabled();
     await expect(page.getByText('Sale antes de que termine la ida.')).toBeVisible();
+  } finally {
+    await entorno.cerrar();
+  }
+});
+
+test('un vuelo de ida que pierde elegibilidad devuelve al tramo que hay que cambiar', async ({ page }) => {
+  const entorno = await crearEscenario({ nacional: true });
+  try {
+    await page.goto(entorno.url);
+    await page.getByLabel('Ida y regreso').check();
+    await escogerAeropuerto(page, 'Origen', 'Bogotá', 'BOG');
+    await escogerAeropuerto(page, 'Destino', 'Cali', 'CLO');
+    await page.getByLabel('Salida', { exact: true }).fill('2026-12-15');
+    await page.getByLabel('Regreso', { exact: true }).fill('2026-12-17');
+    await page.getByRole('button', { name: 'Buscar vuelos' }).click();
+    await page.getByRole('button', { name: 'Elegir vuelo DEMO-BL-01', exact: true }).click();
+    await entorno.cambiarEstadoVuelo('DEMO-BL-01', 'cancelado');
+    await page.getByRole('button', { name: 'Elegir vuelo DEMO-LB-01', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Vuelos de ida' })).toBeVisible({ timeout: 2000 });
+    await expect(page.getByRole('alert')).toContainText('El vuelo de ida ya no está disponible.');
   } finally {
     await entorno.cerrar();
   }

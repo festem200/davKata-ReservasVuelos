@@ -79,5 +79,6 @@ export function servicioEstadoVuelo(pool: Pool, publicar: (vuelo: EventoVuelo) =
       UPDATE vuelos SET estado=$2 WHERE vuelo_id=$1 AND estado<>$2
     `, [vueloId, estado]);
     if (resultado.rowCount) publicar({ vueloId, estado });
+    return Boolean(resultado.rowCount);
   };
 }

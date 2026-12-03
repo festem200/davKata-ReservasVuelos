@@ -381,3 +381,11 @@ Incluimos el formato de vencimiento en la misma promoción. La prueba inicial re
 El código de seguridad se enmascara al digitar en los pagos simulados. El campo conserva el teclado numérico y la validación de tres o cuatro dígitos. La prueba inicial encontró un campo de texto visible. [T105](https://github.com/festem200/davKata-ReservasVuelos/issues/207)
 
 La cabina de compra presenta las 30 filas en el desplazamiento de la página. En escritorio la lista de pasajeros de un grupo grande tiene un límite de altura, de modo que el panel no prolonga el espacio debajo de la cola. Verificamos con diez pasajeros, a 320 y 1440 píxeles, que se puede llegar a la última fila con el teclado y seleccionar 30F. También comprobamos la cabina del panel de Ocupación. Pasaron TypeScript, 29 pruebas de Chromium y las tres pruebas enfocadas en WebKit. [T106](https://github.com/festem200/davKata-ReservasVuelos/issues/208)
+
+## 3 de diciembre de 2026 | Implementación de las tareas de convergencia
+
+El pago individual revalida el vuelo después de adquirir los bloqueos de base de datos. La búsqueda marca el campo rechazado y vuelve al tramo que debe cambiarse. El mapa informa al comprador cuando pierde su selección. Al vencer un bloqueo agrupado, su titular puede retomar la selección en un borrador nuevo con los mismos pasajeros si los vuelos siguen habilitados.
+
+El control local de la demo cambia el estado del vuelo desde el servidor. Se comprobó con `npm start` que retraso, cancelación y agotamiento se reflejan en la búsqueda sin recargar. El catálogo registra 2024 como el período consultado en el conjunto oficial de tráfico aéreo. Los datos de demostración conservan tres salidas por ruta y sentido el 31 de diciembre.
+
+Pasaron TypeScript, 56 pruebas de Node, 38 de Chromium y el análisis de sintaxis de GitHub Actions. La comprobación local de publicación conservó el digest al copiar un archivo OCI. Los flujos de publicación quedan listos para verificar las versiones alpha, rc y estable, y el digest de laboratorio y producción. [Tablero de la kata](https://github.com/users/festem200/projects/2)
