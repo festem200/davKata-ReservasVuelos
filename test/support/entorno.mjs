@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
+import colombia from '../../docs/specs/reservas-vuelos/incrementos/experiencia-nacional/fixtures/colombia.json' with { type: 'json' };
 
 export const fechaInicial = Date.parse('2026-12-15T15:00:00Z');
 export const diezMinutos = 10 * 60 * 1000;
@@ -30,8 +31,8 @@ const datosDePrueba = {
 
 const adaptador = new URL('../../backend/test/adaptador.ts', import.meta.url);
 
-export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaximaMs = null, modificarDatos } = {}) {
-  let instante = fechaInicial;
+export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaximaMs = null, modificarDatos, nacional = false } = {}) {
+  let instante = nacional ? Date.parse(colombia.reloj) : fechaInicial;
   const datos = structuredClone(datosDePrueba);
   modificarDatos?.(datos);
   const entorno = existsSync(adaptador)
@@ -40,6 +41,7 @@ export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaxim
       ahora: () => instante,
       alRegistrarInicioDePago,
       inactividadMaximaMs,
+      nacional,
     })
     : await servidorSinAplicacion();
 

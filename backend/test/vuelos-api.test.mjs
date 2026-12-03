@@ -6,6 +6,25 @@ import { crearEscenario, fechaInicial } from '../../test/support/entorno.mjs';
 const buscar = (escenario, fecha, origen = 'BOG', destino = 'MDE') =>
   consulta(escenario, '/api/vuelos?' + new URLSearchParams({ origen, destino, fecha }));
 
+test('el catálogo sugiere aeropuertos, acota destinos y verifica la capacidad del grupo', async (t) => {
+  const escenario = await crearEscenario({ nacional: true });
+  t.after(() => escenario.cerrar());
+  for (const q of ['Bogota', 'BOG', 'El Dorado']) {
+    const resultado = await consulta(escenario, '/api/aeropuertos?' + new URLSearchParams({ q }));
+    assert.equal(resultado.estado, 200);
+    assert.deepEqual(resultado.cuerpo.map(({ codigo }) => codigo), ['BOG']);
+  }
+  const desdeMedellin = await consulta(escenario, '/api/aeropuertos/MDE/destinos');
+  assert.deepEqual(desdeMedellin.cuerpo.map(({ codigo }) => codigo).sort(), ['BOG', 'CTG']);
+  const filtros = '/api/vuelos?origen=BOG&destino=MDE&fecha=2026-12-15&pasajeros=2';
+  const resultados = await consulta(escenario, filtros);
+  assert.ok(resultados.cuerpo.every((vuelo) => vuelo.elegible && vuelo.duracionMinutos > 0));
+  const sinCupo = await consulta(escenario, filtros.replace('pasajeros=2', 'pasajeros=100'));
+  assert.ok(sinCupo.cuerpo.length && sinCupo.cuerpo.every((vuelo) => !vuelo.elegible));
+  const invalida = await consulta(escenario, filtros.replace('destino=MDE', 'destino=BOG'));
+  assert.deepEqual([invalida.estado, invalida.cuerpo.campos], [400, ['destino']]);
+});
+
 test('el calendario de origen admite hoy y filtra salidas pasadas del mismo día', async (t) => {
   const escenario = await crearEscenario({
     modificarDatos(datos) {

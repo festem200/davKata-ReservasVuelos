@@ -1,5 +1,6 @@
 import { migrar } from './infra/migraciones.ts';
 import { abrirPostgres, enTransaccion } from './infra/postgres.ts';
+import { cargarCatalogoDemo } from './vuelos/catalogo-demo.ts';
 
 const [mes, ...otrosArgumentos] = process.argv.slice(2);
 if (otrosArgumentos.length || (mes !== undefined && !/^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(mes))) {
@@ -12,49 +13,58 @@ if (!connectionString) throw new Error('Configura DATABASE_URL con la base de la
 const pool = abrirPostgres({ connectionString });
 try {
   await migrar(pool);
-  const vuelosMedellin = await enTransaccion(pool, async (cliente) => {
-    await cliente.query(`
-      INSERT INTO aeropuertos (codigo, zona_horaria)
-      VALUES ('BOG','America/Bogota'), ('MDE','America/Bogota'), ('CTG','America/Bogota')
-      ON CONFLICT (codigo) DO NOTHING
-    `);
-    const vuelos = await cliente.query<{ vuelo_id: string; destino: string; fecha: string }>(`
-      WITH calendario AS (
-        SELECT date_trunc('day', now() AT TIME ZONE 'America/Bogota') AS hoy
-      ), mes_demo AS (
-        SELECT coalesce($1::timestamp, date_trunc('month', hoy)) AS inicio FROM calendario
+  const calendario = await enTransaccion(pool, async (cliente) => {
+    await cliente.query("SELECT pg_advisory_xact_lock(hashtext('calendario-demo'), hashtext(current_schema()))");
+    await cargarCatalogoDemo(cliente);
+    const { rows: [resumen] } = await cliente.query<{ mes: string; vuelos: number; nuevos: number }>(`
+      WITH mes_demo AS (
+        SELECT coalesce($1::date, date_trunc('month', now() AT TIME ZONE 'America/Bogota')::date) AS inicio
       ), dias AS (
         SELECT generate_series(inicio, inicio + interval '1 month' - interval '1 day', interval '1 day')::date AS fecha
         FROM mes_demo
+      ), plantilla (origen, destino, prefijo, hora, monto, minutos, cabina) AS (
+        VALUES
+          ('BOG','MDE','M101',time '08:30',180000,60,'CAB-A'),
+          ('BOG','MDE','M102',time '12:00',195000,60,'CAB-A'),
+          ('BOG','MDE','M103',time '17:15',210000,60,'CAB-A'),
+          ('MDE','BOG','M201',time '09:10',180000,60,'CAB-B'),
+          ('MDE','BOG','M202',time '13:40',195000,60,'CAB-B'),
+          ('MDE','BOG','M203',time '19:00',210000,60,'CAB-B'),
+          ('BOG','CTG','C101',time '07:20',215000,90,'CAB-A'),
+          ('BOG','CTG','C102',time '13:30',245000,90,'CAB-A'),
+          ('BOG','CTG','C103',time '18:25',265000,90,'CAB-A'),
+          ('CTG','BOG','C201',time '09:30',215000,90,'CAB-B'),
+          ('CTG','BOG','C202',time '14:15',245000,90,'CAB-B'),
+          ('CTG','BOG','C203',time '20:10',265000,90,'CAB-B'),
+          ('BOG','CLO','L101',time '08:00',160000,65,'CAB-A'),
+          ('BOG','CLO','L102',time '13:00',175000,65,'CAB-A'),
+          ('BOG','CLO','L103',time '18:00',190000,65,'CAB-A'),
+          ('MDE','CTG','N101',time '08:15',170000,75,'CAB-B'),
+          ('MDE','CTG','N102',time '12:50',190000,75,'CAB-B'),
+          ('MDE','CTG','N103',time '17:40',210000,75,'CAB-B')
       ), horarios AS (
-        SELECT prefijo || '-' || to_char(fecha, 'YYYYMMDD') AS vuelo_id, 'MDE' AS destino, fecha,
-          (fecha + hora) AT TIME ZONE 'America/Bogota' AS salida, monto
-        FROM dias CROSS JOIN (VALUES
-          ('M101', time '08:30', 180000),
-          ('M102', time '12:00', 195000),
-          ('M103', time '17:15', 210000)
-        ) AS demo(prefijo, hora, monto)
-        UNION ALL
-        SELECT 'D201-' || to_char(hoy, 'YYYYMMDD'), 'CTG', (hoy + interval '1 day')::date,
-          (hoy + interval '1 day 11 hours') AT TIME ZONE 'America/Bogota', 260000
-        FROM calendario
-      ), insertados AS (
-        INSERT INTO vuelos (vuelo_id, origen, destino, salida, llegada, monto_tarifa, moneda, estado)
-        SELECT vuelo_id, 'BOG', destino, salida, salida + interval '1 hour', monto, 'COP', 'programado'
-        FROM horarios ON CONFLICT (vuelo_id) DO NOTHING RETURNING vuelo_id
+        SELECT prefijo || '-' || to_char(fecha, 'YYYYMMDD') AS vuelo_id, p.*,
+          (fecha + hora) AT TIME ZONE a.zona_horaria AS salida
+        FROM dias CROSS JOIN plantilla p JOIN aeropuertos a ON a.codigo=p.origen
+      ), vuelos_nuevos AS (
+        INSERT INTO vuelos (vuelo_id, origen, destino, salida, llegada, monto_tarifa, moneda, estado, configuracion_cabina_id)
+        SELECT vuelo_id, origen, destino, salida, salida + make_interval(mins => minutos), monto, 'COP', 'programado', cabina
+        FROM horarios ON CONFLICT (vuelo_id) DO NOTHING
+        RETURNING vuelo_id, configuracion_cabina_id
+      ), plazas_nuevas AS (
+        INSERT INTO asientos (vuelo_id, asiento_id)
+        SELECT vuelo_id, asiento FROM vuelos_nuevos
+        CROSS JOIN LATERAL unnest(CASE configuracion_cabina_id
+          WHEN 'CAB-A' THEN ARRAY['12A','12B','12C','12D','12E','12F','13A','13B','13C']
+          ELSE ARRAY['2A','2B','2C','2D','3A','3B','3C','3D'] END) AS plazas(asiento)
       )
-      SELECT vuelo_id, destino, fecha::text FROM horarios ORDER BY salida
+      SELECT to_char(inicio,'YYYY-MM') AS mes, (SELECT count(*)::int FROM horarios) AS vuelos,
+        (SELECT count(*)::int FROM vuelos_nuevos) AS nuevos FROM mes_demo
     `, [mes ? mes + '-01' : null]);
-    await cliente.query(`
-      INSERT INTO asientos (vuelo_id, asiento_id)
-      SELECT vuelo, asiento FROM unnest($1::text[]) AS vuelos(vuelo)
-      CROSS JOIN unnest(ARRAY['12A','12B','12C','12D','12E','12F','13A','13B','13C']) AS lote(asiento)
-      ON CONFLICT (vuelo_id, asiento_id) DO NOTHING
-    `, [vuelos.rows.map(({ vuelo_id }) => vuelo_id)]);
-    return vuelos.rows.filter(({ destino }) => destino === 'MDE');
+    return resumen;
   });
-  console.log('BOG → MDE tiene %d salidas entre %s y %s a las 08:30, 12:00 y 17:15, hora de Bogotá.',
-    vuelosMedellin.length, vuelosMedellin[0].fecha, vuelosMedellin.at(-1)?.fecha);
+  console.log('%s | %d salidas simuladas de seis rutas colombianas (%d nuevas).',
+    calendario.mes, calendario.vuelos, calendario.nuevos);
 } finally {
   await pool.end();
 }

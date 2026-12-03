@@ -1,8 +1,42 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import pg from 'pg';
 import { cargarModulo } from '../../test/support/entorno.mjs';
 import { crearBaseAislada } from './base-aislada.ts';
+
+test('el catálogo y las cabinas migran sobre un vuelo con reserva emitida', async () => {
+  const base = await crearBaseAislada();
+  const pool = new pg.Pool(base.config);
+  const archivos = ['001_inventario.sql', '002_bloqueos_reservas.sql'];
+  try {
+    await pool.query('CREATE TABLE migraciones (archivo text PRIMARY KEY)');
+    for (const archivo of archivos) {
+      await pool.query(await readFile(new URL('../db/migrations/' + archivo, import.meta.url), 'utf8'));
+      await pool.query('INSERT INTO migraciones VALUES ($1)', [archivo]);
+    }
+    await pool.query(`
+      INSERT INTO aeropuertos VALUES ('BOG','America/Bogota'), ('MDE','America/Bogota');
+      INSERT INTO vuelos VALUES ('V-LEGADO','BOG','MDE','2026-12-18T14:00Z','2026-12-18T15:00Z',180000,'COP','programado');
+      INSERT INTO asientos VALUES ('V-LEGADO','12A');
+      INSERT INTO bloqueos VALUES ('00000000-0000-4000-8000-000000000001','V-LEGADO','12A',
+        '00000000-0000-4000-8000-000000000095','2026-12-18T12:00Z','2026-12-18T12:10Z',
+        '2026-12-18T12:00Z',NULL,'consumido','2026-12-18T12:03Z');
+      INSERT INTO reservas VALUES ('R-LEGADA','00000000-0000-4000-8000-000000000001','V-LEGADO','12A','2026-12-18T12:03Z');
+    `);
+    const { migrar } = await import('../src/infra/migraciones.ts');
+    await migrar(pool);
+    assert.deepEqual((await pool.query(`
+      SELECT r.codigo_reserva, a.asiento_id, a.fila, a.columna, v.configuracion_cabina_id
+      FROM reservas r JOIN asientos a USING(vuelo_id, asiento_id) JOIN vuelos v USING(vuelo_id)
+    `)).rows, [{ codigo_reserva: 'R-LEGADA', asiento_id: '12A', fila: 12, columna: 'A', configuracion_cabina_id: null }]);
+    assert.equal((await pool.query('SELECT count(*)::int AS total FROM rutas_nacionales')).rows[0].total, 0);
+    await assert.rejects(pool.query("UPDATE vuelos SET configuracion_cabina_id='NO EXISTE'"), { code: '23503' });
+  } finally {
+    await pool.end();
+    await base.cerrar();
+  }
+});
 
 test('las migraciones crean y protegen el inventario, los bloqueos y las reservas', async () => {
   const base = await crearBaseAislada();
