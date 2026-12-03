@@ -56,3 +56,14 @@ input, select {
   width: 100%;
 }
 @media (min-width: 40rem) { .formulario { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.busqueda, .vuelo { max-width: none; }
+.ayuda { color: #475569; font-size: .95rem; margin-bottom: 0; }
+.filtros input[name="origen"], .filtros input[name="destino"] { text-transform: uppercase; }
+.resultados { margin-top: 1.25rem; }
+.vuelos { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.vuelo { padding: 1rem 1.25rem; }
+.ruta-vuelo { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+.ruta-vuelo strong { font-size: 1.25rem; }
+.ruta-vuelo span { color: #475569; }
+.enlace-accion { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (min-width: 58rem) { .filtros { grid-template-columns: 1fr 1fr 1.25fr auto; } }

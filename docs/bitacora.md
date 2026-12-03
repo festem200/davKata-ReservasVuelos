@@ -200,3 +200,9 @@ Pasaron 14 pruebas de Node para prioridad, sesión de actividad, reinicio, plazo
 Reproducimos el rojo de continuación, confirmación y obtención del boleto. La confirmación comprueba titularidad, salida y vigencia después del bloqueo de fila. Crea la reserva y consume el bloqueo dentro de la misma transacción. La respuesta privada de bloqueo terminado incluye el vuelo para regresar al mapa, incluso desde un enlace directo.
 
 Pasaron nueve pruebas de Node de pago, actividad y concurrencia, y siete casos de Chromium de HU-02 y HU-03. El navegador conservó el plazo al recargar o abrir otra pestaña. En ambos tipos de tarjeta, los avisos de actividad enviaron un cuerpo vacío y la confirmación envió solo el indicador ficticio. Las solicitudes observadas durante el pago usaron el origen de la aplicación. [Tareas T025 a T031](specs/reservas-vuelos/tasks.md)
+
+## 2 de diciembre de 2026 | Búsqueda con calendario de origen
+
+Reproducimos el rojo de filtros, zona de origen y canal general. Las consultas usan la zona del aeropuerto para la fecha y comparan la salida y el reloj como instantes. La lista recupera los resultados vigentes tras cada cambio por SSE. Si la salida pasó después de buscar, el mapa indica que se debe elegir otro vuelo.
+
+Pasaron tres casos de API y cuatro de Chromium, incluidos los cambios a retrasado, cancelado y agotado con los mismos filtros y sin recargar. Queda pendiente integrar el selector del panel y probar su recuperación de conexión. [Tareas T032 a T037](specs/reservas-vuelos/tasks.md)

@@ -40,6 +40,7 @@ export function Mapa({ vueloId }: { vueloId: string }) {
     <h1>Asientos del vuelo {vueloId}</h1>
     {lectura.sinConexion && <p role="status">Reconectando. El mapa está pendiente de actualizar.</p>}
     {lectura.error && <p role="alert">{lectura.error}</p>}
+    {lectura.codigo === 'VUELO_YA_SALIO' && <a className="enlace-accion" href="/">Elegir otro vuelo</a>}
     {!lectura.datos && !lectura.error && <p role="status">Consultando disponibilidad…</p>}
     {lectura.datos?.length === 0 && <p>Este vuelo no tiene asientos para seleccionar.</p>}
     <div className="asientos" aria-label="Mapa de asientos">

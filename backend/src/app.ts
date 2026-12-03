@@ -14,6 +14,7 @@ import { servicioDePago } from './reservas/pago.ts';
 import { servicioDeBloqueos } from './reservas/servicio.ts';
 import type { AvisoInicioPago } from './reservas/servicio.ts';
 import { montarReservas } from './reservas/rutas.ts';
+import { servicioEstadoVuelo } from './vuelos/busqueda.ts';
 import { montarVuelos } from './vuelos/rutas.ts';
 
 type Opciones = {
@@ -65,6 +66,7 @@ export function crearAplicacion({ pool, secreto, ahora = relojDelSistema, fronte
   return {
     app, sesion,
     iniciar: expiraciones.iniciar,
+    cambiarEstadoVuelo: servicioEstadoVuelo(pool, canal.publicarVuelo),
     procesarVencimientos: expiraciones.procesar,
     async cerrar() {
       canal.cerrar();
