@@ -131,11 +131,18 @@ h3 { font-size: clamp(1.1rem, 1.65vw, 1.55rem); line-height: 1.2; }
 .lined p { color: var(--dim); margin-top: 4px; }
 .lined code { color: var(--mint); font-size: clamp(.92rem, 1.35vw, 1.13rem); }
 .spec-command { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.spec-command strong { color: var(--gold); font-size: .87rem; }
-#spec-implement .spec-command strong { color: var(--mint); }
 .plan-order { margin-top: 9px; }
 .plan-order li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 9px; }
 .plan-order strong { display: block; }
+.plan-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px); margin-top: clamp(20px, 2.7vh, 32px); }
+.plan-story { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); gap: 5px 12px; align-content: start; min-width: 0; padding: clamp(13px, 1.5vw, 20px); background: #fffafa; border: 1px solid var(--line); border-radius: 13px; }
+.plan-story-order { grid-row: 1 / span 4; color: var(--gold); font: 700 1.2rem/1.3 var(--mono); }
+.plan-story h3 { font-size: clamp(1.02rem, 1.3vw, 1.24rem); }
+.plan-story h3 a { color: var(--paper); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.plan-story h3 a:hover { color: var(--gold); }
+.plan-story .story-priority { color: var(--gold); font: 700 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.plan-story p { grid-column: 2; color: var(--dim); font-size: clamp(.84rem, 1.02vw, .95rem); line-height: 1.35; margin-top: 4px; }
+.plan-story p strong { color: var(--paper); }
 .terminal { background: #fffafa; border: 1px solid var(--line); border-radius: 13px; padding: 19px clamp(15px, 2vw, 26px); min-width: 0; }
 .terminal-title { color: var(--gold); font: 650 .79rem/1.3 var(--mono); letter-spacing: .04em; margin-bottom: 9px; }
 .terminal dl { margin: 0; }
@@ -147,6 +154,50 @@ details p { color: var(--dim); margin-top: 9px; }
 .flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; position: relative; }
 .flow article { border-top: 2px solid var(--mint); padding: 21px 7px 18px 0; }
 .flow p { margin-top: 8px; color: var(--dim); font-size: clamp(.95rem, 1.4vw, 1.2rem); }
+.infra-flow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; margin-block: 25px; }
+.infra-flow article { border-top: 2px solid var(--gold); padding: 18px 8px 12px 0; }
+.infra-flow h3 { font-size: clamp(1.05rem,1.6vw,1.45rem); }
+.infra-flow p { margin-top: 8px; color: var(--dim); font-size: clamp(.9rem,1.25vw,1.1rem); }
+.infra-route { padding: 18px 0; border-block: 1px solid var(--line); font-size: clamp(1rem,1.45vw,1.25rem); }
+.infra-route strong { color: var(--gold); }
+.diagram-frame { margin: 16px 0 4px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.diagram-frame img { display: block; width: 100%; height: clamp(310px, 43vh, 390px); margin: auto; object-fit: contain; }
+.diagram-frame figcaption { padding: 2px 10px 7px; color: var(--dim); font-size: .88rem; }
+.pattern-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; margin-top: 25px; }
+.pattern-card { padding: 21px 23px; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 13px; background: #fff; }
+.pattern-card h3 { margin-bottom: 14px; }
+.pattern-card p { margin-top: 9px; color: var(--dim); }
+.pattern-item { padding: 10px 0; border-top: 1px solid var(--line); }
+.pattern-item strong { color: var(--paper); }
+.pattern-item .why { margin-top: 5px; font-size: .9rem; }
+.pattern-item .why strong { color: var(--gold); }
+.repo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-top: 22px; }
+.repo-panel { min-width: 0; overflow: hidden; border-radius: 14px; background: #251820; border: 1px solid #4b333d; color: #fbf7f6; }
+.repo-panel h3 { padding: 13px 18px; margin: 0; border-bottom: 1px solid #4b333d; color: #f0b7bf; font: 650 .85rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.repo-panel pre { margin: 0; padding: 16px 18px; white-space: pre; overflow-x: auto; font: 500 clamp(.66rem,.9vw,.84rem)/1.58 var(--mono); color: #fbf7f6; }
+.repo-panel .folder { color: #f0b7bf; }
+.repo-panel .comment { color: #cbb7ba; }
+.repo-shared { grid-column: 1/-1; display: flex; align-items: center; gap: 18px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.repo-shared code { color: var(--gold); font: 650 1rem var(--mono); }
+.repo-shared span { color: var(--dim); }
+.milestone-layout { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.68fr); align-items: start; gap: clamp(20px, 2.8vw, 42px); margin-top: clamp(20px, 2.8vh, 32px); }
+.milestone-explainer { border-top: 2px solid var(--gold); padding-top: 15px; }
+.milestone-explainer h3 { margin: 0 0 8px; font-size: clamp(1.1rem, 1.65vw, 1.5rem); }
+.milestone-explainer p { color: var(--dim); margin: 0 0 18px; font-size: clamp(1rem, 1.35vw, 1.2rem); }
+.milestone-explainer strong { color: var(--paper); }
+.milestone-capture { min-width: 0; margin: 0; padding: 9px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.milestone-capture img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; object-position: top center; }
+.milestone-capture figcaption { padding: 6px 9px 2px; color: var(--dim); font-size: .86rem; }
+@media (max-width: 850px) { .milestone-layout { grid-template-columns: minmax(0, 1fr); } .milestone-capture img { height: auto; max-height: 56vh; } }
+.security-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 24px; }
+.security-card { min-width: 0; padding: 21px 22px; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 13px; background: #fff; }
+.security-card h3 { margin-bottom: 12px; }
+.security-card p { margin-top: 9px; color: var(--dim); }
+.security-card ul { margin: 8px 0 0; padding-left: 1.15em; color: var(--dim); }
+.security-card li { margin-block: 7px; }
+.security-card .risk { color: var(--red); font-weight: 700; }
+@media (max-width: 850px) { .security-grid { grid-template-columns: minmax(0,1fr); gap: 12px; } }
+@media (min-width: 671px) and (max-width: 850px) { .security-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .security-card:last-child { grid-column: 1/-1; } .security-card { padding: 14px 16px; } .security-card li { margin-block: 4px; } }
 .eventline { padding: 16px 0; border-block: 1px solid var(--line); font-size: clamp(1rem,1.6vw,1.35rem); }
 .eventline code { color: var(--gold); }
 .arch-details { margin-top: 17px; }
@@ -186,19 +237,20 @@ td a { font-weight: 650; }
 .board-description p { color: var(--dim); margin-top: 9px; }
 .board-description strong { display: block; }
 @media (max-width: 800px) {
+  .plan-stories { grid-template-columns: minmax(0, 1fr); }
   .board-motion { grid-template-columns: minmax(0, 1fr); }
-  .evidence-video-grid { grid-template-columns: minmax(0, 1fr); }
-  .evidence-video-grid video { max-height: 28vh; }
 }
 .trace { margin-top: 15px; display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; font-size: .93rem; color: var(--dim); }
 .promotion { border-left: 2px solid var(--gold); padding-left: 16px; margin-top: 18px; }
 .promotion:first-child { margin-top: 0; }
 .promotion strong { color: var(--gold); }
 .promotion p { color: var(--dim); margin-top: 3px; }
-.closing { max-width: 1000px; }
-.closing ol { padding-left: 1.5rem; }
-.closing li { color: var(--dim); margin-bottom: 13px; font-size: clamp(1.1rem,1.8vw,1.6rem); padding-left: 7px; }
-.closing li::marker { color: var(--gold); }
+.closing { max-width: 1450px; }
+.closing-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 34px); margin: 28px 0; }
+.closing-points article { border-top: 2px solid var(--gold); padding-top: 14px; }
+.closing-points h3 { margin: 0 0 8px; font-size: clamp(1.05rem, 1.6vw, 1.5rem); }
+.closing-points p { margin: 0; color: var(--dim); font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.45; }
+.closing-statement { max-width: 1180px; color: var(--paper); font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 700; }
 .bottom {
   display: flex;
   gap: 12px 20px;
@@ -231,12 +283,15 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
 .evidence-panel p { color: var(--dim); }
 .evidence-case { margin-top: 8px; }
 .evidence-case strong { color: var(--paper); }
-.evidence-video { display: block; width: 100%; max-height: 36vh; margin-top: 14px; background: #251820; border: 1px solid var(--line); border-radius: 10px; }
-.evidence-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.evidence-video-grid figure { min-width: 0; }
-.evidence-video-grid figcaption { color: var(--dim); font-size: .82rem; }
-.evidence-video-grid video { display: block; width: 100%; max-height: 29vh; margin-top: 6px; background: #251820; border: 1px solid var(--line); border-radius: 9px; }
-.evidence-controls { margin-top: 10px; }
+.test-access { margin-top: 12px; border: 1px solid var(--line); border-radius: 11px; padding: 10px 14px; background: var(--panel); }
+.test-access summary { cursor: pointer; color: var(--gold); font-weight: 700; }
+.test-access-content { padding-top: 5px; }
+.test-access-content p { margin: 8px 0; }
+.test-access-content dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 10px 0; }
+.test-access-content dt { color: var(--dim); font-size: .9rem; }
+.test-access-content dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.test-access-content code { color: var(--paper); }
+.evidence-video { display: block; width: min(100%, 50vw); height: auto; max-height: none; margin: 14px auto 0; background: #251820; border: 1px solid var(--line); border-radius: 10px; }
 .evidence-footnote { margin-top: 12px; font-size: .9rem; }
 
 @media (min-width: 1700px) { .visual { min-height: 510px; } }
@@ -276,13 +331,16 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
   .visual { min-height: 210px; }
   .flow { grid-template-columns: minmax(0,1fr); gap: 8px; }
   .flow article { padding-top: 11px; }
+  .infra-flow { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 16px; }
+  .pattern-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .repo-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .repo-shared { grid-column: auto; }
+  .diagram-frame img { height: clamp(280px, 45vh, 350px); }
   .demo-layout { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
   .seat-display { grid-area: 1 / 1 / 2 / 3; }
   .session { padding: 12px; }
   .session button { padding-inline: 9px; }
   #pruebas { max-height: calc(100vh - 410px); }
-  .evidence-video-grid { grid-template-columns: minmax(0, 1fr); }
-  .evidence-video-grid video { max-height: 24vh; }
   .footer-tools { flex-wrap: wrap; }
   .scene-links button { width: 44px; }
   .navigator { flex-wrap: wrap; }
@@ -329,16 +387,16 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
     <div class="split section-body">
       <div>
         <ul class="lined">
-          <li><code>$speckit-constitution</code><p>Fija los principios de TDD, inventario y versionamiento.</p></li>
-          <li><code>$speckit-specify</code><p>Define en <code>spec.md</code> el pago ficticio, el boleto y los plazos.</p></li>
-          <li><code>$speckit-clarify</code><p>Resuelve dudas sobre horarios, titularidad y vigencia.</p></li>
-          <li><code>$speckit-plan</code><p>Traduce los requisitos en diseño, contratos y pruebas.</p></li>
+          <li><code>$speckit-constitution</code><p>Fija principios de TDD, integridad del inventario y versionamiento; registra el monolito modular y el stack Node.js, Express, TypeScript, React y Vite.</p></li>
+          <li><code>$speckit-specify</code><p>Detalla en <code>spec.md</code> los criterios de búsqueda y presentación de vuelos, itinerarios, selección y bloqueo de sillas, pago ficticio, boleto, ocupación y plazos.</p></li>
+          <li><code>$speckit-clarify</code><p>Al ejecutar Clarify, despejamos ambigüedades y validamos decisiones con la lógica del sistema: zona horaria, titularidad del bloqueo y vigencia al confirmar.</p></li>
+          <li><code>$speckit-plan</code><p>Define arquitectura y modelo de datos, contratos HTTP/SSE e interfaz, estrategia TDD y orden de implementación por historia.</p></li>
         </ul>
       </div>
       <ul class="lined spec-progress" aria-label="Tareas, ejecución y verificación">
-        <li><code>$speckit-tasks</code><p>Generó 46 tareas en siete fases y las vinculamos al tablero.</p></li>
-        <li id="spec-implement"><div class="spec-command"><code>$speckit-implement</code><strong>Ejecutado</strong></div><p>Integró las cuatro historias. La validación local registró 31 pruebas de Node y 15 de Chromium en verde.</p></li>
-        <li id="spec-converge"><div class="spec-command"><code>$speckit-converge</code><strong>En curso</strong></div><p>Contrasta el código con <code>spec.md</code>, <code>plan.md</code> y <code>tasks.md</code>. Si encuentra brechas, las agrega a <code>tasks.md</code>.</p></li>
+        <li><code>$speckit-tasks</code><p>Desglosó cada historia en subtareas y organizó las 46 tareas de implementación en siete fases, vinculadas al tablero.</p></li>
+        <li id="spec-implement"><div class="spec-command"><code>$speckit-implement</code></div><p>Se implementó el código de las cuatro historias siguiendo las subtareas y el ciclo TDD. Al finalizar, se ejecutaron y contrastaron las pruebas de Node y Chromium con los casos definidos.</p></li>
+        <li id="spec-converge"><div class="spec-command"><code>$speckit-converge</code></div><p>Revisó <code>spec.md</code>, <code>plan.md</code> y <code>tasks.md</code>; registró las brechas encontradas como tareas de corrección.</p></li>
       </ul>
     </div>
     <div class="sources">
@@ -348,83 +406,130 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
       <a href="https://github.com/festem200/davKata-ReservasVuelos/pull/105" target="_blank" rel="noopener">Implementación</a>
       <a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/.agents/skills/speckit-converge/SKILL.md" target="_blank" rel="noopener">Converge</a>
     </div>
-    <template class="speaker"><p>Adoptamos Spec-Driven Development antes de implementar y configuramos Spec Kit para el proyecto.</p><p>Usa la Constitución para mostrar los principios de trabajo. Abre el PR #47 para mostrar el cambio en la especificación. Con Clarify (PR #48), cita las decisiones. La zona del aeropuerto de origen define «hoy». El servidor rechaza la confirmación después de la salida o si el bloqueo ya venció cuando se verifica. La sesión titular puede continuar tras recargar o abrir otra pestaña y conserva los plazos originales.</p><p><code>spec.md</code> es el documento que actualiza Specify. La escena siguiente muestra la planeación y el primer ciclo de TDD. Implement procesó las tareas y dejó la evidencia de la demo. Converge está en curso para revisar lo construido contra los artefactos. Si hay brechas, agrega tareas de corrección que Implement puede retomar.</p></template>
+    <template class="speaker"><p>Adoptamos Spec-Driven Development antes de implementar y configuramos Spec Kit para el proyecto.</p><p>Usa la Constitución para mostrar TDD, integridad del inventario, versionamiento, monolito modular y stack tecnológico: Node.js, Express, TypeScript, React y Vite. Abre el PR #47 para mostrar el cambio en la especificación. Con Clarify (PR #48), cita las decisiones. La zona del aeropuerto de origen define «hoy». El servidor rechaza la confirmación después de la salida o si el bloqueo ya venció cuando se verifica. La sesión titular puede continuar tras recargar o abrir otra pestaña y conserva los plazos originales.</p><p>En <code>spec.md</code>, Specify detalla las cuatro historias: búsqueda y presentación de vuelos; itinerarios y selección, bloqueo y liberación de sillas; pago ficticio y boleto; ocupación en vivo y plazos. La escena siguiente muestra la planeación y el primer ciclo de TDD. Implement procesó las tareas y dejó la evidencia de la demo. Converge terminó la revisión de los artefactos y registró tareas de corrección. La continuidad del bloqueo tras reemplazar la instancia sigue pendiente en T118.</p></template>
   </section>
 
-  <section id="plan" class="scene" data-title="Planeación técnica" data-window="06 a 10 min" hidden>
-    <div class="kicker"><code>$speckit-plan</code> <time>06 a 10 min</time></div>
-    <h2 tabindex="-1">Cómo planeamos <em>el desarrollo</em></h2>
-    <p class="lead">El plan traduce la especificación aclarada en decisiones técnicas, contratos y pruebas por incremento.</p>
-    <div class="split section-body">
-      <div>
-        <h3>Orden de implementación</h3>
-        <ol class="lined plan-order">
-          <li><code>HU-02</code><div><strong>Bloqueo y liberación</strong><p>Primero, prioridad de llegada y un solo bloqueo persistido.</p></div></li>
-          <li><code>HU-03</code><div><strong>Confirmación ficticia</strong><p>Solo la sesión titular confirma y obtiene el boleto.</p></div></li>
-          <li><code>HU-01</code><div><strong>Búsqueda de vuelos</strong><p>Fecha del aeropuerto de origen y estados sin recarga.</p></div></li>
-          <li><code>HU-04</code><div><strong>Ocupación en vivo</strong><p>Conteos del inventario y recuperación al reconectar.</p></div></li>
-        </ol>
-      </div>
-      <div id="plan-documents" class="terminal" data-scene-step="0">
-        <div class="terminal-title">DOCUMENTOS DE LA PLANEACIÓN</div>
-        <dl>
-          <dt>plan.md</dt><dd>Orden de desarrollo, revisión de los seis principios de la constitución y trazabilidad de 12 requisitos a pruebas.</dd>
-          <dt>Fase 0 · research.md</dt><dd>Decisiones sobre concurrencia, sesión, vencimientos, horarios y reconexión.</dd>
-          <dt>Fase 1 · data-model.md y contracts/</dt><dd>Inventario, bloqueos y reservas. Contratos HTTP, SSE y comportamiento de las vistas.</dd>
-          <dt>Fase 1 · quickstart.md</dt><dd>Comandos y resultados esperados para verificar cada incremento.</dd>
-        </dl>
-        <div class="sources"><button type="button" data-reveal-next>Mostrar tareas e implementación</button></div>
-      </div>
-      <div id="plan-tasks" class="terminal reveal" data-scene-step="1" hidden>
-        <div class="terminal-title">DEL PLAN A LA EJECUCIÓN</div>
-        <dl>
-          <dt>$speckit-tasks</dt>
-          <dd><strong>Ejecutado.</strong> Generó 46 tareas en 7 fases. Marcó 10 con <code>[P]</code> para trabajo en paralelo cuando sus prerrequisitos estén listos.</dd>
-          <dt>Ejemplo de HU-02</dt>
-          <dd><code>T012</code> para reproducir el fallo inicial, <code>T015</code> para implementar la lectura y <code>T016</code> y <code>T017</code> para el orden y el bloqueo.</dd>
-          <dt>$speckit-implement</dt>
-          <dd><strong>Ejecución confirmada.</strong> Usa <code>tasks.md</code> para avanzar por dependencias y probar primero. Las 46 tareas del plan inicial quedaron en <code>Done</code>. La demo quedó validada localmente en el PR #105.</dd>
-        </dl>
-        <div class="sources"><button type="button" data-reveal-next>Mostrar el primer ciclo de TDD</button></div>
-      </div>
-      <div id="plan-first-cycle" class="terminal reveal" data-scene-step="2" hidden>
-        <div class="terminal-title">PRIMER CICLO · HU-02.3</div>
-        <dl>
-          <dt>01  Fase roja documentada</dt><dd>Las dos variantes fallaron con <code>501</code> en la primera lectura del mapa con el servidor de respaldo.</dd>
-          <dt>02  Lectura funcional del mapa</dt><dd>Con el adaptador activo, la lectura dio <code>404</code>. La implementación del mapa la llevó a <code>200</code>.</dd>
-          <dt>03  Prioridad en verde</dt><dd>Pasaron ambos órdenes. La primera solicitud válida obtuvo <code>201</code>, la segunda <code>409</code> y quedó un solo bloqueo.</dd>
-          <dt>04  MVP de HU-02</dt><dd>El PR #101 verificó SSE, los plazos y el mapa en dos sesiones sin recarga.</dd>
-        </dl>
-      </div>
+  <section id="plan" class="scene" data-title="Planeación técnica" data-window="06 a 09 min" hidden>
+    <div class="kicker"><code>$speckit-plan</code> <time>06 a 09 min</time></div>
+    <h2 tabindex="-1">Por qué priorizamos <em>estas historias</em></h2>
+    <p class="lead">El orden técnico respondió a prioridades y dependencias. La persona usuaria inicia en HU-01; el desarrollo comenzó por el riesgo de concurrencia de HU-02.</p>
+    <div class="plan-stories section-body" aria-label="Prioridad, resultado esperado y abordaje de cada historia">
+      <article class="plan-story">
+        <span class="plan-story-order">01</span>
+        <div><p class="story-priority">P1 · Primero</p><h3><a href="https://github.com/festem200/davKata-ReservasVuelos/issues/12" target="_blank" rel="noopener">HU-02 · Bloqueo y liberación</a></h3></div>
+        <p><strong>Motivo:</strong> dos sesiones pueden competir por el mismo asiento.</p>
+        <p><strong>Esperado:</strong> una solicitud obtiene el bloqueo; al vencer, se libera.</p>
+        <p><strong>Abordaje:</strong> TDD con dos sesiones y ambos órdenes de llegada.</p>
+      </article>
+      <article class="plan-story">
+        <span class="plan-story-order">02</span>
+        <div><p class="story-priority">P2 · Depende de HU-02</p><h3><a href="https://github.com/festem200/davKata-ReservasVuelos/issues/13" target="_blank" rel="noopener">HU-03 · Confirmar reserva</a></h3></div>
+        <p><strong>Motivo:</strong> completa el flujo a partir de un bloqueo vigente.</p>
+        <p><strong>Esperado:</strong> solo la sesión titular confirma y obtiene el boleto ficticio.</p>
+        <p><strong>Abordaje:</strong> TDD para titularidad, vencimientos y reserva única.</p>
+      </article>
+      <article class="plan-story">
+        <span class="plan-story-order">03</span>
+        <div><p class="story-priority">P3 · Entrada al recorrido</p><h3><a href="https://github.com/festem200/davKata-ReservasVuelos/issues/11" target="_blank" rel="noopener">HU-01 · Buscar vuelos</a></h3></div>
+        <p><strong>Motivo:</strong> habilita el inicio del recorrido de reserva.</p>
+        <p><strong>Esperado:</strong> filtrar vuelos elegibles y reflejar cambios sin recargar.</p>
+        <p><strong>Abordaje:</strong> TDD para filtros, fechas locales y eventos SSE.</p>
+      </article>
+      <article class="plan-story">
+        <span class="plan-story-order">04</span>
+        <div><p class="story-priority">P4 · Consulta administrativa</p><h3><a href="https://github.com/festem200/davKata-ReservasVuelos/issues/14" target="_blank" rel="noopener">HU-04 · Consultar ocupación</a></h3></div>
+        <p><strong>Motivo:</strong> permite observar el efecto de los cambios del inventario.</p>
+        <p><strong>Esperado:</strong> disponibles, bloqueados y ocupados se actualizan en vivo.</p>
+        <p><strong>Abordaje:</strong> TDD de conteos, transiciones y reconexión.</p>
+      </article>
     </div>
     <div class="sources" id="plan-sources">
-      <a id="plan-document-link" href="https://github.com/festem200/davKata-ReservasVuelos/blob/ca1fc69bb315ab4feeacedaec3467c561c62a74c/docs/specs/reservas-vuelos/plan.md" target="_blank" rel="noopener">Plan técnico</a>
-      <a id="plan-guide-link" href="https://github.com/festem200/davKata-ReservasVuelos/blob/ca1fc69bb315ab4feeacedaec3467c561c62a74c/docs/specs/reservas-vuelos/quickstart.md" target="_blank" rel="noopener">Guía de validación</a>
-      <a href="https://github.com/festem200/davKata-ReservasVuelos/pull/49" target="_blank" rel="noopener">Cambios en PR #49</a>
-      <a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/specs/reservas-vuelos/tasks.md" target="_blank" rel="noopener">tasks.md</a>
-      <a href="https://github.com/festem200/davKata-ReservasVuelos/pull/96" target="_blank" rel="noopener">Desglose en PR #96</a>
-      <a href="https://github.com/festem200/davKata-ReservasVuelos/pull/101" target="_blank" rel="noopener">MVP en PR #101</a>
-      <a href="https://github.com/festem200/davKata-ReservasVuelos/issues/24" target="_blank" rel="noopener">Primer caso en GitHub</a>
+      <a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/specs/reservas-vuelos/plan.md" target="_blank" rel="noopener">Plan técnico</a>
+      <a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/specs/reservas-vuelos/spec.md" target="_blank" rel="noopener">Criterios de aceptación</a>
+      <a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/specs/reservas-vuelos/tasks.md" target="_blank" rel="noopener">Tareas</a>
     </div>
-    <template class="speaker"><p>Abre el plan técnico y muestra qué produjo la planeación. En fase 0, <code>research.md</code> registra las decisiones y alternativas. En fase 1, el modelo define entidades, restricciones y transiciones, los contratos definen las interfaces y <code>quickstart.md</code> explica cómo validar. El diseño se revisó contra la constitución antes y después de esa fase.</p><p>Usa dos decisiones concretas. La cola FIFO registra el orden por vuelo y asiento y PostgreSQL protege la escritura con una transacción sobre la fila de inventario. Para recuperar la vista tras perder eventos, el navegador se conecta a SSE y después lee el estado vigente por HTTP.</p><p>Muestra el paso de Tasks a Implement. Las 46 tareas tienen dependencias y pruebas primero por historia. Abre el PR #96 para comprobar el desglose. El chat de implementación registra la invocación de la skill. El PR #99 documenta T001 y T002. El PR #100 incorpora persistencia, sesión y adaptador de pruebas (T003 a T011).</p><p>Pasa al primer ciclo de TDD. El rojo inicial fue <code>501</code> con el servidor de respaldo y <code>404</code> con el adaptador activo. El PR #101 implementó el mapa y confirmó los dos órdenes con <code>201</code>, <code>409</code> y un solo bloqueo persistido. También verificó liberación y SSE.</p><p>Los PR #101 a #104 integraron HU-02, HU-03, HU-01 y HU-04. Cierra con la validación de la demo en el PR #105 y la evidencia local de la candidata en el PR #106.</p></template>
+    <template class="speaker"><p>Presenta las tarjetas en orden de implementación. El recorrido de la persona usuaria comienza con HU-01; el trabajo técnico comenzó con HU-02 para abordar primero la concurrencia y el inventario compartido. HU-03 depende del bloqueo de HU-02. Después se incorporaron la búsqueda y la consulta administrativa.</p><p>En cada tarjeta explica el motivo de prioridad, el resultado esperado y el abordaje TDD. Abre el enlace de GitHub de la historia si piden ver sus criterios y seguimiento.</p></template>
   </section>
 
-  <section id="arquitectura" class="scene" data-title="Arquitectura" data-window="10 a 12 min" hidden>
-    <div class="kicker">Diseño técnico <time>10 a 12 min</time></div>
-    <h2 tabindex="-1">Quién bloquea <em>el 12A</em></h2>
-    <p class="lead">El diseño plantea un monolito modular y una instancia de recepción para el prototipo.</p>
-    <div class="flow section-body">
-      <article><h3>React y TypeScript</h3><p>El mapa muestra la selección local. El estado compartido llega de la API y se actualiza sin recarga.</p></article>
-      <article><h3>API Express</h3><p>Registra el orden de llegada por vuelo y asiento para atender primero la solicitud válida más temprana.</p></article>
-      <article><h3>PostgreSQL</h3><p>Comprueba la disponibilidad y concede el bloqueo en una operación atómica.</p></article>
-    </div>
-    <p class="eventline">Tras guardar el cambio, Express envía <code>asiento.actualizado</code> por SSE a las sesiones conectadas.</p>
-    <details class="arch-details"><summary>Despliegue propuesto en AWS</summary><p>Una imagen en ECR, una tarea de ECS Fargate detrás de un ALB HTTPS y PostgreSQL en RDS. El reemplazo de una sola tarea requiere validar la interrupción y la reconexión.</p></details>
-    <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/architecture.md" target="_blank" rel="noopener">Decisiones y diagrama</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/aws.md" target="_blank" rel="noopener">Diseño de AWS</a></div>
-    <template class="speaker"><p>Justifica el monolito modular por el alcance del prototipo y la separación de vuelos, reservas y actualizaciones. Explica que Express determina el orden de atención y PostgreSQL registra el cambio atómico.</p><p>Usa SSE para explicar la comunicación servidor a navegador una vez persistido el cambio. Si preguntan por alta disponibilidad, explica la compensación de una sola tarea y la prueba de reconexión prevista.</p></template>
+  <section id="arquitectura" class="scene" data-title="Componentes de la aplicación" data-window="09 a 11 min" hidden>
+    <div class="kicker">Diseño técnico <time>09 a 11 min</time></div>
+    <h2 tabindex="-1">Del frontend <em>al dato</em></h2>
+    <p class="lead">Un monolito modular conecta la experiencia de compra con las reglas de reserva y el inventario persistente.</p>
+    <figure class="diagram-frame section-body">
+      <img src="evidencia/arquitectura-componentes.svg" alt="Diagrama: React consulta por HTTP al monolito modular Express; sus módulos de vuelos, reservas y actualizaciones se conectan con PostgreSQL y distribuyen cambios por SSE.">
+      <figcaption>Consulta y escritura por HTTP; cambios confirmados distribuidos por SSE.</figcaption>
+    </figure>
+    <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/main/docs/architecture.md" target="_blank" rel="noopener">Arquitectura y diagrama</a></div>
+    <template class="speaker"><p>Sigue el recorrido de izquierda a derecha: React presenta la búsqueda y la cabina; Express aplica las reglas de vuelos y reservas; PostgreSQL guarda el estado compartido. Cuando se confirma un bloqueo, Express difunde el evento por SSE a los navegadores conectados.</p><p>Separamos esta arquitectura lógica del despliegue en la nube: los módulos del backend se publican juntos como una aplicación.</p></template>
   </section>
-<section id="pruebas" class="scene" data-title="Casos por historia" data-window="12 a 18 min" hidden>
-    <div class="kicker">Casos de uso y evidencia <time>12 a 18 min</time></div>
+
+  <section id="codigo" class="scene" data-title="Organización del código" data-window="11 a 12 min" hidden>
+    <div class="kicker">Estructura del repositorio <time>11 a 12 min</time></div>
+    <h2 tabindex="-1">Cada carpeta, <em>una responsabilidad</em></h2>
+    <p class="lead">Frontend, backend y contratos compartidos viven separados en el mismo repositorio.</p>
+    <div class="repo-grid section-body">
+      <article class="repo-panel">
+        <h3>backend/src</h3>
+        <pre><code><span class="folder">backend/src/</span>
+├── servidor.ts       <span class="comment"># arranque y BD</span>
+├── app.ts            <span class="comment"># ensambla rutas</span>
+├── vuelos/           <span class="comment"># búsqueda/cabina</span>
+├── reservas/         <span class="comment"># bloqueo/pago</span>
+├── actualizaciones/  <span class="comment"># SSE en vivo</span>
+├── admin/            <span class="comment"># panel admin</span>
+├── http/             <span class="comment"># sesión/errores</span>
+└── infra/            <span class="comment"># PG/migraciones</span></code></pre>
+      </article>
+      <article class="repo-panel">
+        <h3>frontend/src</h3>
+        <pre><code><span class="folder">frontend/src/</span>
+├── main.tsx          <span class="comment"># rutas</span>
+├── api.ts            <span class="comment"># HTTP</span>
+├── vuelos/           <span class="comment"># búsqueda</span>
+├── reservas/         <span class="comment"># cabina/compra</span>
+├── actualizaciones/  <span class="comment"># SSE en vivo</span>
+├── admin/            <span class="comment"># acceso admin</span>
+└── cabecera, marca, iconos y estilos</code></pre>
+      </article>
+      <div class="repo-shared"><code>shared/contratos.ts</code><span>Tipos compartidos entre React y Express.</span></div>
+    </div>
+    <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/tree/main" target="_blank" rel="noopener">Ver estructura del repositorio</a></div>
+    <template class="speaker"><p>Recorre el árbol de forma breve. En backend, cada carpeta agrupa una responsabilidad: vuelos, reservas, actualizaciones y administración; `app.ts` las ensambla y `servidor.ts` inicia el servicio con PostgreSQL.</p><p>En frontend, `main.tsx` decide la vista, `api.ts` centraliza HTTP y las carpetas organizan búsqueda, compra, estado en vivo y administración. `shared/contratos.ts` alinea los tipos que usan ambos lados.</p></template>
+  </section>
+
+  <section id="patrones" class="scene" data-title="Patrones de diseño" data-window="12 a 13 min" hidden>
+    <div class="kicker">Patrones aplicados <time>12 a 13 min</time></div>
+    <h2 tabindex="-1">Patrones y <em>por qué</em></h2>
+    <p class="lead">El frontend usa un reducer; el backend combina límites modulares, control de concurrencia y eventos en vivo.</p>
+    <div class="pattern-grid section-body">
+      <article class="pattern-card">
+        <h3>Frontend · React</h3>
+        <div class="pattern-item"><strong>Reducer de estado · <code>useReducer</code></strong><p>Reúne selección, respuesta de la API y cambios SSE como transiciones explícitas.</p><p class="why"><strong>Justificación:</strong> mantiene coherente el mapa cuando llegan cambios locales y del servidor, y permite probar las transiciones por separado.</p></div>
+      </article>
+      <article class="pattern-card">
+        <h3>Backend · Express</h3>
+        <div class="pattern-item"><strong>Monolito modular · arquitectura</strong><p>Vuelos, reservas y actualizaciones tienen límites de responsabilidad dentro de una aplicación.</p><p class="why"><strong>Justificación:</strong> conserva el orden compartido de las reservas sin operar servicios separados para el prototipo.</p></div>
+        <div class="pattern-item"><strong>Cola FIFO por asiento · concurrencia</strong><p>Admite las solicitudes al mismo asiento por orden antes de escribir la transacción.</p><p class="why"><strong>Justificación:</strong> respeta la prioridad de llegada cuando dos personas compiten por la plaza.</p></div>
+        <div class="pattern-item"><strong>Publicación de eventos · SSE</strong><p>Difunde el cambio después de confirmarse en PostgreSQL.</p><p class="why"><strong>Justificación:</strong> mantiene sincronizados el mapa y la ocupación sin recargar la página.</p></div>
+      </article>
+    </div>
+    <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/main/frontend/src/reservas/estado-mapa.ts" target="_blank" rel="noopener">Reducer del mapa</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/main/backend/src/reservas/cola.ts" target="_blank" rel="noopener">Cola FIFO</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/main/backend/src/actualizaciones/canal.ts" target="_blank" rel="noopener">Canal SSE</a></div>
+    <template class="speaker"><p>En el frontend, explica que `useReducer` centraliza la selección, las respuestas de la API y los eventos remotos. Se eligió porque las transiciones quedan explícitas y se prueban sin montar la pantalla.</p><p>En backend, aclara que el monolito modular es una decisión arquitectónica: separa responsabilidades pero conserva un proceso de recepción. La cola FIFO atiende primero a la solicitud válida que llegó antes; SSE notifica el resultado después del commit. Presenta las justificaciones en ese orden: coherencia de la interfaz, prioridad justa por asiento y actualización inmediata del inventario.</p></template>
+  </section>
+
+  <section id="infraestructura" class="scene" data-title="Despliegue en GCP" data-window="13 a 15 min" hidden>
+    <div class="kicker">Infraestructura desplegada <time>13 a 15 min</time></div>
+    <h2 tabindex="-1">De GitHub <em>a GCP</em></h2>
+    <p class="lead">La aplicación se publica en GKE Autopilot; PostgreSQL permanece en una red privada.</p>
+    <figure class="diagram-frame section-body">
+      <img src="evidencia/infraestructura-gcp.svg" alt="Diagrama de despliegue GCP: GitHub Actions y Artifact Registry publican en GKE Autopilot; el tráfico HTTPS pasa por Ingress a la aplicación y Cloud SQL Proxy, que conecta con PostgreSQL privado.">
+      <figcaption>Flujo real del prototipo: publicación, entrada HTTPS, ejecución y persistencia privada.</figcaption>
+    </figure>
+    <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/main/infra/README.md" target="_blank" rel="noopener">Infraestructura como código</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/main/docs/despliegue-demo.md" target="_blank" rel="noopener">Contrato de despliegue</a></div>
+    <template class="speaker"><p>Describe lo que sí se desplegó: GitHub Actions promovió la imagen conservando el digest; GKE Autopilot ejecuta una réplica de la aplicación; el proxy de Cloud SQL cifra la conexión privada hacia PostgreSQL. El tráfico público entra por el balanceador HTTPS y el Ingress de GKE.</p><p>El diseño de una réplica y la estrategia Recreate responden a la coordinación de reservas de esta demo. Aclara que la sustentación muestra la infraestructura desplegada del prototipo en GCP.</p></template>
+  </section>
+<section id="pruebas" class="scene" data-title="Casos por historia" data-window="15 a 19 min" hidden>
+    <div class="kicker">Casos de uso y evidencia <time>15 a 19 min</time></div>
     <h2 tabindex="-1">Cada historia, <em>una verificación</em></h2>
     <p class="lead">Elige una historia para ver qué pide y cómo se comprueba en la aplicación.</p>
     <div class="evidence-tabs" role="group" aria-label="Elegir historia">
@@ -444,14 +549,12 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
     </div>
     <div class="evidence-panel" id="evidence-hu-02" role="region" aria-labelledby="evidence-title-hu-02" hidden>
       <h3 id="evidence-title-hu-02">HU-02 · Seleccionar y bloquear un asiento</h3>
-      <p><strong>Criterio:</strong> dos sesiones seleccionan 12A; la primera obtiene el bloqueo, la otra ve el cambio y administración refleja el total.</p>
-      <p class="evidence-case"><strong>Prueba:</strong> el video muestra las dos sesiones y el panel en vivo. La prueba de prioridad confirma 201 para la primera solicitud y 409 para la segunda.</p>
-      <button class="evidence-controls" type="button" id="play-hu-02">Reproducir las tres vistas a la vez</button>
-      <div class="evidence-video-grid">
-        <figure><figcaption>Cliente A · inicia el pago</figcaption><video controls playsinline preload="metadata" data-hu02-video aria-label="Cliente A obtiene el bloqueo de 12A" poster="evidencia/hu-02-cliente-a-poster.jpg"><source src="evidencia/hu-02-cliente-a.webm" type="video/webm"></video></figure>
-        <figure><figcaption>Cliente B · recibe el cambio</figcaption><video controls playsinline preload="metadata" data-hu02-video aria-label="Cliente B ve 12A bloqueado" poster="evidencia/hu-02-cliente-b-poster.jpg"><source src="evidencia/hu-02-cliente-b.webm" type="video/webm"></video></figure>
-        <figure><figcaption>Administración · ve el total</figcaption><video controls playsinline preload="metadata" data-hu02-video aria-label="Administración refleja el bloqueo de 12A" poster="evidencia/hu-02-admin-poster.jpg"><source src="evidencia/hu-02-administracion.webm" type="video/webm"></video></figure>
-      </div>
+      <p><strong>Criterio:</strong> dos sesiones intentan bloquear 12A. La primera obtiene la retención; la segunda recibe el estado actualizado.</p>
+      <p class="evidence-case"><strong>Prueba:</strong> el recorrido muestra ambas sesiones durante la selección y el bloqueo. El simulador permite explicar 201 para la primera solicitud y 409 para la segunda.</p>
+      <video class="evidence-video" controls playsinline preload="metadata" aria-label="Video funcional de HU-02 con dos sesiones" poster="evidencia/prueba-funcional-hu-02-poster.jpg">
+        <source src="evidencia/prueba-funcional-hu-02.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
       <h4>Simulación de la prioridad de llegada</h4>
       <div class="demo-layout section-body">
         <article class="session">
@@ -471,7 +574,7 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
         <button type="button" id="confirm" disabled>Confirmar pago ficticio</button>
         <button type="button" id="demo-reset">Reiniciar caso</button>
       </div>
-      <p class="hint">Simulación del contrato: una solicitud recibe 201 y la otra 409. Las tres grabaciones muestran el bloqueo observado en la aplicación real.</p>
+      <p class="hint">Simulación del contrato: la primera solicitud válida recibe 201 y la siguiente recibe 409.</p>
     </div>
     <div class="evidence-panel" id="evidence-hu-03" role="region" aria-labelledby="evidence-title-hu-03" hidden>
       <h3 id="evidence-title-hu-03">HU-03 · Confirmar una reserva</h3>
@@ -485,20 +588,57 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
     <div class="evidence-panel" id="evidence-hu-04" role="region" aria-labelledby="evidence-title-hu-04" hidden>
       <h3 id="evidence-title-hu-04">HU-04 · Consultar la ocupación del vuelo</h3>
       <p><strong>Criterio:</strong> el panel muestra disponibles, bloqueados y ocupados, y actualiza los valores sin recargar.</p>
-      <p class="evidence-case"><strong>Prueba:</strong> observar el bloqueo, la liberación y la confirmación del mismo asiento.</p>
-      <video class="evidence-video" controls playsinline preload="metadata" aria-label="Grabación del panel administrativo actualizando la ocupación de HU-04" poster="evidencia/hu-04-poster.jpg">
-        <source src="evidencia/hu-04-ocupacion-en-vivo.webm" type="video/webm">
+      <p class="evidence-case"><strong>Prueba:</strong> el cliente selecciona 12A e inicia el pago. El panel del mismo vuelo refleja el bloqueo y ajusta los totales sin recargar.</p>
+      <details class="test-access">
+        <summary>Acceso de prueba de HU-04</summary>
+        <div class="test-access-content">
+          <p>Abre el panel para revisar la ocupación mientras otra sesión selecciona un asiento.</p>
+          <p><a href="https://136-81-86-56.sslip.io/admin/ocupacion" target="_blank" rel="noopener">Abrir panel de administración en GCP</a></p>
+          <p>Las credenciales de evaluación se comparten por un canal privado.</p>
+        </div>
+      </details>
+      <video class="evidence-video" controls playsinline preload="metadata" aria-label="Video conjunto del cliente y administración verificando el bloqueo de 12A en HU-04" poster="evidencia/hu-04-cliente-administracion-poster.jpg">
+        <source src="evidencia/hu-04-cliente-administracion.mp4" type="video/mp4">
         Tu navegador no puede reproducir este video.
       </video>
     </div>
     <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/specs/reservas-vuelos/plan-tdd.md" target="_blank" rel="noopener">Matriz TDD</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/test/e2e/reservas.spec.mjs" target="_blank" rel="noopener">Pruebas de navegador</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/test/e2e/busqueda-nacional.spec.mjs" target="_blank" rel="noopener">Pruebas de búsqueda</a></div>
-    <template class="speaker"><p>Presenta las historias en orden HU-01 a HU-04. Para cada una, explica el criterio, el caso que se verifica y el resultado visible en la grabación.</p><p>En HU-02 reproduce primero el simulador de prioridad para explicar 201 y 409. Después reproduce las tres vistas grabadas a la vez. Dos clientes seleccionan la misma silla; A inicia el pago y obtiene el bloqueo. B ve el asiento inhabilitado y administración ve aumentar el total de bloqueados. La prueba de prioridad separada comprueba en API esos códigos de respuesta.</p><p>En HU-03 aclara que la tarjeta y la reserva son ficticias. En HU-04 señala los cambios de disponible a bloqueado, liberado y ocupado en el panel administrativo.</p></template>
+    <template class="speaker"><p>Presenta las historias en orden HU-01 a HU-04. Para cada una, explica el criterio, el caso que se verifica y el resultado visible en la grabación.</p><p>En HU-02 reproduce el video único con las dos sesiones y explica que la primera solicitud válida obtiene el bloqueo. Usa el simulador para explicar las respuestas 201 y 409.</p><p>En HU-03 aclara que la tarjeta y la reserva son ficticias. En HU-04 reproduce la toma conjunta: el cliente inicia el pago y administración refleja el asiento bloqueado y el cambio en los totales.</p></template>
   </section>
 
-  <section id="tablero" class="scene" data-title="Tablero e historias" data-window="18 a 21 min" hidden>
-    <div class="kicker">GitHub Projects <time>18 a 21 min</time></div>
+  <section id="seguridad" class="scene" data-title="Seguridad del inventario" data-window="19 a 20 min" hidden>
+    <div class="kicker">Riesgo y controles <time>19 a 20 min</time></div>
+    <h2 tabindex="-1">El asiento también es <em>un activo</em></h2>
+    <p class="lead">La retención abusiva del inventario, conocida como Denial of Inventory, puede dejar vuelos sin plazas comprables y afectar los ingresos.</p>
+    <div class="security-grid section-body">
+      <article class="security-card">
+        <h3>Escenario de amenaza</h3>
+        <p>Un bot inicia pagos repetidos en distintas plazas y mantiene asientos bloqueados sin completar la compra.</p>
+        <p class="risk">Impacto posible: clientes legítimos no encuentran asiento disponible.</p>
+      </article>
+      <article class="security-card">
+        <h3>Controles implementados</h3>
+        <ul>
+          <li>La selección en el mapa es provisional; el bloqueo comienza al iniciar el pago.</li>
+          <li>FIFO por asiento y escritura atómica evitan conceder el mismo asiento dos veces.</li>
+          <li>El bloqueo vence a los 10 min o tras 3 min de inactividad.</li>
+          <li>Solo la sesión titular puede continuar y confirmar.</li>
+        </ul>
+      </article>
+      <article class="security-card">
+        <h3>Riesgo residual</h3>
+        <p>Los plazos limitan cuánto dura cada bloqueo, pero no frenan por sí solos ráfagas de solicitudes automatizadas.</p>
+        <p><strong>Pendiente para comercializar:</strong> límites de frecuencia, topes de bloqueos activos por cuenta y alertas de comportamiento anómalo.</p>
+      </article>
+    </div>
+    <div class="sources"><a href="https://owasp.org/projects/automated-threats-to-web-applications?tab=ontology" target="_blank" rel="noopener">OWASP · Denial of Inventory (OAT-021)</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/main/docs/architecture.md#denegación-de-inventario-y-sustentación" target="_blank" rel="noopener">Riesgo y controles documentados</a></div>
+    <template class="speaker"><p>Presenta el riesgo como una amenaza al negocio: automatizar inicios de pago puede retener plazas y frustrar compras legítimas. OWASP lo clasifica como Denial of Inventory, OAT-021.</p><p>Luego distingue controles ya implementados de la brecha residual: la selección es provisional; el bloqueo vence por plazo o inactividad; la cola FIFO y la transacción protegen la competencia por un mismo asiento; solo la sesión titular continúa. Esto acota el abuso, pero no limita cuántos intentos automatizados hace un actor. Para comercializar, se propone añadir límites de frecuencia, un tope de bloqueos activos por cuenta y alertas. No describas esas medidas como implementadas.</p></template>
+  </section>
+
+  <section id="tablero" class="scene" data-title="Tablero e historias" data-window="20 a 21 min" hidden>
+    <div class="kicker">GitHub Projects <time>20 a 21 min</time></div>
     <h2 tabindex="-1">El tablero de <em>las cuatro historias</em></h2>
-    <p class="lead">Cada historia tiene criterios verificables. Las 46 tareas de desarrollo tienen inicio, entrega estimada y responsable simulado en el tablero.</p>
+    <p class="lead">Cada historia tiene criterios verificables. En Projects seguimos su estado y el avance de las subtareas.</p>
     <div id="board-stories" class="section-body" data-scene-step="0">
       <div class="table-wrap">
         <table>
@@ -535,11 +675,32 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
         <div class="sources"><a href="https://github.com/users/festem200/projects/2/views/1" target="_blank" rel="noopener">Abrir tablero actual</a></div>
       </aside>
     </div>
-    <template class="speaker"><p>Abre el tablero y enseña las historias, las subtareas y el checklist. Sigue el criterio de prioridad desde el issue #12 a la subtarea #24, el contrato del PR #38 y la fase roja del PR #39.</p><p>Al corte de las 20:49, las cuatro historias estaban en Todo. Entre las 46 tareas de implementación, había 42 en Todo, T003 y T004 en In Progress, y T001 y T002 en Done. Reproduce el clip de 13 segundos para mostrar la transición respaldada por el PR #99. Después muestra el corte de las 21:18. Las 46 tareas iniciales y las cuatro historias figuran en Done. El checklist #15 sigue en Todo. El reparto simulado fue 25 tareas para Desarrollador 1, 16 para Desarrollador 2 y 5 para Liderazgo técnico. Usa T012 (#50) para mostrar la conexión entre una tarea de Spec Kit y su fecha y estado en el tablero. La historia se cierra cuando sus criterios tienen verificación y enlaces a la evidencia. En el issue #12 queda por alinear el umbral de inactividad con la especificación vigente.</p></template>
+    <template class="speaker"><p>Abre el tablero y enseña las historias, las subtareas y el checklist. Sigue el criterio de prioridad desde el issue #12 a la subtarea #24, el contrato del PR #38 y la fase roja del PR #39.</p><p>Al corte de las 20:49, las cuatro historias estaban en Todo. Entre las 46 tareas de implementación, había 42 en Todo, T003 y T004 en In Progress, y T001 y T002 en Done. Reproduce el clip de 13 segundos para mostrar la transición respaldada por el PR #99. Después muestra el corte de las 21:18. Las 46 tareas iniciales y las cuatro historias figuran en Done. El checklist #15 sigue en Todo. Usa T012 (#50) para mostrar la conexión entre una tarea de Spec Kit y su fecha y estado en el tablero. El tablero usa responsables simulados para mostrar el reparto de historias y tareas. La historia se cierra cuando sus criterios tienen verificación y enlaces a la evidencia. En el issue #12 queda por alinear el umbral de inactividad con la especificación vigente.</p></template>
   </section>
 
-  <section id="entrega" class="scene" data-title="Planeación por ambiente" data-window="21 a 24 min" hidden>
-    <div class="kicker">Planeación simulada <time>21 a 24 min</time></div>
+  <section id="milestones" class="scene" data-title="Milestones de GitHub" data-window="21 a 22 min" hidden>
+    <div class="kicker">Seguimiento por fases <time>21 a 22 min</time></div>
+    <h2 tabindex="-1">Milestones: progreso por <em>fase</em></h2>
+    <p class="lead">Agrupan issues bajo un resultado común y muestran cuántas siguen abiertas o ya se cerraron.</p>
+    <div class="milestone-layout section-body">
+      <div class="milestone-explainer">
+        <h3>Un hito, una meta de fase</h3>
+        <p>El milestone reúne issues relacionadas para revisar el avance de un resultado del plan.</p>
+        <h3>Progreso basado en issues</h3>
+        <p>GitHub resume las issues abiertas y cerradas. En la captura, <strong>Backend en Kubernetes</strong> tiene 75% de avance, con tres de cuatro issues cerradas.</p>
+        <p>El tablero ayuda a seguir responsables y estado del trabajo. Los milestones permiten revisar el avance agrupado por fase.</p>
+      </div>
+      <figure class="milestone-capture">
+        <img src="evidencia/github-milestones.png" alt="Página de GitHub Milestones con seis fases de implementación y su avance de issues abiertas y cerradas">
+        <figcaption>Captura de los milestones de la kata y su estado en GitHub.</figcaption>
+      </figure>
+    </div>
+    <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/milestones" target="_blank" rel="noopener">Ver milestones en GitHub</a><a href="https://github.com/festem200/davKata-ReservasVuelos/wiki/Plan-de-implementacion" target="_blank" rel="noopener">Plan de implementación</a></div>
+    <template class="speaker"><p>Explica que cada milestone agrupa issues vinculadas a una fase y resume cuántas siguen abiertas o se cerraron. Usa Backend en Kubernetes como ejemplo: tres de cuatro issues cerradas y 75% de avance. El milestone de Cierre reúne validación y documentación y sigue pendiente en esta captura.</p><p>Conecta con el tablero: Projects ayuda a coordinar responsables y estados; Milestones permiten seguir el cumplimiento de los resultados por fase.</p></template>
+  </section>
+
+  <section id="entrega" class="scene" data-title="Planeación por ambiente" data-window="22 a 24 min" hidden>
+    <div class="kicker">Planeación simulada <time>22 a 24 min</time></div>
     <h2 tabindex="-1">La ruta a <em>producción</em></h2>
     <p class="lead">Fechas estimadas de diciembre de 2026 según el tablero de GitHub.</p>
     <div class="split section-body">
@@ -569,16 +730,18 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
   <section id="cierre" class="scene" data-title="Cierre y preguntas" data-window="24 a 25 min" hidden>
     <div class="kicker">Cierre <time>24 a 25 min</time></div>
     <div class="closing">
-      <h2 tabindex="-1">Qué queda por <em>demostrar</em></h2>
-      <ol class="section-body">
-        <li>La demo de integración pasó las pruebas locales de las cuatro historias.</li>
-        <li>Completar la revisión de <code>$speckit-converge</code> y registrar las brechas que encuentre.</li>
-        <li>Validar la candidata en laboratorio y resolver el checklist de producción.</li>
-      </ol>
-      <p class="lead">Al minuto 25 quedan 5 minutos para preguntas o prolongación.</p>
-      <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos" target="_blank" rel="noopener">Repositorio</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/bitacora.md" target="_blank" rel="noopener">Bitácora</a><a href="https://github.com/festem200/davKata-ReservasVuelos/blob/integration/docs/ia.md" target="_blank" rel="noopener">Uso de IA</a></div>
+      <h2 tabindex="-1">Gracias por su <em>tiempo</em></h2>
+      <p class="lead">En este ejercicio llevé una necesidad de negocio desde la definición hasta una validación funcional con evidencia.</p>
+      <div class="closing-points">
+        <article><h3>Dirección técnica</h3><p>Defino arquitectura, acuerdos de calidad y prioridades que el equipo pueda ejecutar.</p></article>
+        <article><h3>Equipo de 2 o 3 ingenieros</h3><p>Distribuyo el trabajo según dependencias, doy contexto y ayudo a resolver bloqueos.</p></article>
+        <article><h3>Entrega y comunicación</h3><p>Reviso la integración y los riesgos, y comunico avances con criterios verificables.</p></article>
+      </div>
+      <p class="closing-statement">Estoy preparado para liderar un equipo técnico y llevar el proyecto hasta sus objetivos.</p>
+      <p class="lead">Muchas gracias por su tiempo. Quedo atento a sus preguntas.</p>
+      <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos" target="_blank" rel="noopener">Repositorio</a></div>
     </div>
-    <template class="speaker"><p>Recapitula el criterio del 12A, su verificación en dos órdenes y el recorrido completo de la demo. Explica qué revisará Converge y qué evidencia pide el checklist para promover la candidata.</p><p>Si preguntan por IA, abre <code>docs/ia.md</code>. Registra el uso inicial de Codex para entender el enunciado, preparar la estructura y redactar especificaciones. Los casos de corrección de código generado y la estimación de ahorro de tiempo siguen pendientes de documentar.</p></template>
+    <template class="speaker"><p>Agradece el tiempo y resume la experiencia de liderazgo que demuestra el ejercicio: convertir los objetivos del negocio en decisiones técnicas y trabajo revisable, distribuir responsabilidades entre dos o tres ingenieros, resolver dependencias y mantener una validación visible para el equipo y los interesados.</p><p>Cierra con confianza: estoy preparado para asumir el liderazgo técnico y llevar el proyecto hasta sus objetivos. Deja los últimos cinco minutos para preguntas.</p></template>
   </section>
 </main>
 
@@ -702,11 +865,6 @@ evidenceChoices.forEach((button) => {
     });
   });
 });
-byId('play-hu-02').addEventListener('click', async () => {
-  const videos = [...document.querySelectorAll('[data-hu02-video]')];
-  await Promise.all(videos.map((video) => { video.currentTime = 0; return video.play(); }));
-});
-
 byId('notes-open').addEventListener('click', () => {
   const scene = scenes[index];
   byId('notes-title').textContent = 'Guion · ' + scene.dataset.title;

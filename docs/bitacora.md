@@ -409,3 +409,27 @@ Incorporamos la sustentación interactiva y sus evidencias al repositorio para c
 ## 3 de diciembre de 2026 | Alta del operador de DaviAir en producción
 
 El panel de Ocupación de producción respondió por HTTPS y rechazó la credencial de la demo local. Se preparó el flujo manual para crear `admin-daviair` con una credencial propia de producción. La primera prueba reprodujo la falta del modo de alta. Con `--solo-crear`, el primer registro se autentica y el segundo intento devuelve un error sin cambiar la credencial guardada. Pasaron TypeScript, 57 pruebas de Node y la validación de GitHub Actions. La creación y la prueba por HTTPS se ejecutan después de promover `v0.1.2`. [Procedimiento](despliegue-demo.md#cuenta-administrativa-de-demostración)
+
+## 3 de diciembre de 2026 | Video conjunto de ocupación para HU-04
+
+Grabamos una sola secuencia con dos sesiones del prototipo en una base local aislada. El cliente seleccionó 12A e inició el pago; el panel de administración del mismo vuelo cambió de 180 disponibles y 0 bloqueados a 179 disponibles y 1 bloqueado. Agregamos la toma conjunta a HU-04. En HU-02 reemplazamos las tres reproducciones separadas por el video funcional completo de KataVideo1 y conservamos el simulador didáctico de 201 y 409. El cierre ahora presenta la experiencia para un rol de líder técnico y la hora del tablero coincide con la diapositiva.
+
+La vista previa confirmó la reproducción de HU-02 y HU-04, las rutas locales de todos los medios, la navegación a las 12 escenas y la ausencia de errores de JavaScript. Pendiente: ninguno.
+
+
+## 3 de diciembre de 2026 | Video de HU-02 sin audio
+
+Retiramos la pista de audio del MP4 de HU-02 sin recodificar el video. La duración se conserva en 94,93 segundos y la reproducción mantiene únicamente la pista H.264.
+
+## 3 de diciembre de 2026 | Seguimiento de milestones en la sustentación
+
+Añadimos después de GitHub Projects una diapositiva que explica cómo Milestones agrupa issues por fase y resume su avance. La captura muestra seis hitos; usamos Backend en Kubernetes, con tres de cuatro issues cerradas, como ejemplo. Planeación por ambiente conserva dos minutos y la sustentación sigue cerrando en el minuto 25.
+
+La vista previa comprobó que la captura carga, la nueva diapositiva aparece entre tablero y ruta a producción, la navegación tiene 13 escenas, las marcas de tiempo coinciden y no hay errores de JavaScript. Pendiente: ninguno.
+
+
+## 3 de diciembre de 2026 | Preparación de la sustentación para compartir
+
+Sincronizamos la versión actual de la presentación con los recursos de video, agregamos los diagramas de arquitectura e infraestructura que faltaban en la copia del repositorio y dejamos las credenciales fuera de la versión compartible. La presentación indica que el acceso de evaluación se entrega por un canal privado.
+
+El paquete ocupa aproximadamente 11 MB y sus referencias locales están completas. El repositorio es público y GitHub Pages todavía no está configurado. Pendiente: revisar esta copia y autorizar la activación pública de Pages desde `integration` y `/docs`.

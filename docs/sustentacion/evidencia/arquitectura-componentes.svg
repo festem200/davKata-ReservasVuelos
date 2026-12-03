@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="520" viewBox="0 0 1800 520" role="img" aria-labelledby="title desc">
+<title id="title">Componentes de la aplicación de reservas</title>
+<desc id="desc">React consulta por HTTP al monolito modular Express con módulos de vuelos, reservas y actualizaciones. PostgreSQL guarda el estado y SSE difunde cambios confirmados al navegador.</desc>
+<defs>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#b2142d"/></marker>
+<marker id="arrowSoft" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#68535b"/></marker>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#251820}.small{font-size:24px;fill:#68535b}.label{font-size:27px;font-weight:700;fill:#b2142d}.head{font-size:36px;font-weight:700}.title{font-size:30px;font-weight:700}.body{font-size:25px;fill:#68535b}.card{fill:#fffafa;stroke:#e4d1d3;stroke-width:3}.soft{fill:#fbf7f6;stroke:#e4d1d3;stroke-width:3}.module{fill:#fff;stroke:#e4d1d3;stroke-width:2}</style>
+</defs>
+<rect width="1800" height="520" rx="24" fill="#fbf7f6"/>
+<text x="55" y="55" class="label">ARQUITECTURA LÓGICA</text>
+<rect x="55" y="105" width="385" height="300" rx="22" class="card"/>
+<text x="90" y="158" class="head">Frontend</text>
+<rect x="88" y="180" width="320" height="185" rx="17" class="soft"/>
+<text x="115" y="225" class="title">React · TypeScript</text>
+<text x="115" y="270" class="body"><tspan x="115">Búsqueda y selección</tspan><tspan x="115" dy="34">de asiento en cabina.</tspan></text>
+<text x="115" y="347" class="small">Refleja el estado del servidor.</text>
+
+<rect x="520" y="88" width="820" height="338" rx="24" fill="#fff" stroke="#b2142d" stroke-width="3"/>
+<text x="560" y="143" class="head">Backend · Express / Node.js</text>
+<text x="560" y="181" class="small">Monolito modular · responsabilidades separadas</text>
+<rect x="555" y="210" width="235" height="175" rx="16" class="soft"/>
+<rect x="810" y="210" width="235" height="175" rx="16" class="soft"/>
+<rect x="1065" y="210" width="235" height="175" rx="16" class="soft"/>
+<text x="585" y="255" class="title">Vuelos</text>
+<text x="585" y="300" class="body"><tspan x="585">Búsqueda y</tspan><tspan x="585" dy="32">disponibilidad</tspan></text>
+<text x="840" y="255" class="title">Reservas</text>
+<text x="840" y="300" class="body"><tspan x="840">Bloqueos y</tspan><tspan x="840" dy="32">confirmaciones</tspan></text>
+<text x="1095" y="255" class="title">Actualizaciones</text>
+<text x="1095" y="300" class="body"><tspan x="1095">Difunde cambios</tspan><tspan x="1095" dy="32">confirmados</tspan></text>
+
+<rect x="1440" y="145" width="300" height="220" rx="22" class="card"/>
+<ellipse cx="1590" cy="205" rx="58" ry="19" fill="#fbf7f6" stroke="#b2142d" stroke-width="3"/>
+<path d="M1532 205v82c0 12 26 20 58 20s58-8 58-20v-82" fill="#fbf7f6" stroke="#b2142d" stroke-width="3"/>
+<path d="M1532 246c0 12 26 20 58 20s58-8 58-20" fill="none" stroke="#b2142d" stroke-width="3"/>
+<text x="1590" y="345" text-anchor="middle" class="title">PostgreSQL</text>
+<text x="1590" y="390" text-anchor="middle" class="small">Inventario · reservas</text>
+
+<path d="M440 265H505" fill="none" stroke="#b2142d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="472" y="239" text-anchor="middle" class="small">HTTP</text>
+<path d="M1340 265H1425" fill="none" stroke="#68535b" stroke-width="4" marker-end="url(#arrowSoft)"/>
+<text x="1382" y="239" text-anchor="middle" class="small">SQL</text>
+<path d="M1180 430V465H250V420" fill="none" stroke="#b2142d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="720" y="505" text-anchor="middle" class="label">SSE · cambio persistido hacia las sesiones conectadas</text>
+</svg>
