@@ -40,7 +40,6 @@ export function Pasajeros({ borrador, avanzar }: { borrador: Borrador; avanzar: 
     }
   }
   return <form onSubmit={(evento) => void guardar(evento)}>
-    <h1>Pasajeros</h1>
     {Array.from({ length: borrador.cantidadPasajeros }, (_, indice) => {
       const orden = indice + 1;
       const pasajero = borrador.pasajeros.find((p) => p.orden === orden) as PasajeroDemo | undefined;

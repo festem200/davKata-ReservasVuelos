@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="marca" x2="1" y2="1">
+      <stop stop-color="#d92141"/>
+      <stop offset="1" stop-color="#a20c25"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#marca)"/>
+  <path fill="#fff" transform="translate(32 32) rotate(37) scale(.40) translate(-50 -50)"
+    d="M47 3h6l5 8v23l38 29v10L58 57v21l15 11v7L50 86 27 96v-7l15-11V57L4 73V63l38-29V11z"/>
+</svg>

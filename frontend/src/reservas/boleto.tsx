@@ -1,6 +1,7 @@
 import type { Aeropuerto, Boleto as DatosBoleto, ConfirmacionViaje, Vuelo } from '../../../shared/contratos.ts';
 import { Icono } from '../iconos.tsx';
 import { numeroVuelo } from '../vuelos/numero-vuelo.ts';
+import { TarjetaTrayecto } from './tarjeta-trayecto.tsx';
 
 const pesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', currencyDisplay: 'code', maximumFractionDigits: 0 });
 
@@ -35,25 +36,8 @@ export function BoletosViaje({ confirmacion, tramos, aeropuertos }: {
     <div className="confirmacion-distribucion">
       <section className="panel confirmacion-itinerario" aria-labelledby="titulo-itinerario">
         <h2 id="titulo-itinerario">Tu itinerario</h2>
-        {tramos.map((vuelo, indice) => {
-          const horario = new Intl.DateTimeFormat('es-CO', {
-            timeZone: vuelo.zonaHorariaOrigen, dateStyle: 'medium', timeStyle: 'short',
-          });
-          return <article className="trayecto-confirmado" key={vuelo.id}>
-            <h3>{indice === 0 ? 'Ida' : 'Regreso'} · Vuelo {numeroVuelo(vuelo.id)}</h3>
-            <div className="trayecto-extremos">
-              <div>
-                <span>Origen</span><strong>{ciudades.get(vuelo.origen) ?? vuelo.origen}</strong>
-                <time dateTime={vuelo.salida}>{horario.format(new Date(vuelo.salida))}</time>
-              </div>
-              <div className="trayecto-linea" aria-hidden="true"><span className="trayecto-avion"><Icono nombre="avion" /></span></div>
-              <div>
-                <span>Destino</span><strong>{ciudades.get(vuelo.destino) ?? vuelo.destino}</strong>
-                <time dateTime={vuelo.llegada}>{horario.format(new Date(vuelo.llegada))}</time>
-              </div>
-            </div>
-          </article>;
-        })}
+        {tramos.map((vuelo, indice) => <TarjetaTrayecto key={vuelo.id} vuelo={vuelo}
+          tramo={indice === 0 ? 'Ida' : 'Regreso'} ciudades={ciudades} animado />)}
       </section>
       <section className="panel confirmacion-comprobante" aria-labelledby="titulo-comprobante">
         <h2 id="titulo-comprobante"><Icono nombre="tarjeta" />Comprobante de pago simulado</h2>

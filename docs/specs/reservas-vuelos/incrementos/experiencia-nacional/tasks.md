@@ -80,6 +80,12 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 - [X] T093 Generar referencias persistentes de seis dígitos para el viaje y los boletos, incluidas las confirmaciones anteriores. Conservar las claves existentes y comprobar formato, unicidad y reintento.
 - [X] T094 Separar el número y la fecha en Ocupación. Incorporar un buscador con sugerencias y filtros combinables de fecha, origen y destino. Conservar la cabina activa y verificar el cambio de vuelo por teclado y puntero.
 - [X] T095 Organizar la confirmación con imagen de DaviAir, ruta animada por tramo y comprobante con importe por pasajero y total COP persistido. Probar la confirmación, la recarga y el movimiento reducido.
+- [X] T096 Simplificar las etiquetas del formulario de pago y retirar el aviso repetido. Verificar los recorridos de pago individual y agrupado.
+- [X] T097 Reorganizar el resumen de pago agrupado con tarjetas por tramo, pasajeros y asientos, total en COP y plazos separados del formulario. Verificar el orden y la distribución en móvil y escritorio.
+- [X] T098 Añadir el icono de pestaña de DaviAir a la plantilla principal y comprobar que se carga desde el navegador.
+- [X] T099 Ilustrar la cabecera de resultados de ida y regreso y separar los horarios, número de vuelo, duración y tarifa de las opciones. Verificar la selección en la presentación adaptable.
+- [X] T100 Mostrar los vuelos elegidos en Pasajeros y permitir volver directo a los horarios de cada tramo. Conservar los datos digitados y las elecciones compatibles al regresar al formulario.
+- [X] T101 Mostrar el ingreso o el cierre de sesión en el botón rojo redondeado del encabezado, según el estado de la sesión. Retirar el cierre duplicado de Ocupación.
 
 ## Dependencias y trabajo en paralelo
 
