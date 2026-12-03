@@ -180,6 +180,15 @@ details p { color: var(--dim); margin-top: 9px; }
 .repo-shared { grid-column: 1/-1; display: flex; align-items: center; gap: 18px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .repo-shared code { color: var(--gold); font: 650 1rem var(--mono); }
 .repo-shared span { color: var(--dim); }
+.milestone-layout { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.68fr); align-items: start; gap: clamp(20px, 2.8vw, 42px); margin-top: clamp(20px, 2.8vh, 32px); }
+.milestone-explainer { border-top: 2px solid var(--gold); padding-top: 15px; }
+.milestone-explainer h3 { margin: 0 0 8px; font-size: clamp(1.1rem, 1.65vw, 1.5rem); }
+.milestone-explainer p { color: var(--dim); margin: 0 0 18px; font-size: clamp(1rem, 1.35vw, 1.2rem); }
+.milestone-explainer strong { color: var(--paper); }
+.milestone-capture { min-width: 0; margin: 0; padding: 9px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.milestone-capture img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; object-position: top center; }
+.milestone-capture figcaption { padding: 6px 9px 2px; color: var(--dim); font-size: .86rem; }
+@media (max-width: 850px) { .milestone-layout { grid-template-columns: minmax(0, 1fr); } .milestone-capture img { height: auto; max-height: 56vh; } }
 .security-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 24px; }
 .security-card { min-width: 0; padding: 21px 22px; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 13px; background: #fff; }
 .security-card h3 { margin-bottom: 12px; }
@@ -610,8 +619,8 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
     <template class="speaker"><p>Presenta el riesgo como una amenaza al negocio: automatizar inicios de pago puede retener plazas y frustrar compras legítimas. OWASP lo clasifica como Denial of Inventory, OAT-021.</p><p>Luego distingue controles ya implementados de la brecha residual: la selección es provisional; el bloqueo vence por plazo o inactividad; la cola FIFO y la transacción protegen la competencia por un mismo asiento; solo la sesión titular continúa. Esto acota el abuso, pero no limita cuántos intentos automatizados hace un actor. Para comercializar, se propone añadir límites de frecuencia, un tope de bloqueos activos por cuenta y alertas. No describas esas medidas como implementadas.</p></template>
   </section>
 
-  <section id="tablero" class="scene" data-title="Tablero e historias" data-window="20 a 22 min" hidden>
-    <div class="kicker">GitHub Projects <time>20 a 22 min</time></div>
+  <section id="tablero" class="scene" data-title="Tablero e historias" data-window="20 a 21 min" hidden>
+    <div class="kicker">GitHub Projects <time>20 a 21 min</time></div>
     <h2 tabindex="-1">El tablero de <em>las cuatro historias</em></h2>
     <p class="lead">Cada historia tiene criterios verificables. En Projects seguimos su estado y el avance de las subtareas.</p>
     <div id="board-stories" class="section-body" data-scene-step="0">
@@ -651,6 +660,27 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
       </aside>
     </div>
     <template class="speaker"><p>Abre el tablero y enseña las historias, las subtareas y el checklist. Sigue el criterio de prioridad desde el issue #12 a la subtarea #24, el contrato del PR #38 y la fase roja del PR #39.</p><p>Al corte de las 20:49, las cuatro historias estaban en Todo. Entre las 46 tareas de implementación, había 42 en Todo, T003 y T004 en In Progress, y T001 y T002 en Done. Reproduce el clip de 13 segundos para mostrar la transición respaldada por el PR #99. Después muestra el corte de las 21:18. Las 46 tareas iniciales y las cuatro historias figuran en Done. El checklist #15 sigue en Todo. Usa T012 (#50) para mostrar la conexión entre una tarea de Spec Kit y su fecha y estado en el tablero. El tablero usa responsables simulados para mostrar el reparto de historias y tareas. La historia se cierra cuando sus criterios tienen verificación y enlaces a la evidencia. En el issue #12 queda por alinear el umbral de inactividad con la especificación vigente.</p></template>
+  </section>
+
+  <section id="milestones" class="scene" data-title="Milestones de GitHub" data-window="21 a 22 min" hidden>
+    <div class="kicker">Seguimiento por fases <time>21 a 22 min</time></div>
+    <h2 tabindex="-1">Milestones: progreso por <em>fase</em></h2>
+    <p class="lead">Agrupan issues bajo un resultado común y muestran cuántas siguen abiertas o ya se cerraron.</p>
+    <div class="milestone-layout section-body">
+      <div class="milestone-explainer">
+        <h3>Un hito, una meta de fase</h3>
+        <p>El milestone reúne issues relacionadas para revisar el avance de un resultado del plan.</p>
+        <h3>Progreso basado en issues</h3>
+        <p>GitHub resume las issues abiertas y cerradas. En la captura, <strong>Backend en Kubernetes</strong> tiene 75% de avance, con tres de cuatro issues cerradas.</p>
+        <p>El tablero ayuda a seguir responsables y estado del trabajo. Los milestones permiten revisar el avance agrupado por fase.</p>
+      </div>
+      <figure class="milestone-capture">
+        <img src="evidencia/github-milestones.png" alt="Página de GitHub Milestones con seis fases de implementación y su avance de issues abiertas y cerradas">
+        <figcaption>Captura de los milestones de la kata y su estado en GitHub.</figcaption>
+      </figure>
+    </div>
+    <div class="sources"><a href="https://github.com/festem200/davKata-ReservasVuelos/milestones" target="_blank" rel="noopener">Ver milestones en GitHub</a><a href="https://github.com/festem200/davKata-ReservasVuelos/wiki/Plan-de-implementacion" target="_blank" rel="noopener">Plan de implementación</a></div>
+    <template class="speaker"><p>Explica que cada milestone agrupa issues vinculadas a una fase y resume cuántas siguen abiertas o se cerraron. Usa Backend en Kubernetes como ejemplo: tres de cuatro issues cerradas y 75% de avance. El milestone de Cierre reúne validación y documentación y sigue pendiente en esta captura.</p><p>Conecta con el tablero: Projects ayuda a coordinar responsables y estados; Milestones permiten seguir el cumplimiento de los resultados por fase.</p></template>
   </section>
 
   <section id="entrega" class="scene" data-title="Planeación por ambiente" data-window="22 a 24 min" hidden>

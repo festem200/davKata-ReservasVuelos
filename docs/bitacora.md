@@ -420,3 +420,9 @@ La vista previa confirmó la reproducción de HU-02 y HU-04, las rutas locales d
 ## 3 de diciembre de 2026 | Video de HU-02 sin audio
 
 Retiramos la pista de audio del MP4 de HU-02 sin recodificar el video. La duración se conserva en 94,93 segundos y la reproducción mantiene únicamente la pista H.264.
+
+## 3 de diciembre de 2026 | Seguimiento de milestones en la sustentación
+
+Añadimos después de GitHub Projects una diapositiva que explica cómo Milestones agrupa issues por fase y resume su avance. La captura muestra seis hitos; usamos Backend en Kubernetes, con tres de cuatro issues cerradas, como ejemplo. Planeación por ambiente conserva dos minutos y la sustentación sigue cerrando en el minuto 25.
+
+La vista previa comprobó que la captura carga, la nueva diapositiva aparece entre tablero y ruta a producción, la navegación tiene 13 escenas, las marcas de tiempo coinciden y no hay errores de JavaScript. Pendiente: ninguno.
