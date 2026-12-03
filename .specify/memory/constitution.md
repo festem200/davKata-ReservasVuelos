@@ -7,8 +7,20 @@
 Cada incremento debe tener en `docs/` una historia o alcance, criterios de aceptación observables,
 decisiones de arquitectura aplicables y un contrato que cubra las interfaces afectadas. Los cambios
 en un contrato se acuerdan entre quienes trabajan en backend, frontend e integración antes de que
-las partes dependan de ellos. La especificación funcional mantiene el alcance de las cuatro
-historias de la kata. [Especificación funcional](../../docs/specs/reservas-vuelos/spec.md)
+las partes dependan de ellos. El `spec.md` vigente es la fuente de verdad del comportamiento y
+del alcance. [Especificación funcional de la kata](../../docs/specs/reservas-vuelos/spec.md)
+
+- **Cero código sombra.** El agente de IA debe construir estrictamente lo que documenta
+  `spec.md`. Cada cambio de comportamiento debe corresponder a un criterio de aceptación.
+  La regla incluye rutas alternativas y comportamientos desactivados. El envío de correos,
+  los perfiles complejos y otros añadidos quedan fuera del alcance mientras `spec.md` siga
+  sin especificarlos.
+- Si una instrucción del usuario contradice esta constitución o el `spec.md`, o si el agente
+  detecta una falla lógica en el comportamiento especificado, debe detenerse antes de editar el
+  código fuente. Debe señalar la instrucción, regla o criterio en conflicto, explicar el problema
+  y solicitar que se actualice `spec.md`. Solo puede reanudar la implementación cuando la
+  especificación corregida sea coherente con la constitución. Si se requiere cambiar un principio,
+  se tramita primero la enmienda mediante el procedimiento de gobierno.
 
 ### II. Desarrollar con pruebas primero
 
@@ -44,12 +56,47 @@ a los estados persistidos de los asientos del vuelo. [Arquitectura](../../docs/a
 
 ### V. Mantener el monolito modular y las reglas comprobables
 
-El backend usa Node.js, Express y TypeScript en un monolito modular con responsabilidades para
-vuelos, reservas y actualizaciones. Las reglas de reservas se prueban aisladas de HTTP, PostgreSQL
-y SSE. El frontend usa React, TypeScript y Vite, con transiciones explícitas para el mapa de
-asientos. El prototipo opera con una sola instancia de la API para registrar el orden de recepción.
-Un diseño con varias instancias debe resolver la coordinación compartida antes de adoptarse.
-[Decisiones de arquitectura](../../docs/architecture.md#arquitectura-del-prototipo)
+**Backend.** El prototipo usa un monolito modular con Node.js, Express y TypeScript. Vuelos
+resuelve las consultas y entrega el estado inicial del vuelo. Reservas controla las transiciones
+del inventario, desde el inicio del pago hasta la liberación o confirmación. Actualizaciones
+difunde los cambios confirmados por SSE. Express adapta las solicitudes y respuestas HTTP, y
+PostgreSQL guarda el estado y aplica las transacciones. Las reglas de reservas se prueban de
+forma aislada, con HTTP, persistencia y SSE en los límites del módulo. El prototipo opera con una
+sola instancia de la API para registrar el orden de recepción. Un diseño con varias instancias
+debe resolver esa coordinación antes de adoptarse. [Arquitectura del backend](../../docs/architecture.md#arquitectura-del-prototipo)
+
+**Frontend.** React, TypeScript y Vite sostienen las vistas de búsqueda, mapa, pago y ocupación.
+Los componentes presentan el estado y recogen las acciones de la persona. Las consultas y
+operaciones pasan por HTTP y los cambios confirmados llegan por SSE. El mapa usa `useReducer`
+con acciones tipadas para aplicar la selección provisional, las respuestas del inicio de pago y
+los eventos de disponibilidad. El estado compartido que muestra la interfaz proviene del servidor.
+[Decisión de frontend](../../docs/architecture.md#decisión-de-frontend)
+
+### VI. Validar entradas y traducir errores para el usuario
+
+El frontend debe validar los campos que pueda comprobar antes de enviar la solicitud e indicar
+qué debe corregir la persona. El backend debe validar los tipos, formatos y campos obligatorios
+de la ruta, la consulta y el cuerpo según el contrato, incluso cuando la solicitud venga de la
+interfaz. Las reglas de negocio y el estado vigente se comprueban en el servidor.
+
+La API debe devolver el estado HTTP que corresponda al resultado, con los campos públicos que
+define el contrato. Los errores crudos, las trazas de pila, los detalles de infraestructura y los
+mensajes de excepciones quedan exclusivamente en el diagnóstico interno.
+
+| Estado HTTP | Uso |
+| --- | --- |
+| `400 Bad Request` | Solicitud mal formada o campos inválidos según el contrato. |
+| `401 Unauthorized` | La operación exige autenticación y faltan credenciales válidas. Incluye el desafío correspondiente en `WWW-Authenticate`. |
+| `409 Conflict` | La operación entra en conflicto con el estado vigente del recurso, como un asiento bloqueado u ocupado. |
+| `500 Internal Server Error` | Falla inesperada del servidor. La respuesta pública usa un mensaje genérico seguro. |
+
+El frontend debe traducir el código público y el estado a un mensaje claro que indique qué puede
+hacer la persona. Por ejemplo, si recibe `409` con `ASIENTO_NO_DISPONIBLE` y estado `ocupado`,
+actualiza el mapa y muestra «El asiento ya ha sido reservado. Elige otro». Ante una falla técnica
+desconocida, muestra un mensaje comprensible. La revisión debe comprobar tanto el código HTTP
+como el mensaje visible y la ausencia de detalles internos en las respuestas.
+[Contrato de HU-02](../../docs/specs/reservas-vuelos/contrato-hu-02.md#inicio-de-pago-y-conflicto) ·
+[Semántica HTTP, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
 
 ## Restricciones de la kata
 
@@ -78,6 +125,23 @@ Un diseño con varias instancias debe resolver la coordinación compartida antes
    en el resultado. El cambio asistido se revisa y verifica con los mismos criterios del incremento.
    [Registro de uso de IA](../../docs/ia.md)
 
+## Versionamiento y promoción entre ramas
+
+- Las publicaciones de la aplicación usan SemVer (`MAJOR.MINOR.PATCH`). Incrementar `PATCH` para
+  correcciones compatibles, `MINOR` para funcionalidades compatibles y `MAJOR` para cambios
+  incompatibles con los contratos públicos. Subir una versión a `main` exige una versión estable
+  nueva, superior a la última publicada, aun cuando el cambio sea un parche. [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html)
+- Cada promoción de una publicación identifica el ambiente con una versión distinta.
+  `integration` usa el sufijo `-alpha.N`, `laboratory` usa `-rc.N` y `main` publica la versión
+  estable. Por ejemplo, una corrección de `1.2.3` pasa por `1.2.4-alpha.1` en `integration`,
+  `1.2.4-rc.1` en `laboratory` y `1.2.4` en `main`. Cada nueva compilación candidata incrementa
+  el número de su prelanzamiento. Los avances de `feature` se revisan por pull request. La versión
+  se asigna al preparar una publicación.
+- Registrar cada versión publicada con su etiqueta Git, como `v1.2.4`, rama, commit y evidencia de pruebas.
+  Cuando se despliegue una imagen, vincular también su digest. La promoción de `laboratory` a
+  `main` cambia la identificación de la versión y conserva el digest de la imagen validada.
+  [Contrato de despliegue](../../docs/iac.md#repositorios-y-contrato-de-despliegue)
+
 ## Governance
 
 - El plan de cada incremento debe revisar el cumplimiento de esta constitución antes y después del
@@ -86,8 +150,8 @@ Un diseño con varias instancias debe resolver la coordinación compartida antes
 - Las enmiendas se revisan por pull request. Deben identificar el motivo, las reglas afectadas y
   el impacto sobre las especificaciones, los contratos y las pruebas. La bitácora registra la
   decisión y el tratamiento de los pendientes.
-- La versión de la constitución sigue SemVer. Se incrementa la versión mayor al retirar o
+- La constitución mantiene su propia versión SemVer. Se incrementa la versión mayor al retirar o
   redefinir una regla de forma incompatible, la menor al incorporar o ampliar una regla, y la de
   parche al aclarar la redacción sin cambiar su alcance.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 1.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02

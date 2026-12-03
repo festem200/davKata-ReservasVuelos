@@ -130,3 +130,7 @@ Inicializamos con `specify init . --integration copilot --force --non-interactiv
 ## 2 de diciembre de 2026 | Primera constitución de la kata
 
 Publicamos la versión 1.0.0 de la constitución con los principios de SDD, TDD, integridad del inventario, actualizaciones en tiempo real y arquitectura modular. Usamos Codex para redactarla a partir de las decisiones ya documentadas. Incorporamos el flujo de ramas, los criterios de verificación y el procedimiento para revisar enmiendas. Comprobamos la estructura de Spec Kit, la versión, las fechas y los enlaces a las decisiones vigentes. Los contratos aún deben precisar la titularidad del bloqueo, la inactividad y la reconexión. [Constitución](../.specify/memory/constitution.md)
+
+## 2 de diciembre de 2026 | Enmienda de arquitectura, calidad y versionamiento
+
+Ampliamos la constitución a la versión 1.1.0. Detallamos las responsabilidades de React y del monolito modular de Express, la validación en ambos límites y el uso de estados HTTP semánticos con mensajes amigables. Fijamos `spec.md` como fuente de verdad y el deber de detener la implementación ante contradicciones o fallas lógicas. Definimos prelanzamientos `alpha` para `integration`, candidatos `rc` para `laboratory` y un incremento SemVer estable para cada publicación en `main`. Verificamos los estados contra RFC 9110, la secuencia de versiones y las referencias del documento. Queda pendiente configurar el flujo efectivo de promoción por ambiente. [Constitución](../.specify/memory/constitution.md)
