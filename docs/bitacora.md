@@ -415,3 +415,8 @@ El panel de Ocupación de producción respondió por HTTPS y rechazó la credenc
 Grabamos una sola secuencia con dos sesiones del prototipo en una base local aislada. El cliente seleccionó 12A e inició el pago; el panel de administración del mismo vuelo cambió de 180 disponibles y 0 bloqueados a 179 disponibles y 1 bloqueado. Agregamos la toma conjunta a HU-04. En HU-02 reemplazamos las tres reproducciones separadas por el video funcional completo de KataVideo1 y conservamos el simulador didáctico de 201 y 409. El cierre ahora presenta la experiencia para un rol de líder técnico y la hora del tablero coincide con la diapositiva.
 
 La vista previa confirmó la reproducción de HU-02 y HU-04, las rutas locales de todos los medios, la navegación a las 12 escenas y la ausencia de errores de JavaScript. Pendiente: ninguno.
+
+
+## 3 de diciembre de 2026 | Video de HU-02 sin audio
+
+Retiramos la pista de audio del MP4 de HU-02 sin recodificar el video. La duración se conserva en 94,93 segundos y la reproducción mantiene únicamente la pista H.264.
