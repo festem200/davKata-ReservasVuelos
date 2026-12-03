@@ -26,16 +26,18 @@ export function validarOrigenAdmin(req: Request) {
   if (origen !== undefined && origen !== req.protocol + '://' + req.get('host')) throw new ErrorPublico('ADMIN_REQUERIDO');
 }
 
-export async function provisionarAdministrador(pool: Pool, usuario: string, credencial: string) {
+export async function provisionarAdministrador(pool: Pool, usuario: string, credencial: string, soloCrear = false) {
   if (!formatoUsuario.test(usuario) || credencial.length < 12 || credencial.length > 256) {
     throw new Error('Usa un usuario de 3 a 64 caracteres y una credencial de 12 a 256 caracteres.');
   }
   const sal = randomBytes(16);
   const hash = await derivar(credencial, sal, 64) as Buffer;
-  await pool.query(`
+  const conflicto = soloCrear ? 'DO NOTHING' : 'DO UPDATE SET hash_credencial=excluded.hash_credencial';
+  const resultado = await pool.query(`
     INSERT INTO administradores (id,usuario,hash_credencial) VALUES ($1,$2,$3)
-    ON CONFLICT (usuario) DO UPDATE SET hash_credencial=excluded.hash_credencial
+    ON CONFLICT (usuario) ${conflicto}
   `, [randomUUID(), usuario, sal.toString('hex') + ':' + hash.toString('hex')]);
+  if (!resultado.rowCount) throw new Error('La cuenta administrativa ya existe.');
 }
 
 function opcionesCookie(req: Request) {
