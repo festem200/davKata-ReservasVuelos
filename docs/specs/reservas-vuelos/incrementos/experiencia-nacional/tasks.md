@@ -89,6 +89,8 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 - [X] T102 Completar las rutas inversas Cali a Bogotá y Cartagena a Medellín con tres horarios simulados diarios cada una. Recargar diciembre sin duplicar salidas ni alterar reservas y verificar que la selección Bogotá a Cali y regreso llega a Pasajeros.
 - [X] T103 Unificar la altura, el borde, la flecha y el foco de Tipo de tarjeta con el resto del formulario en pago individual y agrupado. Verificar en móvil y escritorio.
 - [X] T104 Dar formato MM/AA al vencimiento al digitar o pegar, insertar la barra al completar el mes y conservar la edición con retroceso y la validación del campo.
+- [X] T105 Ocultar el código de seguridad al digitar en los formularios de pago individual y agrupado. Conservar el teclado numérico y la validación de tres o cuatro dígitos.
+- [X] T106 Mostrar la cabina completa de compra con desplazamiento de página y evitar el espacio bajo la cola cuando crece la lista de pasajeros.
 
 ## Dependencias y trabajo en paralelo
 

@@ -197,7 +197,9 @@ for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '555
     const caducidad = otraPestana.getByLabel('Vencimiento', { exact: true });
     await caducidad.fill('1230');
     await expect(caducidad).toHaveValue('12/30');
-    await otraPestana.getByLabel('Código de seguridad', { exact: true }).fill('987');
+    const codigoSeguridad = otraPestana.getByLabel('Código de seguridad', { exact: true });
+    await expect(codigoSeguridad).toHaveAttribute('type', 'password');
+    await codigoSeguridad.fill('9876');
     await otraPestana.getByRole('button', { name: 'Confirmar reserva' }).click();
     await expect(otraPestana.getByRole('heading', { name: 'Boleto de reserva' })).toBeVisible();
     const codigo = await otraPestana.getByTestId('codigo-reserva').textContent();
