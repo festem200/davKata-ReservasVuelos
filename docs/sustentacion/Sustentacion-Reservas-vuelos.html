@@ -283,7 +283,15 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
 .evidence-panel p { color: var(--dim); }
 .evidence-case { margin-top: 8px; }
 .evidence-case strong { color: var(--paper); }
-.evidence-video { display: block; width: 100%; max-height: 36vh; margin-top: 14px; background: #251820; border: 1px solid var(--line); border-radius: 10px; }
+.test-access { margin-top: 12px; border: 1px solid var(--line); border-radius: 11px; padding: 10px 14px; background: var(--panel); }
+.test-access summary { cursor: pointer; color: var(--gold); font-weight: 700; }
+.test-access-content { padding-top: 5px; }
+.test-access-content p { margin: 8px 0; }
+.test-access-content dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 10px 0; }
+.test-access-content dt { color: var(--dim); font-size: .9rem; }
+.test-access-content dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.test-access-content code { color: var(--paper); }
+.evidence-video { display: block; width: min(100%, 50vw); height: auto; max-height: none; margin: 14px auto 0; background: #251820; border: 1px solid var(--line); border-radius: 10px; }
 .evidence-footnote { margin-top: 12px; font-size: .9rem; }
 
 @media (min-width: 1700px) { .visual { min-height: 510px; } }
@@ -581,6 +589,14 @@ dialog h4 { margin: 17px 0 0; color: var(--gold); }
       <h3 id="evidence-title-hu-04">HU-04 · Consultar la ocupación del vuelo</h3>
       <p><strong>Criterio:</strong> el panel muestra disponibles, bloqueados y ocupados, y actualiza los valores sin recargar.</p>
       <p class="evidence-case"><strong>Prueba:</strong> el cliente selecciona 12A e inicia el pago. El panel del mismo vuelo refleja el bloqueo y ajusta los totales sin recargar.</p>
+      <details class="test-access">
+        <summary>Acceso de prueba de HU-04</summary>
+        <div class="test-access-content">
+          <p>Abre el panel para revisar la ocupación mientras otra sesión selecciona un asiento.</p>
+          <p><a href="https://136-81-86-56.sslip.io/admin/ocupacion" target="_blank" rel="noopener">Abrir panel de administración en GCP</a></p>
+          <p>Las credenciales de evaluación se comparten por un canal privado.</p>
+        </div>
+      </details>
       <video class="evidence-video" controls playsinline preload="metadata" aria-label="Video conjunto del cliente y administración verificando el bloqueo de 12A en HU-04" poster="evidencia/hu-04-cliente-administracion-poster.jpg">
         <source src="evidencia/hu-04-cliente-administracion.mp4" type="video/mp4">
         Tu navegador no puede reproducir este video.

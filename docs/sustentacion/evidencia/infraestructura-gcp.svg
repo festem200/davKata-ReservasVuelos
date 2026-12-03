@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="560" viewBox="0 0 1800 560" role="img" aria-labelledby="title desc">
+<title id="title">Despliegue de reservas de vuelos en GCP</title>
+<desc id="desc">GitHub Actions publica una imagen OCI a Artifact Registry y la despliega en GKE Autopilot. Los usuarios entran por HTTPS; GKE ejecuta una réplica con la aplicación y Cloud SQL Proxy, que conecta con PostgreSQL 18 en una IP privada.</desc>
+<defs>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#b2142d"/></marker>
+<marker id="arrowSoft" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#68535b"/></marker>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#251820}.small{font-size:22px;fill:#68535b}.label{font-size:25px;font-weight:700;fill:#b2142d}.head{font-size:29px;font-weight:700}.body{font-size:23px;fill:#68535b}.card{fill:#fff;stroke:#e4d1d3;stroke-width:3}.cloud{fill:#fffafa;stroke:#b2142d;stroke-width:3}.private{fill:#fffafa;stroke:#b2142d;stroke-width:3;stroke-dasharray:12 9}.pill{fill:#fbf7f6;stroke:#e4d1d3;stroke-width:2}</style>
+</defs>
+<rect width="1800" height="560" rx="24" fill="#fbf7f6"/>
+<text x="55" y="48" class="label">PUBLICACIÓN DE LA VERSIÓN</text>
+<rect x="55" y="72" width="430" height="125" rx="18" class="card"/>
+<text x="85" y="115" class="head">GitHub Actions</text>
+<text x="85" y="150" class="body">Pruebas y promoción</text>
+<text x="85" y="180" class="small">integration → laboratory → main</text>
+<rect x="685" y="72" width="430" height="125" rx="18" class="card"/>
+<text x="715" y="115" class="head">Artifact Registry</text>
+<text x="715" y="150" class="body">Imagen OCI · digest promovido</text>
+<text x="715" y="180" class="small">versión candidata → producción</text>
+<rect x="1315" y="72" width="430" height="125" rx="18" class="card"/>
+<text x="1345" y="115" class="head">GKE Autopilot</text>
+<text x="1345" y="150" class="body">Kubernetes gestionado</text>
+<text x="1345" y="180" class="small">una réplica · estrategia Recreate</text>
+<path d="M485 135H665" fill="none" stroke="#b2142d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="575" y="115" text-anchor="middle" class="small">publica</text>
+<path d="M1115 135H1295" fill="none" stroke="#b2142d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="1205" y="115" text-anchor="middle" class="small">despliega</text>
+
+<text x="55" y="273" class="label">TRÁFICO Y DATOS</text>
+<rect x="55" y="300" width="205" height="150" rx="18" class="card"/>
+<text x="157" y="350" text-anchor="middle" class="head">Navegador</text>
+<text x="157" y="390" text-anchor="middle" class="body">Interfaz · API · SSE</text>
+<text x="157" y="425" text-anchor="middle" class="small">un mismo origen</text>
+
+<rect x="330" y="300" width="270" height="150" rx="18" class="card"/>
+<text x="465" y="350" text-anchor="middle" class="head">Balanceador</text>
+<text x="465" y="390" text-anchor="middle" class="body">HTTPS · IP pública</text>
+<text x="465" y="425" text-anchor="middle" class="small">entrada desde internet</text>
+
+<rect x="670" y="240" width="875" height="270" rx="24" class="private"/>
+<text x="705" y="278" class="label">VPC · BASE DE DATOS Y NODOS PRIVADOS</text>
+<rect x="700" y="315" width="210" height="150" rx="18" class="cloud"/>
+<text x="805" y="365" text-anchor="middle" class="head">Ingress</text>
+<text x="805" y="405" text-anchor="middle" class="body">Service</text>
+<text x="805" y="438" text-anchor="middle" class="small">GKE</text>
+
+<rect x="945" y="300" width="300" height="180" rx="18" class="cloud"/>
+<text x="1095" y="338" text-anchor="middle" class="label">POD · 1 RÉPLICA</text>
+<rect x="968" y="355" width="255" height="48" rx="11" class="pill"/>
+<text x="1095" y="387" text-anchor="middle" class="head">Aplicación</text>
+<rect x="968" y="415" width="255" height="48" rx="11" class="pill"/>
+<text x="1095" y="447" text-anchor="middle" class="body">Cloud SQL Proxy</text>
+
+<rect x="1290" y="315" width="220" height="150" rx="18" class="card"/>
+<text x="1400" y="365" text-anchor="middle" class="head">Cloud SQL</text>
+<text x="1400" y="405" text-anchor="middle" class="body">PostgreSQL 18</text>
+<text x="1400" y="438" text-anchor="middle" class="small">IP privada</text>
+
+<path d="M260 375H315" fill="none" stroke="#b2142d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="287" y="350" text-anchor="middle" class="small">HTTPS</text>
+<path d="M600 375H685" fill="none" stroke="#b2142d" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M910 390H930" fill="none" stroke="#b2142d" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M1245 430H1275" fill="none" stroke="#68535b" stroke-width="4" marker-end="url(#arrowSoft)"/>
+<text x="1260" y="405" text-anchor="middle" class="small">cifrada</text>
+<text x="900" y="545" text-anchor="middle" class="small">Identidad de carga · sin llave persistente · estado de reservas guardado en PostgreSQL</text>
+</svg>

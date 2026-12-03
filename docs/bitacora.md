@@ -426,3 +426,10 @@ Retiramos la pista de audio del MP4 de HU-02 sin recodificar el video. La duraci
 Añadimos después de GitHub Projects una diapositiva que explica cómo Milestones agrupa issues por fase y resume su avance. La captura muestra seis hitos; usamos Backend en Kubernetes, con tres de cuatro issues cerradas, como ejemplo. Planeación por ambiente conserva dos minutos y la sustentación sigue cerrando en el minuto 25.
 
 La vista previa comprobó que la captura carga, la nueva diapositiva aparece entre tablero y ruta a producción, la navegación tiene 13 escenas, las marcas de tiempo coinciden y no hay errores de JavaScript. Pendiente: ninguno.
+
+
+## 3 de diciembre de 2026 | Preparación de la sustentación para compartir
+
+Sincronizamos la versión actual de la presentación con los recursos de video, agregamos los diagramas de arquitectura e infraestructura que faltaban en la copia del repositorio y dejamos las credenciales fuera de la versión compartible. La presentación indica que el acceso de evaluación se entrega por un canal privado.
+
+El paquete ocupa aproximadamente 11 MB y sus referencias locales están completas. El repositorio es público y GitHub Pages todavía no está configurado. Pendiente: revisar esta copia y autorizar la activación pública de Pages desde `integration` y `/docs`.
