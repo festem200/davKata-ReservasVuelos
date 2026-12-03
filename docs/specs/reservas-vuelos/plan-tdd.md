@@ -46,11 +46,15 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 | HU-04.3 | Confirmar una reserva con bloqueo vigente. Verificar que bloqueados disminuye en uno y ocupados aumenta en uno. | Integración de API |
 | HU-04.4 | Mantener abierta la vista de ocupación. Aplicar bloqueo, liberación y confirmación en escenarios controlados y comprobar que los totales cambian en vivo. | Extremo a extremo |
 
-Antes de implementar la búsqueda y el panel, cubrir FR-011 con un reloj controlado. Probar una consulta para ayer, dos salidas de hoy a ambos lados de la hora actual y una salida que pase entre mostrarla y seleccionarla. Comprobar también el acceso directo a un vuelo cuya salida ya pasó.
+Antes de implementar la búsqueda y el panel, cubrir FR-011 con un reloj controlado. Probar una consulta para el día anterior en el aeropuerto de origen, dos salidas de su día actual a ambos lados de la hora actual y una salida que pase entre mostrarla y seleccionarla. Repetir la validación del día cuando la zona del navegador y la del origen estén en fechas distintas. Comprobar también el acceso directo a un vuelo cuya salida ya pasó.
 
 Antes de implementar HU-02.5, ampliar su verificación con una edición que reinicie el contador y una secuencia de ediciones que llegue al máximo de 10 minutos desde la concesión. La liberación debe respetar el primer límite que se cumpla.
 
-Antes de implementar el pago simulado de HU-03, ampliar la verificación con un recorrido por tipo de tarjeta ficticia. Cada recorrido debe mostrar el boleto y su código en la aplicación, con cero cobros y cero notificaciones externas.
+Antes de implementar el pago simulado de HU-03, ampliar la verificación con un recorrido por tipo de tarjeta ficticia. Cada recorrido debe mostrar el boleto y su código en la aplicación, con cero cobros y cero notificaciones externas. Probar también una confirmación con bloqueo vigente después de la salida del vuelo. La aplicación debe rechazarla e indicar el motivo, con cero reservas y cero boletos generados.
+
+Para FR-012, cubrir la recarga y una pestaña adicional de la sesión titular con el reloj controlado. Verificar que se conserva el mismo bloqueo y los mismos plazos. Desde una sesión independiente, comprobar que un intento con ese bloqueo no genera reserva ni boleto.
+
+Para FR-007, simular una confirmación recibida antes del vencimiento y verificada justo al cumplirse el plazo o después. Verificar el rechazo y que la operación no genera reserva ni boleto. Cubrir los vencimientos por inactividad y por límite absoluto.
 
 La [especificación del panel de HU-04](dashboard-hu-04.md#cobertura-tdd) detalla los casos de selección de vuelo y reconexión que se añadirán antes de implementar esa navegación.
 

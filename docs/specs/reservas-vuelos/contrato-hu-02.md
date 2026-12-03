@@ -10,7 +10,7 @@ Elegir el asiento en React solo cambia la selección de esa sesión. El backend 
 
 ## Inicio de pago y conflicto
 
-El cliente envía `POST /api/vuelos/{vueloId}/asientos/{asientoId}/bloqueos` al pulsar **Iniciar pago**. La solicitud está vinculada a una sesión; el mecanismo de identificación para la aplicación se completará con el contrato de titularidad de la reserva.
+El cliente envía `POST /api/vuelos/{vueloId}/asientos/{asientoId}/bloqueos` al pulsar **Iniciar pago**. La sesión que obtiene el bloqueo es su titular y puede continuar tras recargar o desde otra pestaña de la misma sesión. El contrato de pago deberá definir cómo identificar esa sesión y verificar la titularidad. [Regla de titularidad](spec.md#hu-03-confirmar-una-reserva)
 
 | Resultado | Respuesta esperada |
 | --- | --- |
@@ -25,4 +25,6 @@ El servidor registra el orden de recepción por vuelo y asiento antes de procesa
 
 Si la reserva sigue sin confirmar, se libera el bloqueo al llegar a 10 minutos desde su concesión o a 3 minutos sin que el titular edite el formulario de pago, lo que ocurra primero. Editar un campo reinicia el contador de inactividad y el vencimiento absoluto mantiene su plazo. La liberación comunica el estado `disponible`. [Regla funcional de inactividad](spec.md#hu-02-seleccionar-y-bloquear-un-asiento)
 
-Quedan pendientes cómo se registra una edición en el contrato del flujo de pago, la titularidad para confirmar el pago y los detalles de sincronización al reconectar el canal. La prueba de prioridad usa dos sesiones de prueba y se puede llevar a verde con la lectura inicial, el inicio de pago y la persistencia del bloqueo.
+Si el servidor verifica una confirmación al cumplirse uno de esos plazos o después, el bloqueo ya venció y la operación se rechaza, aunque la solicitud se haya recibido antes. [Regla de confirmación](spec.md#hu-03-confirmar-una-reserva)
+
+Quedan pendientes el registro de ediciones y el mecanismo de verificación de la sesión titular en el contrato del flujo de pago, así como los detalles de sincronización al reconectar el canal. La prueba de prioridad usa dos sesiones de prueba y se puede llevar a verde con la lectura inicial, el inicio de pago y la persistencia del bloqueo.

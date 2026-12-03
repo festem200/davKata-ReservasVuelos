@@ -12,11 +12,11 @@ El estado de un asiento se identifica dentro de su vuelo. El servidor debe resol
 | Disponible | El servidor acepta el inicio del pago. | Bloqueado. |
 | Bloqueado | Se alcanzan 10 minutos desde el bloqueo sin confirmar la reserva. | Disponible. |
 | Bloqueado | Se cumple el criterio de inactividad sin confirmar la reserva. | Disponible. |
-| Bloqueado | Se confirma la reserva con el bloqueo vigente. | Ocupado. |
+| Bloqueado | Se verifica la confirmación con el bloqueo vigente de la sesión titular y la hora de salida del vuelo aún no ha pasado. | Ocupado. |
 
 El servidor cuenta los 10 minutos desde que acepta el inicio del pago. Cada cambio efectivo de disponibilidad actualiza el mapa de asientos y la vista de ocupación. Los cambios de estado del vuelo actualizan la lista de resultados.
 
-El servidor comprueba la elegibilidad del vuelo al listar, consultar o seleccionar. La fecha de búsqueda se valida respecto al día actual y la salida se compara por fecha y hora, incluida una salida anterior del mismo día. [Regla funcional de consulta](spec.md#hu-01-buscar-vuelos)
+El servidor comprueba la elegibilidad del vuelo al listar, consultar, seleccionar o confirmar una reserva. La fecha de búsqueda se valida respecto al día actual en la zona horaria del aeropuerto de origen. El instante de salida se compara con el momento actual, incluidas las salidas anteriores del mismo día. Una confirmación posterior a la salida se rechaza aunque el bloqueo siga vigente. [Regla de consulta](spec.md#hu-01-buscar-vuelos) · [Regla de confirmación](spec.md#hu-03-confirmar-una-reserva)
 
 ## Contrato preliminar del primer incremento
 
@@ -65,11 +65,11 @@ El [plan funcional de TDD](plan-tdd.md) relaciona los criterios con sus pruebas 
 
 ## Decisiones de diseño pendientes
 
-- Completar el modelo de datos, incluida la titularidad del bloqueo, a partir del [diseño del primer incremento](../../architecture.md#propuesta-para-el-primer-incremento).
+- Completar el modelo de datos y el mecanismo para identificar la sesión titular del bloqueo, a partir del [diseño del primer incremento](../../architecture.md#propuesta-para-el-primer-incremento) y de FR-012.
 - Completar los contratos de las historias restantes y la sincronización de HU-02 al reconectar SSE.
 - Precisar cómo se registra el orden de llegada y cómo se aplican el bloqueo, la liberación y la confirmación de forma consistente.
-- Precisar cómo se registra la edición que reinicia el contador de inactividad y cómo se resuelve una confirmación que coincide con la liberación.
-- Definir en los contratos de consulta la zona horaria con la que se interpreta el día de búsqueda y cómo se representa el instante de salida para aplicar FR-011.
+- Precisar cómo se registra la edición que reinicia el contador de inactividad y cómo se coordinan la verificación, el registro de la confirmación y la liberación. La verificación a partir del vencimiento rechaza la confirmación.
+- Definir cómo representan los contratos de consulta el instante de salida y la zona horaria del aeropuerto de origen para aplicar FR-011.
 
 ## Orden de desarrollo y verificación
 
