@@ -65,7 +65,9 @@ El cliente con un bloqueo vigente para un vuelo cuya salida aún no ha pasado in
 #### Datos de pasajeros, pago y confirmación del viaje
 
 - Después de elegir vuelos y antes de los asientos, se piden por pasajero nombre, apellidos, cédula, correo y teléfono de demostración. Los nombres y apellidos no pueden quedar en blanco, la cédula se ingresa con dígitos, el correo tiene formato de dirección y el teléfono admite dígitos con prefijo internacional opcional. La vista indica qué campo falta o debe corregirse. Al volver a un paso anterior se conservan los datos y las elecciones compatibles.
+- En Pasajeros se muestran los vuelos elegidos con origen, destino, fecha y horarios por tramo. Cada tramo permite volver directamente a sus opciones de horario con la búsqueda precargada. Al volver a Pasajeros se conservan los campos digitados y las demás elecciones que sigan siendo compatibles.
 - El resumen de pago identifica los pasajeros, vuelos, plazas, importes de los tramos, cargos de asiento si los hay y total simulado en COP. Los datos de tarjeta son ficticios y quedan en el formulario. La reserva conserva los datos de pasajeros asociados a la confirmación.
+- Antes de confirmar, el resumen presenta cada tramo con ciudades, número de vuelo, horarios y asientos por pasajero. El total y los plazos de reserva se distinguen del formulario de tarjeta también en pantalla estrecha.
 - La confirmación del viaje asigna todas las plazas en conjunto. Si algún bloqueo venció, la sesión no es titular o un tramo dejó de ser elegible, el intento genera cero reservas y cero boletos. Al finalizar, la persona ve el código de confirmación y el boleto con los tramos y asientos de cada pasajero. Se conserva la reanudación del pago desde pestañas de la sesión titular con los plazos originales.
 - Los códigos que se muestran en la confirmación de viaje y en los boletos tienen seis dígitos. Cada referencia es única, se mantiene al volver a consultar la confirmación y está disponible para reservas anteriores.
 - La confirmación agradece la compra, resume el origen, destino y las horas de cada tramo, y presenta un comprobante de pago simulado con el importe de cada pasajero y el total confirmado. Una animación breve del avión apoya la lectura de la ruta y se omite con movimiento reducido.
@@ -110,12 +112,14 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 - Las tres actualizaciones se reflejan en la vista abierta sin recargar la página.
 
 - Una visita anónima, una sesión de comprador o una sesión administrativa vencida no accede al panel, su detalle ni sus datos en tiempo real. Con credenciales válidas se puede ingresar, elegir un vuelo y cerrar sesión. La protección también aplica a enlaces directos.
+- El encabezado presenta el acceso administrativo como **Iniciar sesión** a una visita anónima y **Cerrar sesión** a una sesión administrativa vigente. Ambas acciones usan el botón rojo redondeado de DaviAir. El cierre de sesión se ofrece desde un solo control en el encabezado.
 - La cabina presenta filas, columnas, pasillos, códigos de plaza y una leyenda de disponibilidad. La vista es de solo lectura, los totales coinciden con el mapa y ambos se obtienen del mismo estado del vuelo. El panel no muestra datos de pasajeros ni de pago.
 - Si se pierde la conexión, el panel señala que muestra el último estado recibido. Al reconectar recupera el mapa y los totales vigentes. Si cambia el vuelo, las respuestas y los eventos del anterior no alteran la nueva vista.
 
 ### Etiquetas y acciones de los formularios
 
 - Los campos de búsqueda, pasajeros, pago e ingreso administrativo, y el selector de vuelo del panel, muestran un icono alusivo junto a su etiqueta visible. Los botones de acción combinan icono y texto. Los iconos complementan las etiquetas y se mantienen fuera del nombre accesible del control.
+- La pestaña del navegador muestra el símbolo de avión de DaviAir. Los resultados nacionales de ida y regreso presentan una cabecera ilustrada con ciudades, fecha y pasajeros. Las opciones separan la salida, la llegada, la duración, el número de vuelo y la tarifa para facilitar la comparación.
 
 ### Casos límite
 

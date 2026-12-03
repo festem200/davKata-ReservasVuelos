@@ -2,8 +2,41 @@ import { expect, test } from '@playwright/test';
 import { crearEscenario } from '../support/entorno.mjs';
 import { asignaciones, operarViaje, prepararViaje } from '../support/viajes.mjs';
 
-test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos boletos', async ({ browser }) => {
+test('Pasajeros muestra los vuelos elegidos y permite cambiar un horario conservando el formulario', async ({ browser }) => {
   const entorno = await crearEscenario({ nacional: true });
+  const contexto = await browser.newContext(entorno.opcionesNavegador('A'));
+  try {
+    const viaje = await prepararViaje(entorno);
+    const pagina = await contexto.newPage();
+    await pagina.goto(entorno.url + '/viaje' + viaje);
+    const resumen = pagina.getByRole('region', { name: 'Vuelos elegidos', exact: true });
+    await expect(resumen.getByRole('heading', { name: 'Ida · Vuelo DEMO-BM-01' })).toBeVisible();
+    await expect(resumen.getByText('Bogotá', { exact: true }).first()).toBeVisible();
+    await expect(resumen.locator('time').first()).toHaveAttribute('datetime', /2026-12-15T13:30/);
+    const nombre = pagina.getByRole('group', { name: 'Pasajero 1' }).getByLabel('Nombre', { exact: true });
+    await nombre.fill('Nombre digitado');
+
+    await resumen.getByRole('button', { name: 'Cambiar horario de ida', exact: true }).click();
+    const opciones = pagina.getByRole('region', { name: 'Vuelos de ida', exact: true });
+    await expect(opciones.locator('header time')).toHaveAttribute('datetime', '2026-12-15');
+    await opciones.getByRole('button', { name: 'Elegir vuelo DEMO-BM-02', exact: true }).click();
+    await expect(resumen.getByRole('heading', { name: 'Ida · Vuelo DEMO-BM-02' })).toBeVisible();
+    await expect(resumen.getByRole('heading', { name: 'Regreso · Vuelo DEMO-MB-01' })).toBeVisible();
+    await expect(nombre).toHaveValue('Nombre digitado');
+    expect((await operarViaje(entorno, 'A', viaje)).cuerpo.idaId).toBe('DEMO-BM-02');
+
+    await resumen.getByRole('button', { name: 'Cambiar horario de regreso', exact: true }).click();
+    await expect(pagina.getByRole('heading', { name: 'Vuelos de regreso', exact: true })).toBeVisible();
+    await pagina.getByRole('button', { name: 'Volver a pasajeros', exact: true }).click();
+    await expect(nombre).toHaveValue('Nombre digitado');
+  } finally {
+    await contexto.close();
+    await entorno.cerrar();
+  }
+});
+
+test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos boletos', async ({ browser }) => {
+  const entorno = await crearEscenario({ nacional: true, inactividadMaximaMs: 180_000 });
   const contexto = await browser.newContext(entorno.opcionesNavegador('A'));
   try {
     const viaje = await prepararViaje(entorno);
@@ -49,16 +82,33 @@ test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos bolet
     await pagina.getByRole('button', { name: 'Iniciar pago' }).click();
     await expect(pagina).toHaveURL(/\/viaje\/[a-f0-9-]+\/pago/);
     await expect(pagina.getByTestId('resumen-total')).toContainText('850.000');
+    const resumen = pagina.getByRole('region', { name: 'Resumen del viaje', exact: true });
+    const tarjeta = pagina.getByRole('region', { name: 'Datos de la tarjeta', exact: true });
+    await expect(resumen.getByRole('heading', { name: /Ida · Vuelo/ })).toBeVisible();
+    await expect(resumen.getByRole('heading', { name: /Regreso · Vuelo/ })).toBeVisible();
+    await expect(resumen.getByText('Bogotá', { exact: true }).first()).toBeVisible();
+    await expect(resumen.getByText('Asiento 12A', { exact: true })).toBeVisible();
+    await expect(resumen.locator('time')).toHaveCount(4);
+    await expect(pagina.getByRole('region', { name: 'Plazos de la reserva' }).locator('time')).toHaveCount(2);
+    for (const width of [320, 1440]) {
+      await pagina.setViewportSize({ width, height: 900 });
+      expect(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const [viajeCaja, tarjetaCaja] = await Promise.all([resumen.boundingBox(), tarjeta.boundingBox()]);
+      if (width === 320) expect(viajeCaja.y + viajeCaja.height).toBeLessThan(tarjetaCaja.y);
+      else expect(viajeCaja.x + viajeCaja.width).toBeLessThan(tarjetaCaja.x);
+    }
     await pagina.reload();
-    for (const campo of ['Tipo de tarjeta', 'Número ficticio', 'Nombre ficticio', 'Vencimiento ficticio', 'Código ficticio']) {
+    await expect(pagina.getByRole('heading', { name: 'Pago simulado', exact: true })).toBeVisible();
+    await expect(pagina.getByText('Usa únicamente datos de tarjeta ficticios.', { exact: true })).toHaveCount(0);
+    for (const campo of ['Tipo de tarjeta', 'Número de tarjeta', 'Nombre del titular', 'Vencimiento', 'Código de seguridad']) {
       await expect(pagina.getByLabel(campo, { exact: true }).locator('..').locator('svg[aria-hidden="true"]')).toBeVisible();
     }
     await expect(pagina.getByRole('button', { name: 'Confirmar reserva', exact: true }).locator('svg[aria-hidden="true"]')).toBeVisible();
     await pagina.getByLabel('Tipo de tarjeta').selectOption('credito');
-    await pagina.getByLabel('Número ficticio').fill('4111111111111111');
-    await pagina.getByLabel('Nombre ficticio').fill('Persona de prueba');
-    await pagina.getByLabel('Vencimiento ficticio').fill('12/28');
-    await pagina.getByLabel('Código ficticio').fill('123');
+    await pagina.getByLabel('Número de tarjeta', { exact: true }).fill('4111111111111111');
+    await pagina.getByLabel('Nombre del titular', { exact: true }).fill('Persona de prueba');
+    await pagina.getByLabel('Vencimiento', { exact: true }).fill('12/28');
+    await pagina.getByLabel('Código de seguridad', { exact: true }).fill('123');
     const confirmada = pagina.waitForRequest((r) => r.url().endsWith('/pago/confirmacion') && r.method() === 'POST');
     await pagina.getByRole('button', { name: 'Confirmar reserva' }).click();
     expect((await confirmada).postDataJSON()).toEqual({ pagoFicticio: true });

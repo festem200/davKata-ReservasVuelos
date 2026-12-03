@@ -27,7 +27,6 @@ export function Ocupacion() {
   const [destino, filtrarDestino] = useState('');
   const [fecha, filtrarFecha] = useState('');
   const [errorLista, avisarLista] = useState('');
-  const [errorCierre, avisarCierre] = useState('');
   const [reintento, reintentar] = useState(0);
   const seleccionado = lista?.find(({ id }) => id === vueloId);
   const ruta = vueloId ? '/api/admin/vuelos/' + encodeURIComponent(vueloId) : null;
@@ -91,16 +90,6 @@ export function Ocupacion() {
     return () => { clearInterval(revisar); cancelar.abort(); };
   }, [vueloId]);
 
-  async function salir() {
-    try {
-      const respuesta = await fetch('/api/admin/sesion', { method: 'DELETE' });
-      if (!respuesta.ok) throw new Error('Cierre no confirmado.');
-      window.location.replace('/admin/ingreso');
-    } catch {
-      avisarCierre('No se pudo cerrar la sesión. Inténtalo de nuevo.');
-    }
-  }
-
   function cambiar(vuelo: string) {
     if (vuelo === vueloId) return;
     window.history.pushState(null, '', vuelo ? '/admin/vuelos/' + encodeURIComponent(vuelo) + '/ocupacion' : '/admin/ocupacion');
@@ -108,11 +97,7 @@ export function Ocupacion() {
   }
 
   return <section>
-    <div className="encabezado-panel">
-      <h1>Ocupación de vuelos</h1>
-      <button className="secundario" onClick={() => void salir()}><Icono nombre="salir" />Cerrar sesión</button>
-    </div>
-    {errorCierre && <p role="alert">{errorCierre}</p>}
+    <h1>Ocupación de vuelos</h1>
     <div className="ocupacion-distribucion">
       <aside className="ocupacion-informacion" aria-label="Información del vuelo">
         <div className="panel selector">

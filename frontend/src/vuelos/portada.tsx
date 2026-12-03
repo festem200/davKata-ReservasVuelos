@@ -2,16 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { Aeropuerto, Asignacion, Borrador, SeleccionViaje, Vuelo } from '../../../shared/contratos.ts';
 import { useEstadoEnVivo } from '../actualizaciones/estado-en-vivo.ts';
-import { consultar, mensajeDeError } from '../api.ts';
+import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 import { SelectorAeropuerto } from './selector-aeropuerto.tsx';
 import { EtiquetaCampo, Icono } from '../iconos.tsx';
+import { numeroVuelo } from './numero-vuelo.ts';
 
-const moneda = new Intl.NumberFormat('es-CO', { currency: 'COP', style: 'currency', maximumFractionDigits: 0 });
+const moneda = new Intl.NumberFormat('es-CO', { currency: 'COP', style: 'currency', currencyDisplay: 'code', maximumFractionDigits: 0 });
 const hora = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', timeStyle: 'short' });
+const fechaCompleta = new Intl.DateTimeFormat('es-CO', { timeZone: 'UTC', dateStyle: 'long' });
 
-export function PortadaNacional({ aeropuertos, editar, provisionales, alActualizar, cancelar }: {
+export function PortadaNacional({ aeropuertos, editar, provisionales, alActualizar, cancelar, tramoInicial }: {
   aeropuertos: Aeropuerto[]; editar?: Borrador; provisionales?: Asignacion[];
   alActualizar?: (borrador: Borrador) => void; cancelar?: () => void;
+  tramoInicial?: 'ida' | 'regreso';
 }) {
   const [origen, fijarOrigen] = useState(editar?.tramos[0]?.origen ?? '');
   const [destino, fijarDestino] = useState(editar?.tramos[0]?.destino ?? '');
@@ -20,8 +23,8 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
   const [salida, fijarSalida] = useState(editar?.tramos[0]?.fecha ?? '');
   const [regreso, fijarRegreso] = useState(editar?.tramos[1]?.fecha ?? '');
   const [pasajeros, fijarPasajeros] = useState(editar?.cantidadPasajeros ?? 1);
-  const [paso, fijarPaso] = useState<'buscar' | 'ida' | 'regreso'>('buscar');
-  const [ida, fijarIda] = useState<Vuelo>();
+  const [paso, fijarPaso] = useState<'buscar' | 'ida' | 'regreso'>(tramoInicial ?? 'buscar');
+  const [ida, fijarIda] = useState<Vuelo | undefined>(tramoInicial === 'regreso' ? editar?.tramos[0] : undefined);
   const [error, fijarError] = useState<string>();
   const [campos, fijarCampos] = useState<string[]>([]);
   const [enviando, fijarEnviando] = useState(false);
@@ -29,9 +32,12 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
   const volverAlBuscador = useRef(false);
   const opciones = destinos?.origen === origen ? destinos.opciones : [];
   const esRegreso = paso === 'regreso';
+  const origenTramo = esRegreso ? destino : origen;
+  const destinoTramo = esRegreso ? origen : destino;
+  const fechaTramo = esRegreso ? regreso : salida;
+  const ciudades = new Map([...aeropuertos, ...opciones].map(({ codigo, ciudadServida }) => [codigo, ciudadServida]));
   const ruta = paso === 'buscar' ? null : '/api/vuelos?' + new URLSearchParams({
-    origen: esRegreso ? destino : origen, destino: esRegreso ? origen : destino,
-    fecha: esRegreso ? regreso : salida, pasajeros: String(pasajeros),
+    origen: origenTramo, destino: destinoTramo, fecha: fechaTramo, pasajeros: String(pasajeros),
   });
   const disponibilidad = useEstadoEnVivo<Vuelo[]>('/api/vuelos/eventos', 'vuelo.actualizado capacidad.actualizada', ruta);
 
@@ -65,7 +71,10 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
 
   async function elegir(vuelo: Vuelo) {
     fijarError(undefined);
-    if (paso === 'ida' && tipo === 'ida-regreso') {
+    const regresoPrevio = tramoInicial === 'ida' && paso === 'ida' && tipo === 'ida-regreso' ? editar?.tramos[1] : undefined;
+    const regresoCompatible = regresoPrevio && regresoPrevio.origen === destino && regresoPrevio.destino === origen &&
+      regresoPrevio.fecha === regreso && Date.parse(regresoPrevio.salida) > Date.parse(vuelo.llegada) ? regresoPrevio : undefined;
+    if (paso === 'ida' && tipo === 'ida-regreso' && !regresoCompatible) {
       fijarIda(vuelo);
       fijarPaso('regreso');
       return;
@@ -73,7 +82,7 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
     fijarEnviando(true);
     try {
       const seleccion: SeleccionViaje = {
-        tipo, idaId: esRegreso ? ida!.id : vuelo.id, regresoId: esRegreso ? vuelo.id : null,
+        tipo, idaId: esRegreso ? ida!.id : vuelo.id, regresoId: esRegreso ? vuelo.id : regresoCompatible?.id ?? null,
         cantidadPasajeros: pasajeros,
       };
       const borrador = await consultar<Borrador>('/api/itinerarios' + (editar ? '/' + editar.id : ''), {
@@ -85,22 +94,38 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
     } catch (problema) {
       fijarError(mensajeDeError(problema));
       fijarEnviando(false);
+      if (regresoCompatible && problema instanceof ProblemaApi && problema.datos.campos?.includes('regresoId')) {
+        fijarIda(vuelo);
+        fijarPaso('regreso');
+      }
     }
   }
 
   if (paso !== 'buscar') return <section key={paso} className="resultados nacionales" aria-labelledby="titulo-resultados">
-    <button type="button" className="secundario" onClick={() => {
-      fijarError(undefined);
-      volverAlBuscador.current = !esRegreso;
-      fijarPaso(esRegreso ? 'ida' : 'buscar');
-    }}>
-      <Icono nombre="volver" />
-      {esRegreso ? 'Volver a los vuelos de ida' : 'Editar búsqueda'}
-    </button>
-    <h1 id="titulo-resultados" ref={tituloPaso} tabIndex={-1}>{esRegreso ? 'Vuelos de regreso' : 'Vuelos de ida'}</h1>
-    <p>{esRegreso ? destino + ' → ' + origen : origen + ' → ' + destino} · {esRegreso ? regreso : salida} · {pasajeros} {pasajeros === 1 ? 'pasajero' : 'pasajeros'}</p>
+    <header className="resultados-portada" data-destino={destinoTramo}>
+      <div className="resultados-acciones">
+        <button type="button" className="secundario" onClick={() => {
+          fijarError(undefined);
+          volverAlBuscador.current = !esRegreso;
+          fijarPaso(esRegreso ? 'ida' : 'buscar');
+        }}><Icono nombre="volver" />{esRegreso ? 'Volver a los vuelos de ida' : 'Editar búsqueda'}</button>
+        {cancelar && <button type="button" className="secundario" onClick={cancelar}>
+          <Icono nombre="persona" />{tramoInicial ? 'Volver a pasajeros' : 'Volver a mi viaje'}
+        </button>}
+      </div>
+      <h1 id="titulo-resultados" ref={tituloPaso} tabIndex={-1}>{esRegreso ? 'Vuelos de regreso' : 'Vuelos de ida'}</h1>
+      <p className="resultados-ruta">
+        <span><strong>{ciudades.get(origenTramo) ?? origenTramo}</strong>{ciudades.has(origenTramo) && <small>{origenTramo}</small>}</span>
+        <Icono nombre="avion" />
+        <span><strong>{ciudades.get(destinoTramo) ?? destinoTramo}</strong>{ciudades.has(destinoTramo) && <small>{destinoTramo}</small>}</span>
+      </p>
+      <p className="resultados-datos">
+        <span><Icono nombre="calendario" /><time dateTime={fechaTramo}>{fechaCompleta.format(new Date(fechaTramo + 'T00:00:00Z'))}</time></span>
+        <span><Icono nombre="personas" />{pasajeros} {pasajeros === 1 ? 'pasajero' : 'pasajeros'}</span>
+      </p>
+    </header>
     <p className="ayuda">Horarios y tarifas de demostración.</p>
-    {esRegreso && ida && <p className="ayuda">Ida elegida {ida.id} · Llega a las {hora.format(new Date(ida.llegada))}</p>}
+    {esRegreso && ida && <p className="ayuda">Ida elegida {numeroVuelo(ida.id)} · Llega a las {hora.format(new Date(ida.llegada))}</p>}
     {disponibilidad.sinConexion && <p role="status">Reconectando con el inventario…</p>}
     {(error || disponibilidad.error) && <p role="alert">{error ?? disponibilidad.error}</p>}
     {!disponibilidad.datos && !disponibilidad.error && <p role="status">Buscando vuelos…</p>}
@@ -108,14 +133,19 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
     <ul className="vuelos">{disponibilidad.datos?.map((vuelo) => {
       const temprano = esRegreso && ida && Date.parse(vuelo.salida) <= Date.parse(ida.llegada);
       return <li className="panel vuelo vuelo-nacional" key={vuelo.id}>
-        <div><strong className="horario">{hora.format(new Date(vuelo.salida))} → {hora.format(new Date(vuelo.llegada))}</strong>
-          <small>{vuelo.id} · {vuelo.duracionMinutos} min · {vuelo.estado}</small>
+        <div className="detalle-vuelo-nacional">
+          <dl className="horario-nacional">
+            <div><dt>Salida</dt><dd><time dateTime={vuelo.salida}>{hora.format(new Date(vuelo.salida))}</time></dd></div>
+            {vuelo.duracionMinutos !== undefined && <div className="duracion-nacional"><dt>Duración</dt><dd>{vuelo.duracionMinutos} min</dd></div>}
+            <div><dt>Llegada</dt><dd><time dateTime={vuelo.llegada}>{hora.format(new Date(vuelo.llegada))}</time></dd></div>
+          </dl>
+          <small className="estado-vuelo-nacional"><Icono nombre="avion" />Vuelo {numeroVuelo(vuelo.id)} · {vuelo.estado}</small>
           {temprano && <small>Sale antes de que termine la ida.</small>}
           {!vuelo.elegible && <small>Sin cupo para esta selección.</small>}
         </div>
         <div className="precio-vuelo"><strong>{moneda.format(vuelo.tarifa.monto * pasajeros)}</strong>
           <button type="button" className="principal" disabled={!vuelo.elegible || Boolean(temprano) || enviando}
-            aria-label={'Elegir vuelo ' + vuelo.id} onClick={() => void elegir(vuelo)}><Icono nombre="avion" />Elegir vuelo</button>
+            aria-label={'Elegir vuelo ' + numeroVuelo(vuelo.id)} onClick={() => void elegir(vuelo)}><Icono nombre="avion" />Elegir vuelo</button>
         </div>
       </li>;
     })}</ul>

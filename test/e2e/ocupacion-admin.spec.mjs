@@ -6,9 +6,20 @@ import { elegirVueloOcupacion } from '../support/viajes.mjs';
 test('el panel exige ingreso y refleja en vivo el asiento exacto del vuelo seleccionado', async ({ page }) => {
   const entorno = await crearEscenario({ nacional: true, inactividadMaximaMs: 180_000 });
   try {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(entorno.url);
+    const acceso = page.getByRole('banner').getByRole('link', { name: 'Iniciar sesión', exact: true });
+    await expect(acceso).toHaveCSS('background-color', 'rgb(178, 20, 45)');
+    await expect(acceso.locator('svg[aria-hidden="true"]')).toBeVisible();
+    await acceso.click();
+    await expect(page.getByRole('heading', { name: 'Ingreso administrativo' })).toBeVisible();
     await page.goto(entorno.url + '/admin/vuelos/DEMO-BM-01/ocupacion');
     await expect(page).toHaveURL(/\/admin\/ingreso/);
     await expect(page).toHaveTitle(/DaviAir/);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+    const favicon = await page.request.get(entorno.url + '/favicon.svg');
+    expect(favicon.ok()).toBe(true);
+    expect(favicon.headers()['content-type']).toContain('image/svg+xml');
     await expect(page.getByRole('banner').getByRole('link', { name: 'DaviAir', exact: true })).toBeVisible();
     for (const campo of ['Usuario', 'Contraseña']) {
       await expect(page.getByLabel(campo, { exact: true }).locator('..').locator('svg[aria-hidden="true"]')).toBeVisible();
@@ -29,6 +40,9 @@ test('el panel exige ingreso y refleja en vivo el asiento exacto del vuelo selec
     await page.getByLabel('Contraseña').fill('solo-para-pruebas-kata');
     await page.getByRole('button', { name: 'Ingresar' }).click();
     await expect(page.getByRole('img', { name: '12A disponible' })).toBeVisible();
+    const cerrar = page.getByRole('banner').getByRole('button', { name: 'Cerrar sesión', exact: true });
+    await expect(cerrar).toHaveCSS('background-color', 'rgb(178, 20, 45)');
+    await expect(page.getByRole('button', { name: 'Cerrar sesión', exact: true })).toHaveCount(1);
     await expect(page.locator('label[for="vuelo-ocupacion"] svg[aria-hidden="true"]')).toBeVisible();
     const alta = await consulta(entorno, '/api/vuelos/DEMO-BM-01/asientos/12A/bloqueos', {
       method: 'POST', headers: entorno.cabecerasSesion('A'),
@@ -53,8 +67,11 @@ test('el panel exige ingreso y refleja en vivo el asiento exacto del vuelo selec
     await elegirVueloOcupacion(page, 'DEMO-MB-01');
     await expect(page.getByRole('img', { name: '2A disponible' })).toBeVisible();
     await expect(page.getByRole('img', { name: '12A ocupado' })).toHaveCount(0);
-    await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+    await page.goto(entorno.url);
+    await expect(cerrar).toBeVisible();
+    await cerrar.click();
     await expect(page.getByRole('heading', { name: 'Ingreso administrativo' })).toBeVisible();
+    await expect(acceso).toBeVisible();
   } finally {
     await entorno.cerrar();
   }

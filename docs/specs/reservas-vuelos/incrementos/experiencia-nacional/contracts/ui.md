@@ -5,15 +5,20 @@
 | Paso | Contenido y avance |
 | --- | --- |
 | 1. Portada | Identidad DaviAir con una cabecera roja de fondo degradado y el formulario en una tarjeta clara. Solo ida o ida y regreso, origen, destino dependiente, fecha(s), pasajeros y **Buscar vuelos**. Después del buscador, destinos colombianos ilustrados y campaña de demostración. |
-| 2. Vuelo de ida | Encabezado con trayecto y fecha. Cada opción muestra salida, llegada, duración, valor total del tramo para los viajeros y estado. Seleccionar una opción elegible y continuar. |
-| 3. Vuelo de regreso | En ida y regreso, mostrar la ruta inversa y las salidas posteriores a la llegada de la ida. Indicar la selección de ida en el resumen. En solo ida el paso se omite. |
-| 4. Pasajeros | Un grupo de campos por viajero con las etiquetas **Nombre**, **Apellidos**, **Cédula**, **Correo** y **Teléfono**. Errores junto al campo y resumen parcial del viaje. |
+| 2. Vuelo de ida | Cabecera con imagen del destino, ruta, fecha y pasajeros. Las tarjetas muestran salida, llegada, duración, número de vuelo, estado y tarifa total del tramo en COP. Seleccionar una opción elegible y continuar. |
+| 3. Vuelo de regreso | Mantener la cabecera ilustrada con la ruta inversa y la fecha de regreso. Indicar en el resumen qué vuelo se eligió de ida. En solo ida se omite el paso. |
+| 4. Pasajeros | Mostrar los vuelos elegidos con número, origen, destino y horarios. **Cambiar horario** abre los resultados del tramo con los filtros precargados. Al cancelar o elegir otro horario se conservan los datos digitados y los tramos compatibles. Un grupo de campos por viajero muestra **Nombre**, **Apellidos**, **Cédula**, **Correo** y **Teléfono**. |
 | 5–6. Cabina de ida y regreso | En escritorio, la leyenda queda a la izquierda, la silueta cenital del avión al centro y el resumen a la derecha. El mapa distingue el frente y la parte trasera y muestra las filas, los pasillos y las plazas del inventario del vuelo. En móvil se elige el pasajero antes de llegar al mapa y la cabina conserva la relación entre filas y columnas. El resumen identifica la ruta, el vuelo, la fecha y el asiento de cada pasajero por tramo. |
-| 7. Pago simulado | Al pulsar **Iniciar pago** se solicita un bloqueo de conjunto. Con la concesión se abre el formulario ficticio con plazo y resumen en COP. Ante conflicto, se indica la plaza en la cabina correspondiente. |
+| 7. Pago simulado | Al pulsar **Iniciar pago** se solicita un bloqueo de conjunto. La pantalla presenta tarjetas de ida y regreso con ciudades, número de vuelo, horarios, pasajeros y asientos. Destaca el total en COP y agrupa los plazos aparte del formulario. En teléfono, el resumen aparece antes de la tarjeta. Ante conflicto, se indica la plaza en la cabina correspondiente. |
 | 8. Confirmación | Agradecer la compra con una imagen de DaviAir. Mostrar el origen, destino y horarios por tramo, con una animación del avión que respeta movimiento reducido. Presentar referencias de seis dígitos, boletos por pasajero y un comprobante de pago simulado con valor por pasajero y total COP confirmado. |
 
 ## Interacciones y estados
 
+- El icono de la pestaña reutiliza el símbolo de avión de DaviAir. Si el destino carece de una
+  imagen propia, el encabezado de resultados muestra la fotografía de la portada.
+- La pantalla de pago indica **Pago simulado** en el encabezado. El formulario usa las etiquetas
+  **Tipo de tarjeta**, **Número de tarjeta**, **Nombre del titular**, **Vencimiento** y
+  **Código de seguridad**.
 - Usar una familia de iconos de línea para las etiquetas de campos y los botones de acción. En la
   cabina, el selector de pasajero agrupa un avatar de perfil, el número y el nombre. El botón
   activo cambia de color y conserva `aria-pressed`. Los iconos son decorativos y el texto visible
@@ -47,6 +52,9 @@
 
 ## Panel administrativo
 
+- El encabezado muestra **Iniciar sesión** con icono de perfil, fondo rojo y forma redondeada a
+  una sesión anónima. Cuando hay sesión administrativa vigente, el mismo lugar muestra **Cerrar
+  sesión**. La página de Ocupación usa esa acción del encabezado para cerrar la sesión.
 - `/admin/ingreso` recibe credenciales de una cuenta habilitada y muestra un error genérico ante
   credenciales inválidas. `/admin/ocupacion` lista vuelos elegibles y
   `/admin/vuelos/:vueloId/ocupacion` muestra la cabina y sus totales.

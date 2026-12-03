@@ -69,7 +69,6 @@ export function Pago({ bloqueoId }: { bloqueoId: string }) {
           <time dateTime={bloqueo.venceInactividadEn}>{formatoPlazo.format(new Date(bloqueo.venceInactividadEn))}</time>
         </dd></div>}
       </dl>
-      <p id="instruccion-pago">Usa únicamente datos de tarjeta ficticios.</p>
       <FormularioTarjeta enviando={enviando} editar={editar} confirmar={confirmar} />
     </>}
     {(fallo || bloqueo) && <p><a href={mapa}>{mapa === '/' ? 'Buscar otro vuelo' : 'Volver al mapa'}</a></p>}
@@ -87,7 +86,7 @@ function describir(error: unknown): Fallo {
 export function FormularioTarjeta({ enviando, editar, confirmar }: {
   enviando: boolean; editar: () => void; confirmar: (evento: FormEvent<HTMLFormElement>) => void;
 }) {
-  return <form aria-describedby="instruccion-pago" autoComplete="off" onChange={editar} onSubmit={confirmar}>
+  return <form autoComplete="off" onChange={editar} onSubmit={confirmar}>
         <fieldset className="formulario" disabled={enviando}>
           <label><EtiquetaCampo id="etiqueta-tipo-tarjeta" icono="tarjeta">Tipo de tarjeta</EtiquetaCampo>
           <select aria-labelledby="etiqueta-tipo-tarjeta" required defaultValue="">
@@ -95,10 +94,10 @@ export function FormularioTarjeta({ enviando, editar, confirmar }: {
             <option value="credito">Crédito</option>
             <option value="debito">Débito</option>
           </select></label>
-          <label><EtiquetaCampo icono="tarjeta">Número ficticio</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{13,19}" maxLength={19} required /></label>
-          <label><EtiquetaCampo icono="persona">Nombre ficticio</EtiquetaCampo><input maxLength={80} required /></label>
-          <label><EtiquetaCampo icono="calendario">Vencimiento ficticio</EtiquetaCampo><input placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxLength={5} required /></label>
-          <label><EtiquetaCampo icono="candado">Código ficticio</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
+          <label><EtiquetaCampo icono="tarjeta">Número de tarjeta</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{13,19}" maxLength={19} required /></label>
+          <label><EtiquetaCampo icono="persona">Nombre del titular</EtiquetaCampo><input maxLength={80} required /></label>
+          <label><EtiquetaCampo icono="calendario">Vencimiento</EtiquetaCampo><input placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxLength={5} required /></label>
+          <label><EtiquetaCampo icono="candado">Código de seguridad</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
           <button className="principal" type="submit"><Icono nombre="confirmar" />{enviando ? 'Confirmando…' : 'Confirmar reserva'}</button>
         </fieldset>
       </form>;

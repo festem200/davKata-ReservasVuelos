@@ -182,6 +182,7 @@ for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '555
     const otraPestana = await comprador.context().newPage();
     await otraPestana.goto(url);
     await expect(otraPestana.getByTestId('vence-en')).toHaveAttribute('datetime', vencimiento);
+    await expect(otraPestana.getByText('Usa únicamente datos de tarjeta ficticios.', { exact: true })).toHaveCount(0);
     await observador.goto(url);
     await expect(observador.getByRole('alert')).toContainText('No se pudo abrir');
     await expect(observador.getByRole('button', { name: 'Confirmar reserva' })).toHaveCount(0);
@@ -189,10 +190,10 @@ for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '555
     const solicitudes = [];
     otraPestana.on('request', (solicitud) => solicitudes.push(solicitud));
     await otraPestana.getByLabel('Tipo de tarjeta').selectOption({ label: tipo });
-    await otraPestana.getByLabel('Número ficticio').fill(numero);
-    await otraPestana.getByLabel('Nombre ficticio').fill('Pasajera de prueba');
-    await otraPestana.getByLabel('Vencimiento ficticio').fill('12/30');
-    await otraPestana.getByLabel('Código ficticio').fill('987');
+    await otraPestana.getByLabel('Número de tarjeta', { exact: true }).fill(numero);
+    await otraPestana.getByLabel('Nombre del titular', { exact: true }).fill('Pasajera de prueba');
+    await otraPestana.getByLabel('Vencimiento', { exact: true }).fill('12/30');
+    await otraPestana.getByLabel('Código de seguridad', { exact: true }).fill('987');
     await otraPestana.getByRole('button', { name: 'Confirmar reserva' }).click();
     await expect(otraPestana.getByRole('heading', { name: 'Boleto de reserva' })).toBeVisible();
     const codigo = await otraPestana.getByTestId('codigo-reserva').textContent();

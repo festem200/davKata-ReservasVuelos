@@ -72,6 +72,7 @@ export function crearAplicacion({ pool, secreto, ahora = relojDelSistema, fronte
     }), servicioPagoViaje(pool, ahora, canal.publicarAsiento, expiraciones.reprogramar));
   api.use(() => { throw new ErrorPublico('RECURSO_NO_ENCONTRADO'); });
   if (frontend) {
+    app.get('/favicon.svg', (_req, res) => res.sendFile('favicon.svg', { root: frontend, maxAge: '1h' }));
     app.use('/assets', express.static(frontend + '/assets', { immutable: true, maxAge: '1y', fallthrough: false }));
     app.get(['/ocupacion', '/vuelos/:vueloId/ocupacion'], (req, res) => {
       const vueloId = req.params.vueloId;

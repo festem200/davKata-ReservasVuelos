@@ -30,7 +30,15 @@ test('el buscador nacional admite teclado, teléfono, cambio de origen y una bú
     await expect(page.getByLabel('Salida', { exact: true })).toHaveValue('2026-12-16');
     await page.getByLabel('Salida', { exact: true }).fill('2026-12-15');
     await page.getByRole('button', { name: 'Buscar vuelos' }).click();
-    await page.getByRole('button', { name: 'Elegir vuelo DEMO-MC-01' }).click();
+    const cabecera = page.locator('header').filter({ has: page.getByRole('heading', { name: 'Vuelos de ida', exact: true }) });
+    await expect(cabecera).toHaveCSS('background-image', /cartagena/);
+    await expect(cabecera.getByText('Cartagena', { exact: true })).toBeVisible();
+    await expect(cabecera.locator('time')).toHaveAttribute('datetime', '2026-12-15');
+    const opcion = page.getByRole('button', { name: 'Elegir vuelo DEMO-MC-01' });
+    const tarjeta = page.getByRole('listitem').filter({ has: opcion });
+    await expect(tarjeta.locator('time')).toHaveCount(2);
+    await expect(tarjeta.getByText(/^COP\s/)).toBeVisible();
+    await opcion.click();
     await expect(page).toHaveURL(/\/viaje\/[a-f0-9-]+$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally {
