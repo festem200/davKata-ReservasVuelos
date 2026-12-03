@@ -405,3 +405,7 @@ Una vez estabilizado HTTPS, se comprobaron tres regresos elegibles de Cali a Bog
 ## 3 de diciembre de 2026 | Sustentación interactiva en el repositorio
 
 Incorporamos la sustentación interactiva y sus evidencias al repositorio para compartirlas desde la misma rama que el resto de la entrega. En Chromium se verificaron el reloj, la navegación desde Spec Kit a Planeación y la reproducción de los siete videos. El paso a producción usa la versión de parche `v0.1.1`. [Sustentación](sustentacion/Sustentacion-Reservas-vuelos.html)
+
+## 3 de diciembre de 2026 | Alta del operador de DaviAir en producción
+
+El panel de Ocupación de producción respondió por HTTPS y rechazó la credencial de la demo local. Se preparó el flujo manual para crear `admin-daviair` con una credencial propia de producción. La primera prueba reprodujo la falta del modo de alta. Con `--solo-crear`, el primer registro se autentica y el segundo intento devuelve un error sin cambiar la credencial guardada. Pasaron TypeScript, 57 pruebas de Node y la validación de GitHub Actions. La creación y la prueba por HTTPS se ejecutan después de promover `v0.1.2`. [Procedimiento](despliegue-demo.md#cuenta-administrativa-de-demostración)
