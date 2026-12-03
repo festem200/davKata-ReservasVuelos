@@ -40,7 +40,8 @@ test('la demo carga tres horarios diarios en diciembre y conserva el inventario 
     const fechas = Array.from({ length: 31 }, (_, indice) =>
       '2026-12-' + String(indice + 1).padStart(2, '0'));
     for (const [origen, destino] of [
-      ['BOG', 'MDE'], ['MDE', 'BOG'], ['BOG', 'CTG'], ['CTG', 'BOG'], ['BOG', 'CLO'], ['MDE', 'CTG'],
+      ['BOG', 'MDE'], ['MDE', 'BOG'], ['BOG', 'CTG'], ['CTG', 'BOG'],
+      ['BOG', 'CLO'], ['CLO', 'BOG'], ['MDE', 'CTG'], ['CTG', 'MDE'],
     ]) {
       const diasDeRuta = cobertura.filter((fila) => fila.origen === origen && fila.destino === destino);
       assert.deepEqual(diasDeRuta.map((fila) => fila.fecha), fechas, origen + ' a ' + destino);

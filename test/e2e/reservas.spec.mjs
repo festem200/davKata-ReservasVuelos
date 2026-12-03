@@ -1,6 +1,7 @@
 import { expect, test as base } from '@playwright/test';
 import { confirmarPago, leerOcupacion, obtenerBloqueo } from '../support/api.mjs';
 import { crearEscenario, diezMinutos, diferida, fechaInicial, umbralInactividadDePrueba } from '../support/entorno.mjs';
+import { elegirVueloOcupacion } from '../support/viajes.mjs';
 
 const test = base.extend({
   inactividadMaximaMs: [null, { option: true }],
@@ -181,25 +182,32 @@ for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '555
     const otraPestana = await comprador.context().newPage();
     await otraPestana.goto(url);
     await expect(otraPestana.getByTestId('vence-en')).toHaveAttribute('datetime', vencimiento);
+    await expect(otraPestana.getByText('Usa únicamente datos de tarjeta ficticios.', { exact: true })).toHaveCount(0);
     await observador.goto(url);
     await expect(observador.getByRole('alert')).toContainText('No se pudo abrir');
     await expect(observador.getByRole('button', { name: 'Confirmar reserva' })).toHaveCount(0);
 
     const solicitudes = [];
     otraPestana.on('request', (solicitud) => solicitudes.push(solicitud));
-    await otraPestana.getByLabel('Tipo de tarjeta').selectOption({ label: tipo });
-    await otraPestana.getByLabel('Número ficticio').fill(numero);
-    await otraPestana.getByLabel('Nombre ficticio').fill('Pasajera de prueba');
-    await otraPestana.getByLabel('Vencimiento ficticio').fill('12/30');
-    await otraPestana.getByLabel('Código ficticio').fill('987');
+    const tipoTarjeta = otraPestana.getByLabel('Tipo de tarjeta', { exact: true });
+    await expect(tipoTarjeta).toHaveCSS('appearance', 'none', { timeout: 2000 });
+    await tipoTarjeta.selectOption({ label: tipo });
+    await otraPestana.getByLabel('Número de tarjeta', { exact: true }).fill(numero);
+    await otraPestana.getByLabel('Nombre del titular', { exact: true }).fill('Pasajera de prueba');
+    const caducidad = otraPestana.getByLabel('Vencimiento', { exact: true });
+    await caducidad.fill('1230');
+    await expect(caducidad).toHaveValue('12/30');
+    await otraPestana.getByLabel('Código de seguridad', { exact: true }).fill('987');
     await otraPestana.getByRole('button', { name: 'Confirmar reserva' }).click();
     await expect(otraPestana.getByRole('heading', { name: 'Boleto de reserva' })).toBeVisible();
     const codigo = await otraPestana.getByTestId('codigo-reserva').textContent();
-    expect(codigo).toBeTruthy();
-    expect(await escenario.leerReservasConfirmadas('V001', '12A')).toEqual([{ codigoReserva: codigo }]);
+    expect(codigo).toMatch(/^\d{6}$/);
     const escrituras = solicitudes.filter((solicitud) => solicitud.method() === 'POST');
     const actividades = escrituras.filter((solicitud) => solicitud.url().endsWith('/actividad'));
     const confirmaciones = escrituras.filter((solicitud) => solicitud.url().endsWith('/confirmacion'));
+    const boleto = await (await confirmaciones[0].response()).json();
+    expect(boleto.referencia).toBe(codigo);
+    expect(await escenario.leerReservasConfirmadas('V001', '12A')).toEqual([{ codigoReserva: boleto.codigoReserva }]);
     expect(actividades.length).toBeGreaterThan(0);
     expect(actividades.every((solicitud) => solicitud.postData() === null)).toBe(true);
     expect(confirmaciones.map((solicitud) => solicitud.postDataJSON())).toEqual([{ pagoFicticio: true }]);
@@ -259,12 +267,11 @@ test('HU-04 recupera un bloqueo ocurrido durante la desconexión SSE', async ({ 
 test('HU-04 cambia de vuelo sin aplicar los cambios del anterior', async ({ escenario, sesiones }) => {
   const pagina = sesiones.observador;
   await abrirPagina(pagina, escenario, '/ocupacion');
-  const selector = pagina.getByLabel('Vuelo', { exact: true });
-  await selector.selectOption('V001');
+  await elegirVueloOcupacion(pagina, 'V001');
   await expect(pagina).toHaveURL(/\/vuelos\/V001\/ocupacion$/);
   await comprobarOcupacion(pagina, { disponibles: 3, bloqueados: 0, ocupados: 0 });
   const comprobarSinRecargas = vigilarRecargas(pagina);
-  await selector.selectOption('V002');
+  await elegirVueloOcupacion(pagina, 'V002');
   await expect(pagina).toHaveURL(/\/vuelos\/V002\/ocupacion$/);
   await comprobarOcupacion(pagina, { disponibles: 0, bloqueados: 0, ocupados: 0 });
   await obtenerBloqueo(escenario, 'A');
@@ -279,9 +286,9 @@ test('HU-04 ofrece otro vuelo al abrir una salida pasada', async ({ escenario, s
   escenario.avanzar(Date.parse(escenario.datos.vuelos[0].salida) - fechaInicial + 1);
   await abrirPagina(pagina, escenario, '/vuelos/V001/ocupacion');
   await expect(pagina.getByRole('alert')).toContainText('Este vuelo ya salió');
-  const selector = pagina.getByLabel('Vuelo', { exact: true });
-  await expect(selector.locator('option[value="V001"]')).toHaveCount(0);
-  await selector.selectOption('V004');
+  await pagina.getByRole('combobox', { name: 'Vuelo', exact: true }).fill('V001');
+  await expect(pagina.getByText('Sin coincidencias.')).toBeVisible();
+  await elegirVueloOcupacion(pagina, 'V004');
   await expect(pagina).toHaveURL(/\/vuelos\/V004\/ocupacion$/);
   await comprobarOcupacion(pagina, { disponibles: 0, bloqueados: 0, ocupados: 0 });
 });

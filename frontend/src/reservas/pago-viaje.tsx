@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import type { Borrador, ConfirmacionViaje, Plazos, ResumenViaje } from '../../../shared/contratos.ts';
+import type { Aeropuerto, Borrador, ConfirmacionViaje, Plazos, ResumenViaje } from '../../../shared/contratos.ts';
 import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
+import { Icono } from '../iconos.tsx';
 import { FormularioTarjeta } from './pago.tsx';
 import { BoletosViaje } from './boleto.tsx';
+import { TarjetaTrayecto } from './tarjeta-trayecto.tsx';
 
 const pesos = new Intl.NumberFormat('es-CO', {
   style: 'currency', currency: 'COP', currencyDisplay: 'code',
@@ -13,6 +15,7 @@ const reloj = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle:
 
 export function PagoViaje({ id }: { id: string }) {
   const [viaje, fijarViaje] = useState<Borrador>();
+  const [aeropuertos, fijarAeropuertos] = useState<Aeropuerto[]>([]);
   const [pago, fijarPago] = useState<ResumenViaje>();
   const [confirmacion, fijarConfirmacion] = useState<ConfirmacionViaje>();
   const [error, fijarError] = useState<string>();
@@ -31,6 +34,9 @@ export function PagoViaje({ id }: { id: string }) {
       else fijarPago(await consultar(ruta + '/pago', opciones));
     }
     void leer().catch((problema: unknown) => { if (!cancelar.signal.aborted) fijarError(mensajeDeError(problema)); });
+    void consultar<Aeropuerto[]>('/api/aeropuertos?alcance=todos', opciones).then((catalogo) => {
+      if (!cancelar.signal.aborted) fijarAeropuertos(catalogo);
+    }, () => {});
     return () => cancelar.abort();
   }, [ruta]);
   function avisar(problema: unknown) {
@@ -61,29 +67,50 @@ export function PagoViaje({ id }: { id: string }) {
       fijarEnviando(false);
     }
   }
-  if (confirmacion) return <BoletosViaje confirmacion={confirmacion} />;
-  return <section className="panel viaje">
-    <h1>Pago simulado</h1>
+  if (confirmacion && viaje) return <BoletosViaje confirmacion={confirmacion} tramos={viaje.tramos} aeropuertos={aeropuertos} />;
+  const ciudades = new Map(aeropuertos.map((aeropuerto) => [aeropuerto.codigo, aeropuerto.ciudadServida]));
+  const pasajeros = new Map(viaje?.pasajeros.map((pasajero) => [pasajero.orden, pasajero.nombre + ' ' + pasajero.apellidos]));
+  return <section className="pago-viaje" aria-labelledby="titulo-pago-viaje">
+    <header className="pago-cabecera">
+      <span className="pago-marca"><Icono nombre="tarjeta" /></span>
+      <h1 id="titulo-pago-viaje">Pago simulado</h1>
+    </header>
     {error && <p role="alert">{error}</p>}
     {!pago && !error && <p role="status">Verificando tu reserva…</p>}
-    {pago && !terminado && <>
-      <h2>Resumen del viaje</h2>
-      <ul>{pago.tramos.map((vuelo) => <li key={vuelo.id}>
-        <strong>{vuelo.origen} → {vuelo.destino} · {vuelo.id}</strong> · {pesos.format(vuelo.tarifa.monto * (viaje?.cantidadPasajeros ?? 1))}
-        <ul>{pago.asignaciones.filter((plaza) => plaza.vueloId === vuelo.id).map((plaza) => {
-          const pasajero = viaje?.pasajeros.find((p) => p.orden === plaza.pasajeroOrden);
-          return <li key={plaza.asientoId}>{pasajero ? pasajero.nombre + ' ' + pasajero.apellidos : 'Pasajero ' + plaza.pasajeroOrden} · Asiento {plaza.asientoId}</li>;
-        })}</ul>
-      </li>)}</ul>
-      <dl className="datos">
-        <div><dt>Cargos de asiento</dt><dd>{pesos.format(0)}</dd></div>
-        <div><dt>Total simulado</dt><dd data-testid="resumen-total">{pesos.format(pago.totalCOP)}</dd></div>
-        <div><dt>Límite del bloqueo</dt><dd><time dateTime={pago.venceEn}>{reloj.format(new Date(pago.venceEn))}</time></dd></div>
-        {pago.venceInactividadEn && <div><dt>Límite sin editar</dt><dd><time dateTime={pago.venceInactividadEn}>{reloj.format(new Date(pago.venceInactividadEn))}</time></dd></div>}
-      </dl>
-      <p id="instruccion-pago">Usa únicamente datos de tarjeta ficticios.</p>
-      <FormularioTarjeta enviando={enviando} editar={editar} confirmar={(e) => void confirmar(e)} />
-    </>}
-    {error && <p><a href="/">Buscar otro vuelo</a></p>}
+    {pago && viaje && !terminado && <div className="pago-distribucion">
+      <section className="panel pago-resumen" aria-labelledby="titulo-resumen-viaje">
+        <h2 id="titulo-resumen-viaje"><Icono nombre="boleto" />Resumen del viaje</h2>
+        {pago.tramos.map((vuelo, indice) => <TarjetaTrayecto key={vuelo.id} vuelo={vuelo}
+          tramo={indice === 0 ? 'Ida' : 'Regreso'} ciudades={ciudades}>
+          <ul className="pago-asignaciones">
+            {pago.asignaciones.filter((plaza) => plaza.vueloId === vuelo.id).map((plaza) => <li key={plaza.asientoId}>
+              <span className="pago-pasajero"><Icono nombre="persona" />{pasajeros.get(plaza.pasajeroOrden) ?? `Pasajero ${plaza.pasajeroOrden}`}</span>
+              <span className="pago-asiento">Asiento {plaza.asientoId}</span>
+            </li>)}
+          </ul>
+          <dl className="pago-importe-tramo">
+            <div><dt>Importe del tramo</dt><dd>{pesos.format(vuelo.tarifa.monto * viaje.cantidadPasajeros)}</dd></div>
+          </dl>
+        </TarjetaTrayecto>)}
+        <dl className="pago-importes">
+          <div><dt>Cargos de asiento</dt><dd>{pesos.format(0)}</dd></div>
+          <div className="pago-total"><dt>Total simulado</dt><dd data-testid="resumen-total">{pesos.format(pago.totalCOP)}</dd></div>
+        </dl>
+      </section>
+      <div className="pago-columna">
+        <section className="panel pago-plazos" aria-labelledby="titulo-plazos">
+          <h2 id="titulo-plazos"><Icono nombre="reloj" />Plazos de la reserva</h2>
+          <dl>
+            <div><dt>Límite del bloqueo</dt><dd><time dateTime={pago.venceEn}>{reloj.format(new Date(pago.venceEn))}</time></dd></div>
+            {pago.venceInactividadEn && <div><dt>Límite sin editar</dt><dd><time dateTime={pago.venceInactividadEn}>{reloj.format(new Date(pago.venceInactividadEn))}</time></dd></div>}
+          </dl>
+        </section>
+        <section className="panel pago-tarjeta" aria-labelledby="titulo-datos-tarjeta">
+          <h2 id="titulo-datos-tarjeta"><Icono nombre="candado" />Datos de la tarjeta</h2>
+          <FormularioTarjeta enviando={enviando} editar={editar} confirmar={(e) => void confirmar(e)} />
+        </section>
+      </div>
+    </div>}
+    {error && <a className="enlace-accion" href="/"><Icono nombre="buscar" />Buscar otro vuelo</a>}
   </section>;
 }

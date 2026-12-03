@@ -13,6 +13,7 @@ test('el buscador nacional admite teclado, teléfono, cambio de origen y una bú
     await page.setViewportSize({ width: 375, height: 780 });
     await page.goto(entorno.url);
     await expect(page.getByText('Campaña de demostración')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Buscar vuelos', exact: true }).locator('svg[aria-hidden="true"]')).toBeVisible();
     const origen = page.getByRole('combobox', { name: 'Origen' });
     await origen.fill('Bogota');
     await origen.press('ArrowDown');
@@ -29,7 +30,15 @@ test('el buscador nacional admite teclado, teléfono, cambio de origen y una bú
     await expect(page.getByLabel('Salida', { exact: true })).toHaveValue('2026-12-16');
     await page.getByLabel('Salida', { exact: true }).fill('2026-12-15');
     await page.getByRole('button', { name: 'Buscar vuelos' }).click();
-    await page.getByRole('button', { name: 'Elegir vuelo DEMO-MC-01' }).click();
+    const cabecera = page.locator('header').filter({ has: page.getByRole('heading', { name: 'Vuelos de ida', exact: true }) });
+    await expect(cabecera).toHaveCSS('background-image', /cartagena/);
+    await expect(cabecera.getByText('Cartagena', { exact: true })).toBeVisible();
+    await expect(cabecera.locator('time')).toHaveAttribute('datetime', '2026-12-15');
+    const opcion = page.getByRole('button', { name: 'Elegir vuelo DEMO-MC-01' });
+    const tarjeta = page.getByRole('listitem').filter({ has: opcion });
+    await expect(tarjeta.locator('time')).toHaveCount(2);
+    await expect(tarjeta.getByText(/^COP\s/)).toBeVisible();
+    await opcion.click();
     await expect(page).toHaveURL(/\/viaje\/[a-f0-9-]+$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally {
@@ -55,6 +64,43 @@ test('la ida y regreso identifica el tramo inverso que sale demasiado temprano',
     await entorno.cerrar();
   }
 });
+
+for (const [origen, destino, ida, regreso] of [
+  [['Bogotá', 'BOG'], ['Cali', 'CLO'], 'DEMO-BL-01', 'DEMO-LB-01'],
+  [['Medellín', 'MDE'], ['Cartagena', 'CTG'], 'DEMO-MC-01', 'DEMO-CM-01'],
+]) {
+  test('se puede elegir el regreso de ' + destino[0] + ' a ' + origen[0] + ' y avanzar a Pasajeros', async ({ page }) => {
+    const entorno = await crearEscenario({ nacional: true });
+    try {
+      await page.setViewportSize({ width: 375, height: 780 });
+      await page.goto(entorno.url);
+      await page.getByLabel('Ida y regreso').check();
+      await escogerAeropuerto(page, 'Origen', ...origen);
+      await escogerAeropuerto(page, 'Destino', ...destino);
+      await page.getByLabel('Salida', { exact: true }).fill('2026-12-15');
+      await page.getByLabel('Regreso', { exact: true }).fill('2026-12-17');
+      await page.getByRole('button', { name: 'Buscar vuelos' }).click();
+      const consultaRegreso = page.waitForResponse((respuesta) => {
+        const url = new URL(respuesta.url());
+        return url.pathname === '/api/vuelos' && url.searchParams.get('origen') === destino[1]
+          && url.searchParams.get('destino') === origen[1];
+      });
+      await page.getByRole('button', { name: 'Elegir vuelo ' + ida, exact: true }).click();
+
+      expect((await consultaRegreso).status()).toBe(200);
+      const opciones = page.getByRole('region', { name: 'Vuelos de regreso', exact: true });
+      await expect(opciones.locator('header time')).toHaveAttribute('datetime', '2026-12-17');
+      await expect(opciones.getByRole('alert')).toHaveCount(0);
+      await opciones.getByRole('button', { name: 'Elegir vuelo ' + regreso, exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Pasajeros', exact: true })).toBeVisible();
+      const resumen = page.getByRole('region', { name: 'Vuelos elegidos', exact: true });
+      await expect(resumen.getByRole('heading', { name: 'Ida · Vuelo ' + ida })).toBeVisible();
+      await expect(resumen.getByRole('heading', { name: 'Regreso · Vuelo ' + regreso })).toBeVisible();
+    } finally {
+      await entorno.cerrar();
+    }
+  });
+}
 
 test('los controles del buscador se redistribuyen sin superponerse en ambos tipos de viaje', async ({ page }) => {
   const entorno = await crearEscenario({ nacional: true });

@@ -27,3 +27,8 @@ export async function prepararViaje(escenario, sesion = 'A') {
   assert.equal(datos.estado, 200);
   return ruta;
 }
+
+export async function elegirVueloOcupacion(pagina, numero) {
+  await pagina.getByRole('combobox', { name: 'Vuelo', exact: true }).fill(numero);
+  await pagina.getByRole('option', { name: new RegExp('^' + numero + ' ·') }).click();
+}

@@ -8,7 +8,7 @@ sustituye por el contrato administrativo protegido. Todos los cambios se sirven 
 
 | Operación | Contrato |
 | --- | --- |
-| `GET /api/aeropuertos?q=` | Opciones nacionales habilitadas como origen con código, nombre, ciudad servida y municipio. Consulta vacía explora el catálogo. |
+| `GET /api/aeropuertos?q=&alcance=` | Opciones nacionales habilitadas como origen con código, nombre, ciudad servida y municipio. Con `alcance=todos`, también incluye aeropuertos habilitados únicamente como destino para las etiquetas del panel y del itinerario. Consulta vacía explora el catálogo. |
 | `GET /api/aeropuertos/:codigo/destinos?q=` | Mismo formato, con destinos habilitados desde ese origen. La respuesta vacía tiene lista vacía. |
 | `GET /api/vuelos?origen=&destino=&fecha=&pasajeros=` | Resultados del trayecto y fecha con salida, llegada, duración, tarifa COP, estado e indicación de si puede elegirse para el grupo. Campo pasajeros opcional para clientes existentes, valor por omisión 1. |
 | `GET /api/vuelos/:vueloId/cabina` | Modelo cuando está registrado, distribución de cabina y plazas con fila, columna, código y estado. Usa el mismo inventario que la vista individual. Sin datos privados. |
@@ -32,7 +32,7 @@ público, sin identidad de otra persona.
 | `POST /api/itinerarios/:id/bloqueos` | Recibe asignaciones de pasajero, vuelo y plaza. `201` con resultado del conjunto y sus plazos, o `409` con las plazas en conflicto y cero altas del intento. |
 | `GET /api/itinerarios/:id/pago` | Devuelve campos del resumen, total COP, plazos y estado vigente del conjunto. Permite retomar el pago en la misma sesión. |
 | `POST /api/itinerarios/:id/pago/actividad` | Renueva inactividad del conjunto vigente. Recibe un cuerpo vacío y conserva el límite absoluto. |
-| `POST /api/itinerarios/:id/pago/confirmacion` | Recibe solo `pagoFicticio: true`. `201` con código y boletos al confirmar el conjunto. Un reintento propio devuelve `200` con la misma confirmación. La falta de vigencia o elegibilidad produce `409` y cero boletos nuevos. |
+| `POST /api/itinerarios/:id/pago/confirmacion` | Recibe solo `pagoFicticio: true`. `201` con código y boletos al confirmar el conjunto. Incluye `referencia` de seis dígitos para el viaje y cada asignación, además de los códigos previos de la API. Un reintento propio devuelve `200` con la misma confirmación. La falta de vigencia o elegibilidad produce `409` y cero boletos nuevos. |
 | `GET /api/itinerarios/:id/pago/confirmacion` | Recupera el código y los boletos ya emitidos para la sesión compradora titular. |
 
 Los importes de vuelos y asientos son devueltos por el servidor. La UI muestra la suma del

@@ -102,6 +102,9 @@ test('el pago del viaje es privado, atómico y reutiliza la confirmación en un 
   assert.equal(cuerpo.totalCOP, 850000);
   assert.equal(cuerpo.boletos.length, 2);
   assert.deepEqual(cuerpo.boletos.map((boleto) => boleto.asignaciones.length), [2, 2]);
+  const referencias = [cuerpo.referencia, ...cuerpo.boletos.flatMap((boleto) => boleto.asignaciones.map((p) => p.referencia))];
+  for (const referencia of referencias) assert.match(referencia, /^\d{6}$/);
+  assert.equal(new Set(referencias).size, referencias.length);
   assert.deepEqual(await confirmar('A'), { estado: 200, cuerpo });
   for (const p of asignaciones) assert.equal((await escenario.leerReservasConfirmadas(p.vueloId, p.asientoId)).length, 1);
   assert.deepEqual((await operarViaje(escenario, 'A', ruta)).cuerpo, cuerpo);

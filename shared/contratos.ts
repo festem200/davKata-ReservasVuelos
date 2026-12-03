@@ -4,7 +4,7 @@ export type Asiento = { vueloId: string; asientoId: string; estado: EstadoAsient
 export type Plazos = { venceEn: string; venceInactividadEn: string | null };
 export type Bloqueo = Omit<Asiento, 'estado'> & Plazos & { bloqueoId: string; estado: 'bloqueado' };
 export type Ocupacion = { disponibles: number; bloqueados: number; ocupados: number };
-export type Boleto = { codigoReserva: string; vueloId: string; asientoId: string; estado: 'ocupado' };
+export type Boleto = { codigoReserva: string; referencia: string; vueloId: string; asientoId: string; estado: 'ocupado' };
 export type Vuelo = {
   id: string;
   origen: string;
@@ -45,10 +45,11 @@ export type Asignacion = { pasajeroOrden: number; vueloId: string; asientoId: st
 export type ResumenViaje = Plazos & { asignaciones: Asignacion[]; tramos: Vuelo[]; totalCOP: number };
 export type ConfirmacionViaje = {
   codigoConfirmacion: string;
+  referencia: string;
   totalCOP: number;
   boletos: {
     pasajeroOrden: number; nombre: string; apellidos: string;
-    asignaciones: { vueloId: string; asientoId: string; codigoReserva: string }[];
+    asignaciones: { vueloId: string; asientoId: string; codigoReserva: string; referencia: string }[];
   }[];
 };
 export type PlazaCabina = Asiento & { fila: number | null; columna: string | null };

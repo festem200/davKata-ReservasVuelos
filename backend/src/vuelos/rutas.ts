@@ -1,6 +1,6 @@
 import type { Router } from 'express';
 import type { Pool } from 'pg';
-import { identificador } from '../http/errores.ts';
+import { ErrorPublico, identificador } from '../http/errores.ts';
 import type { Reloj } from '../infra/reloj.ts';
 import { buscarVuelos, validarFiltros } from './busqueda.ts';
 import { consultarCatalogo } from './catalogo.ts';
@@ -8,7 +8,9 @@ import { leerCabina, leerInventario } from './inventario.ts';
 
 export function montarVuelos(api: Router, pool: Pool, ahora: Reloj) {
   api.get('/aeropuertos', async (req, res) => {
-    res.json(await consultarCatalogo(pool, req.query.q));
+    const { q, alcance } = req.query;
+    if (alcance !== undefined && alcance !== 'todos') throw new ErrorPublico('ENTRADA_INVALIDA', { campos: ['alcance'] });
+    res.json(await consultarCatalogo(pool, q, undefined, alcance === 'todos'));
   });
   api.get('/aeropuertos/:codigo/destinos', async (req, res) => {
     res.json(await consultarCatalogo(pool, req.query.q, req.params.codigo));

@@ -8,16 +8,16 @@ Desde la raíz del repositorio, ejecutar con Node 24:
 node --test docs/specs/reservas-vuelos/incrementos/experiencia-nacional/fixtures/colombia.test.mjs
 ```
 
-El archivo [colombia.json](fixtures/colombia.json) incluye cuatro aeropuertos, seis rutas, dos
-cabinas, ocho salidas simuladas, dos pasajeros ficticios, un reloj fijo y asignaciones esperadas.
+El archivo [colombia.json](fixtures/colombia.json) incluye cuatro aeropuertos, ocho trayectos, dos
+cabinas, diez salidas simuladas, dos pasajeros ficticios, un reloj fijo y asignaciones esperadas.
 Esta prueba verifica los datos y las precondiciones. La carga en el adaptador, las migraciones y
 las pruebas sobre la aplicación se ejecutan durante las [tareas](tasks.md).
 
 Para la demostración de diciembre, ejecutar `npm run demo:seed -- 2026-12` en una base
-exclusiva de demo. La carga inicial genera 558 salidas con la configuración Airbus A320 de
+exclusiva de demo. La carga inicial genera 744 salidas con la configuración Airbus A320 de
 180 plazas. Validar del 1 al 31 con un reloj de prueba anterior a las
 salidas. Usar una fecha futura respecto al día de la sustentación cuando se ensaye con el
-reloj normal. El caso sin salidas de la tabla usa el fixture de ocho vuelos en un entorno aislado.
+reloj normal. El caso sin salidas de la tabla usa el fixture en un entorno aislado.
 
 Para trabajar este incremento con Spec Kit, usar como directorio de feature
 `docs/specs/reservas-vuelos/incrementos/experiencia-nacional`. La resolución se puede verificar
@@ -34,7 +34,8 @@ SPECIFY_FEATURE_DIRECTORY=docs/specs/reservas-vuelos/incrementos/experiencia-nac
 | --- | --- | --- |
 | Búsqueda nacional y cambio de origen | Escribir Bogotá a mano y buscar también por BOG. Elegir Cali y cambiar el origen a MDE. Repetir con Cartagena. | El Dorado aparece en las sugerencias. Cali se invalida al cambiar a MDE. Cartagena se conserva. Con teclado y en teléfono, se puede elegir otra opción y buscar. |
 | Distribución del buscador y la cabina | Revisar solo ida e ida y regreso a 320, 375, 600, 768, 1024, 1280, 1440 y 1920 píxeles. Abrir la cabina de seis columnas a 320 píxeles. | Los controles quedan dentro del formulario y no se superponen. Se crean filas cuando falta espacio. La cabina compacta las plazas y conserva filas, pasillo y códigos. |
-| Calendario mensual para la sustentación | Cargar la demo en una base de pruebas. Buscar para dos pasajeros en los seis trayectos, cada día del 1 al 31 de diciembre de 2026, con el reloj anterior a la primera salida. Elegir un vuelo del 31 en el navegador. Adelantar el reloj hasta después de la primera salida de ese día y repetir la consulta. | Las 186 búsquedas iniciales ofrecen al menos tres salidas a distintas horas. El vuelo elegido permite continuar. Al avanzar el reloj, desaparecen las salidas pasadas y se conservan las futuras que sigan siendo elegibles. |
+| Calendario mensual para la sustentación | Cargar la demo en una base de pruebas. Buscar para dos pasajeros en los ocho trayectos, cada día del 1 al 31 de diciembre de 2026, con el reloj anterior a la primera salida. Elegir un vuelo del 31 en el navegador. Adelantar el reloj hasta después de la primera salida de ese día y repetir la consulta. | Las 248 búsquedas iniciales ofrecen al menos tres salidas a distintas horas. El vuelo elegido permite continuar. Al avanzar el reloj, desaparecen las salidas pasadas y se conservan las futuras que sigan siendo elegibles. |
+| Regresos de Cali y Cartagena | Buscar Bogotá a Cali y Medellín a Cartagena con ida el 15 y regreso el 17 de diciembre. Elegir un horario para cada tramo. | Los resultados de regreso muestran Cali a Bogotá y Cartagena a Medellín, respectivamente. Es posible pasar a Pasajeros y ver los dos vuelos elegidos. |
 | Ruta válida sin salidas | Buscar BOG a MDE el 16 de diciembre con el reloj del fixture. | Mensaje de sin salidas para esa fecha y filtros conservados. Una ruta inexistente o un código no seleccionado requieren corregir campos, con mensaje distinto. |
 | Solo ida y regreso | Elegir el vuelo DEMO-BM-01. Comparar DEMO-MB-00 y DEMO-MB-01 como regreso en sus fechas. | Solo ida continúa a pasajeros. El regreso temprano no es seleccionable. Con los tramos aptos se pasa a los datos de pasajeros. |
 | Pasajeros, cabina y total | Completar P1 y P2 con los datos ficticios. Seleccionar 12A y 12B de ida y 2A y 2B de regreso. | Cada paso mantiene sus asignaciones. El total del fixture es COP 850.000 sin cargos de asiento. El éxito muestra dos boletos y cuatro plazas con un código de confirmación. |

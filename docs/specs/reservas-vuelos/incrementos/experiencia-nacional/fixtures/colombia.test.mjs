@@ -25,6 +25,7 @@ test('los aeropuertos y trayectos forman un catálogo colombiano con procedencia
   for (const trayecto of muestra.rutas) {
     assert.ok(aeropuertos.has(trayecto.origen) && aeropuertos.has(trayecto.destino));
     assert.notEqual(trayecto.origen, trayecto.destino);
+    assert.ok(rutas.has(ruta({ origen: trayecto.destino, destino: trayecto.origen })), 'Falta el regreso de ' + ruta(trayecto));
   }
 });
 

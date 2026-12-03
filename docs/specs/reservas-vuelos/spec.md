@@ -44,6 +44,7 @@ El cliente selecciona provisionalmente un asiento disponible en el mapa interact
 
 - Tras registrar a los pasajeros, la persona abre la cabina del vuelo de ida y, cuando corresponda, la del regreso. La vista identifica el vuelo y muestra filas, columnas, pasillos y una leyenda para disponible, selección provisional, bloqueado y ocupado. El estado se distingue por texto o símbolo además del color.
 - Cada pasajero tiene una plaza por tramo. Dos pasajeros no pueden elegir la misma plaza del mismo vuelo. El resumen identifica pasajero, tramo y asiento. Si un cambio en vivo invalida una selección, se identifica esa plaza y se conservan las demás elecciones válidas.
+- Cada pasajero se presenta con un icono de perfil, su número y nombre visibles. La opción activa se distingue visualmente y comunica su estado a tecnologías de asistencia.
 - **Iniciar pago** exige todas las asignaciones válidas y concede los bloqueos del viaje en conjunto. Si una plaza ya no está disponible, el intento deja cero bloqueos nuevos e identifica el conflicto. Se aplica la prioridad de llegada también cuando compiten una solicitud individual y otra de varias plazas.
 
 ### HU-03 Confirmar una reserva
@@ -64,8 +65,12 @@ El cliente con un bloqueo vigente para un vuelo cuya salida aún no ha pasado in
 #### Datos de pasajeros, pago y confirmación del viaje
 
 - Después de elegir vuelos y antes de los asientos, se piden por pasajero nombre, apellidos, cédula, correo y teléfono de demostración. Los nombres y apellidos no pueden quedar en blanco, la cédula se ingresa con dígitos, el correo tiene formato de dirección y el teléfono admite dígitos con prefijo internacional opcional. La vista indica qué campo falta o debe corregirse. Al volver a un paso anterior se conservan los datos y las elecciones compatibles.
+- En Pasajeros se muestran los vuelos elegidos con origen, destino, fecha y horarios por tramo. Cada tramo permite volver directamente a sus opciones de horario con la búsqueda precargada. Al volver a Pasajeros se conservan los campos digitados y las demás elecciones que sigan siendo compatibles.
 - El resumen de pago identifica los pasajeros, vuelos, plazas, importes de los tramos, cargos de asiento si los hay y total simulado en COP. Los datos de tarjeta son ficticios y quedan en el formulario. La reserva conserva los datos de pasajeros asociados a la confirmación.
+- Antes de confirmar, el resumen presenta cada tramo con ciudades, número de vuelo, horarios y asientos por pasajero. El total y los plazos de reserva se distinguen del formulario de tarjeta también en pantalla estrecha.
 - La confirmación del viaje asigna todas las plazas en conjunto. Si algún bloqueo venció, la sesión no es titular o un tramo dejó de ser elegible, el intento genera cero reservas y cero boletos. Al finalizar, la persona ve el código de confirmación y el boleto con los tramos y asientos de cada pasajero. Se conserva la reanudación del pago desde pestañas de la sesión titular con los plazos originales.
+- Los códigos que se muestran en la confirmación de viaje y en los boletos tienen seis dígitos. Cada referencia es única, se mantiene al volver a consultar la confirmación y está disponible para reservas anteriores.
+- La confirmación agradece la compra, resume el origen, destino y las horas de cada tramo, y presenta un comprobante de pago simulado con el importe de cada pasajero y el total confirmado. Una animación breve del avión apoya la lectura de la ruta y se omite con movimiento reducido.
 
 ### HU-01 Buscar vuelos
 
@@ -86,7 +91,7 @@ El usuario puede buscar vuelos nacionales por origen, destino, fechas y número 
 - Al elegir el origen, el destino muestra los trayectos habilitados desde él. Al cambiar el origen se conserva un destino compatible y se limpia uno incompatible. Antes de buscar se exige seleccionar dos aeropuertos distintos y una fecha válida. Si la ruta es válida y no tiene salidas ese día, el formulario conserva los filtros y permite cambiar la fecha.
 - En solo ida se elige una salida y se pasa a pasajeros. En ida y regreso, tras elegir la ida se elige el trayecto inverso en la fecha solicitada, con salida posterior a la llegada de la ida. Cada tramo debe poder atender el número de pasajeros. Si falta un tramo o pierde elegibilidad, se muestra qué elección cambiar antes de avanzar.
 - El conjunto de demostración ofrece varios orígenes y destinos colombianos. Usa referencias históricas públicas para lugares y rutas e identifica como simulados los horarios, las tarifas y los cupos. Repetir la carga conserva las salidas, los estados y las reservas existentes sin duplicados.
-- En el ambiente de demostración, la persona puede buscar cualquiera de los seis trayectos de referencia en una fecha de diciembre de 2026. Si todavía no han partido las primeras salidas de esa fecha y se usa el inventario inicial, encuentra al menos tres vuelos distintos y puede elegir uno.
+- En el ambiente de demostración, cada par de ciudades del catálogo tiene vuelos en ambos sentidos. En diciembre de 2026, si todavía no han partido las primeras salidas de la fecha y se usa el inventario inicial, la búsqueda ofrece al menos tres vuelos distintos por sentido. Bogotá a Cali permite seleccionar un regreso de Cali a Bogotá y avanzar a Pasajeros.
 - La portada muestra el buscador y, debajo, destinos nacionales ilustrados y una campaña de ejemplo como Black Friday. La campaña se identifica como simulada. Si se incluyen noticias, muestran fuente y fecha. La búsqueda sigue disponible si falla una imagen.
 
 ### HU-04 Consultar la ocupación del vuelo
@@ -98,6 +103,8 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 **Prueba independiente.** Ingresar con una sesión administrativa y abrir un vuelo con cabina y totales conocidos. Desde otra sesión, bloquear, liberar y ocupar una plaza. Verificar que cambien la plaza exacta y los totales sin recargar.
 
 - La persona puede elegir un vuelo en el panel y ver sus tres totales. [Especificación del panel](dashboard-hu-04.md)
+- El selector del panel admite escritura y muestra sugerencias por número de vuelo, ruta y fecha. Cada opción separa el número de la fecha para distinguir las salidas de distintos días. Se puede elegir por teclado o puntero.
+- Los filtros de fecha, ciudad de origen y ciudad de destino se pueden combinar para acotar las sugerencias. El panel mantiene abierto el vuelo actual hasta que se selecciona otro.
 - El panel permite elegir y consultar vuelos cuya fecha y hora de salida aún no hayan pasado. Si se intenta abrir un vuelo que ya salió, solicita elegir otro.
 - Al bloquear un asiento, disminuye en uno el total de disponibles y aumenta en uno el de bloqueados.
 - Al liberarse un asiento por vencimiento o inactividad, disminuye en uno el total de bloqueados y aumenta en uno el de disponibles.
@@ -105,8 +112,14 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 - Las tres actualizaciones se reflejan en la vista abierta sin recargar la página.
 
 - Una visita anónima, una sesión de comprador o una sesión administrativa vencida no accede al panel, su detalle ni sus datos en tiempo real. Con credenciales válidas se puede ingresar, elegir un vuelo y cerrar sesión. La protección también aplica a enlaces directos.
+- El encabezado presenta el acceso administrativo como **Iniciar sesión** a una visita anónima y **Cerrar sesión** a una sesión administrativa vigente. Ambas acciones usan el botón rojo redondeado de DaviAir. El cierre de sesión se ofrece desde un solo control en el encabezado.
 - La cabina presenta filas, columnas, pasillos, códigos de plaza y una leyenda de disponibilidad. La vista es de solo lectura, los totales coinciden con el mapa y ambos se obtienen del mismo estado del vuelo. El panel no muestra datos de pasajeros ni de pago.
 - Si se pierde la conexión, el panel señala que muestra el último estado recibido. Al reconectar recupera el mapa y los totales vigentes. Si cambia el vuelo, las respuestas y los eventos del anterior no alteran la nueva vista.
+
+### Etiquetas y acciones de los formularios
+
+- Los campos de búsqueda, pasajeros, pago e ingreso administrativo, y el selector de vuelo del panel, muestran un icono alusivo junto a su etiqueta visible. Los botones de acción combinan icono y texto. Los iconos complementan las etiquetas y se mantienen fuera del nombre accesible del control.
+- La pestaña del navegador muestra el símbolo de avión de DaviAir. Los resultados nacionales de ida y regreso presentan una cabecera ilustrada con ciudades, fecha y pasajeros. Las opciones separan la salida, la llegada, la duración, el número de vuelo y la tarifa para facilitar la comparación.
 
 ### Casos límite
 
@@ -138,7 +151,7 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 
 - **FR-013 · HU-01.** Consultar el catálogo colombiano por ciudad, nombre o código de aeropuerto, con sugerencias y selección por teclado o pantalla táctil. El destino usa las rutas habilitadas del origen elegido. La vista identifica búsquedas sin opciones, selecciones inválidas y rutas sin salidas en la fecha solicitada.
 - **FR-014 · HU-01.** Elegir viaje de solo ida o ida y regreso y el número de pasajeros. Confirmar una salida por tramo requerido y presentar regreso inverso cuya salida sea posterior a la llegada de la ida. Cada opción muestra salida, llegada, duración, tarifa en COP y estado y permite elegir un vuelo elegible para la cantidad de pasajeros.
-- **FR-015 · HU-01.** Cargar aeropuertos y rutas con procedencia pública verificable, período, licencia y regla de selección. Identificar la oferta simulada y conservar identidades de vuelos, historial e inventario al repetir la carga. Incluir Bogotá–Rionegro, Rionegro–Bogotá, Bogotá–Cartagena, Cartagena–Bogotá, Bogotá–Cali y Rionegro–Cartagena como trayectos de referencia.
+- **FR-015 · HU-01.** Cargar aeropuertos y rutas con procedencia pública verificable, período, licencia y regla de selección. Identificar la oferta simulada y conservar identidades de vuelos, historial e inventario al repetir la carga. Cubrir ambos sentidos para los pares Bogotá y Rionegro, Bogotá y Cartagena, Bogotá y Cali, y Rionegro y Cartagena.
 - **FR-016 · HU-01.** Mantener el buscador visible antes que el contenido editorial. Mostrar destinos nacionales con imágenes y una campaña marcada como demostración. Si hay noticias, mostrar su fuente y fecha. Un recurso visual ausente no bloquea el buscador.
 - **FR-017 · HU-03.** Solicitar y validar por pasajero nombre, apellidos, cédula, correo y teléfono de demostración antes de los asientos. Conservar el avance compatible del itinerario y asociar los datos con los boletos confirmados. Mantenerlos fuera de la vista pública, de otras sesiones y del panel.
 - **FR-018 · HU-02.** Mostrar la estructura y las plazas del vuelo de cada tramo con códigos y leyenda. Elegir una plaza por pasajero y tramo, comprobar que las elecciones son distintas dentro de cada vuelo y señalar cambios de disponibilidad en vivo.
@@ -174,7 +187,7 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 - **SC-007 · HU-02, HU-03.** En un viaje de dos pasajeros de ida y regreso se eligen cuatro plazas distintas por su par vuelo y asiento. Un conflicto parcial en cualquiera deja cero bloqueos nuevos. Cuando todas son elegibles se obtiene una sola confirmación con las cuatro asignaciones, dos boletos y cero cobros o notificaciones externas. Repetir la confirmación no aumenta esos conteos.
 - **SC-008 · HU-04.** Un administrador observa tres transiciones consecutivas de una plaza y, para cada una, el estado de la celda y los tres totales coinciden. El panel recupera una transición que ocurrió durante una desconexión. Las visitas anónimas, compradoras o con sesión revocada reciben cero datos o eventos administrativos.
 - **SC-009 · HU-01.** El buscador sigue utilizable en escritorio y teléfono, con al menos dos destinos ilustrados y una campaña identificada como demostración. En solo ida e ida y regreso, los controles se redistribuyen según el ancho disponible, sin superponerse ni provocar desplazamiento horizontal de la página. Si una imagen no carga, se puede completar la búsqueda.
-- **SC-010 · HU-01.** Con el ambiente de demostración recién cargado y el reloj anterior a la primera salida del mes, las 186 combinaciones de trayecto y fecha de diciembre muestran al menos tres salidas a distintas horas para dos pasajeros. Se puede elegir una salida el 31 de diciembre en el navegador. Al avanzar el reloj dentro de ese mismo día, las salidas que ya pasaron dejan de estar disponibles. Una segunda carga del mes aporta cero duplicados y conserva los estados, las plazas y las reservas previas.
+- **SC-010 · HU-01.** Con el ambiente de demostración recién cargado y el reloj anterior a la primera salida del mes, las 248 combinaciones de trayecto y fecha de diciembre muestran al menos tres salidas a distintas horas para dos pasajeros. En el navegador se puede elegir una salida el 31 de diciembre y completar la selección de ida y regreso para Bogotá y Cali. Al avanzar el reloj dentro del 31, las salidas que ya pasaron dejan de estar disponibles. Una segunda carga del mes aporta cero duplicados y conserva los estados, las plazas y las reservas previas.
 
 ## Assumptions
 
