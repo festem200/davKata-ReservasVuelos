@@ -75,11 +75,11 @@ La HU-02 del enunciado asocia el bloqueo al clic en el mapa. Para la sustentaci�
 
 En la demo, abrir el mismo vuelo en dos sesiones. Seleccionar el asiento en una sesión, mostrar que sigue disponible en la otra, iniciar el pago y observar cómo ambas lo ven bloqueado. Dejar vencer el bloqueo y mostrar que ambas vuelven a verlo disponible.
 
-## Decisiones técnicas pendientes
+## Decisiones técnicas del plan
 
-| Decisión | Aspecto que se debe justificar |
+| Decisión | Diseño |
 | --- | --- |
-| Modelo de datos y titularidad | Identificadores, restricciones y mecanismo para reconocer la sesión titular al recargar o abrir otra pestaña. [Regla funcional](specs/reservas-vuelos/spec.md#hu-03-confirmar-una-reserva) |
-| Contratos HTTP y SSE | Rutas, formatos, errores y sincronización del mapa al conectar o reconectar. |
-| Orden y transiciones | Cómo se registra y comprueba el orden de llegada y cómo se coordina la verificación de la confirmación con el vencimiento. El bloqueo debe seguir vigente al verificarse la confirmación. |
-| Liberación por inactividad | Cómo se registra la edición de un campo del formulario para reiniciar el plazo de tres minutos del bloqueo vigente. [Regla funcional](specs/reservas-vuelos/spec.md#hu-02-seleccionar-y-bloquear-un-asiento) |
+| Modelo de datos y titularidad | Claves por asiento del vuelo y cookie de la sesión titular. [Modelo de datos](specs/reservas-vuelos/data-model.md) |
+| Contratos HTTP y SSE | Lecturas y operaciones por HTTP. Tras reconectar SSE, la vista recupera el estado vigente. [Contrato HTTP y SSE](specs/reservas-vuelos/contracts/http-sse.md) |
+| Orden y transiciones | Cola FIFO por asiento y bloqueo de fila en PostgreSQL para verificar y registrar la transición. El bloqueo debe seguir vigente al verificarse la confirmación. [Investigación técnica](specs/reservas-vuelos/research.md#2-orden-de-llegada-e-integridad) |
+| Liberación por inactividad | La vista notifica la edición de un campo sin enviar su valor. El servidor mantiene los dos plazos del bloqueo. [Vencimientos](specs/reservas-vuelos/data-model.md#fechas-y-vigencia) |

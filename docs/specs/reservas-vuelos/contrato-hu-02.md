@@ -10,7 +10,7 @@ Elegir el asiento en React solo cambia la selección de esa sesión. El backend 
 
 ## Inicio de pago y conflicto
 
-El cliente envía `POST /api/vuelos/{vueloId}/asientos/{asientoId}/bloqueos` al pulsar **Iniciar pago**. La sesión que obtiene el bloqueo es su titular y puede continuar tras recargar o desde otra pestaña de la misma sesión. El contrato de pago deberá definir cómo identificar esa sesión y verificar la titularidad. [Regla de titularidad](spec.md#hu-03-confirmar-una-reserva)
+El cliente envía `POST /api/vuelos/{vueloId}/asientos/{asientoId}/bloqueos` al pulsar **Iniciar pago**. La sesión que obtiene el bloqueo es su titular y puede continuar tras recargar o desde otra pestaña de la misma sesión. La cookie de mismo origen y la lectura privada del bloqueo se detallan en el [contrato de pago](contracts/http-sse.md#bloqueo-continuación-y-confirmación).
 
 | Resultado | Respuesta esperada |
 | --- | --- |
@@ -27,4 +27,4 @@ Si la reserva sigue sin confirmar, se libera el bloqueo al llegar a 10 minutos d
 
 Si el servidor verifica una confirmación al cumplirse uno de esos plazos o después, el bloqueo ya venció y la operación se rechaza, aunque la solicitud se haya recibido antes. [Regla de confirmación](spec.md#hu-03-confirmar-una-reserva)
 
-Quedan pendientes el registro de ediciones y el mecanismo de verificación de la sesión titular en el contrato del flujo de pago, así como los detalles de sincronización al reconectar el canal. La prueba de prioridad usa dos sesiones de prueba y se puede llevar a verde con la lectura inicial, el inicio de pago y la persistencia del bloqueo.
+El plan define el aviso de edición sin valores del formulario y la recuperación del estado vigente al reconectar. La prueba de prioridad usa dos sesiones de prueba y se puede llevar a verde con la lectura inicial, el inicio de pago y la persistencia del bloqueo. [Contrato de pago](contracts/http-sse.md#bloqueo-continuación-y-confirmación) · [Reconexión](contracts/ui.md#sincronización-de-las-vistas)
