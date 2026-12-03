@@ -180,3 +180,7 @@ Preparamos los diagramas del monolito modular, el despliegue en AWS y el modelo 
 El diseño de AWS muestra HTTPS en el ALB, ECS y RDS en redes privadas, permisos OIDC, secretos y registros. Conserva una sola tarea en la demo. La evolución propuesta incorpora un punto común de orden por asiento, una tabla *outbox* transaccional y distribución a cada tarea para SSE. Quedan por definir la salida de red desde ECS, la adopción de WAF y los servicios de coordinación y distribución para varias tareas. [Seguridad en AWS](aws.md#seguridad-del-despliegue) · [Escalamiento](aws.md#evolución-con-varias-tareas)
 
 Exportamos los tres archivos con draw.io y revisamos visualmente sus PNG. Validamos las referencias de las celdas en XML, las imágenes y los enlaces locales de los documentos de diseño. El incremento queda listo para revisar antes de implementar.
+
+## 2 de diciembre de 2026 | Preparación de la implementación
+
+Las dos variantes de HU-02.3 fallaron en la lectura del mapa con `501`, como exige la fase roja de T001. Fijamos las dependencias de Express, PostgreSQL, React, TypeScript y Vite, añadimos la configuración ESM y comprobamos `npm run typecheck` y la detección de las nueve pruebas de Chromium. T001 y T002 quedan verificadas. El siguiente incremento conecta la persistencia, la sesión y el adaptador de pruebas. [Tareas](specs/reservas-vuelos/tasks.md)
