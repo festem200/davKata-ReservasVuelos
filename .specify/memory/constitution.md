@@ -98,6 +98,25 @@ como el mensaje visible y la ausencia de detalles internos en las respuestas.
 [Contrato de HU-02](../../docs/specs/reservas-vuelos/contrato-hu-02.md#inicio-de-pago-y-conflicto) ·
 [Semántica HTTP, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
 
+### VII. Mantener un catálogo nacional y una búsqueda comprensible
+
+La kata ofrece vuelos cuyo origen y destino están en Colombia. La reserva conserva el pago
+ficticio con tarjeta. La reserva con millas queda fuera del alcance.
+
+- La búsqueda debe ofrecer opciones que correspondan a aeropuertos y rutas habilitados en el
+  catálogo del servidor. Cada opción identifica la ciudad, el aeropuerto y su código IATA cuando
+  exista. La interfaz distingue aeropuertos que sirven a una misma ciudad. Los campos tienen
+  etiquetas visibles, admiten navegación por teclado y usan los iconos como apoyo visual.
+- Cuando existan datos públicos adecuados, el catálogo de la demo debe usarlos para seleccionar
+  aeropuertos y trayectos nacionales. La carga registra la fuente, la fecha de corte, la licencia
+  y el criterio de selección, y se puede repetir sin duplicar registros. Los horarios, tarifas y
+  cupos generados deben quedar identificados como simulados. Así, los trayectos históricos sirven
+  de referencia y la persona puede reconocer qué oferta corresponde a la demostración.
+  [Tráfico origen-destino de Aerocivil](https://www.datos.gov.co/d/gb6w-ynu4)
+- El contenido editorial de la portada debe dejar accesible la búsqueda. Las noticias deben
+  indicar su fuente y fecha. Las campañas y promociones simuladas deben identificarse como
+  contenido de demostración.
+
 ## Restricciones de la kata
 
 - Los contratos deben definir la titularidad del bloqueo, el umbral y las acciones de inactividad,
@@ -154,4 +173,4 @@ como el mensaje visible y la ausencia de detalles internos en las respuestas.
   redefinir una regla de forma incompatible, la menor al incorporar o ampliar una regla, y la de
   parche al aclarar la redacción sin cambiar su alcance.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 1.2.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02

@@ -230,3 +230,11 @@ Cotejamos el checklist del enunciado con el arranque, el recorrido en dos sesion
 Ampliamos la carga de vuelos ficticios de Bogotá a Medellín para ofrecer diariamente salidas a las 08:30, 12:00 y 17:15, hora de Bogotá. El comando acepta un mes explícito y usa el mes actual de Bogotá si se ejecuta sin argumentos. Se conservó la opción de Cartagena del día siguiente.
 
 La prueba primero reprodujo que el cargador anterior cubría un solo día. En verde verificamos 93 salidas para los 31 días de diciembre, nueve asientos por vuelo y conservación de estados y reservas tras volver a cargar el mes. Cargamos la base local y verificamos en Chromium las tres salidas del 15 y el 31 de diciembre y el acceso al mapa. Pasaron 32 pruebas de Node, 15 de Chromium y la comprobación de tipos. [Guía de inicio](specs/reservas-vuelos/quickstart.md) · [Seguimiento](https://github.com/festem200/davKata-ReservasVuelos/issues/107)
+
+## 2 de diciembre de 2026 | Alcance nacional y datos de la demo
+
+Actualizamos con `$speckit-constitution` la constitución a 1.2.0. El principio VII limita las reservas a vuelos dentro de Colombia y deja las millas fuera del flujo. Establece que las opciones de búsqueda identifiquen aeropuertos y rutas del catálogo, que los iconos acompañen etiquetas visibles y que las promociones simuladas se identifiquen como tales. [Constitución](../.specify/memory/constitution.md#vii-mantener-un-catálogo-nacional-y-una-búsqueda-comprensible)
+
+Verificamos que la fuente histórica de Aerocivil incluye códigos, nombres y ciudades de los aeropuertos, y registra trayectos nacionales desde Bogotá hacia Rionegro (MDE), Cali, Cartagena, Barranquilla y Santa Marta. Sus metadatos indican la licencia CC BY-SA 4.0. El catálogo puede tomar esas referencias y documentar su procedencia. Los horarios, tarifas y cupos de la kata se identificarán como simulados. [Tráfico origen-destino](https://www.datos.gov.co/d/gb6w-ynu4)
+
+La revisión comprobó la versión, los seis principios anteriores, la fecha de ratificación y la estructura de la constitución. Quedan para la especificación los selectores de origen y destino, los criterios de carga del catálogo y de los vuelos, y el contenido editorial con imágenes de destinos y promociones de ejemplo.
