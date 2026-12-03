@@ -7,6 +7,19 @@ test('el panel exige ingreso y refleja en vivo el asiento exacto del vuelo selec
   try {
     await page.goto(entorno.url + '/admin/vuelos/DEMO-BM-01/ocupacion');
     await expect(page).toHaveURL(/\/admin\/ingreso/);
+    await expect(page).toHaveTitle(/DaviAir/);
+    await expect(page.getByRole('banner').getByRole('link', { name: 'DaviAir', exact: true })).toBeVisible();
+    const tituloIngreso = page.getByRole('heading', { name: 'Ingreso administrativo' });
+    const ilustracion = page.getByRole('heading', { name: 'Operación de vuelos en vivo' });
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [panel, lateral] = await Promise.all([tituloIngreso.boundingBox(), ilustracion.boundingBox()]);
+      expect(panel).not.toBeNull();
+      expect(lateral).not.toBeNull();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      if (width <= 375) expect(panel.y).toBeLessThan(lateral.y);
+      if (width >= 1024) expect(lateral.x).toBeLessThan(panel.x);
+    }
     await page.getByLabel('Usuario').fill('operador-demo');
     await page.getByLabel('Contraseña').fill('solo-para-pruebas-kata');
     await page.getByRole('button', { name: 'Ingresar' }).click();

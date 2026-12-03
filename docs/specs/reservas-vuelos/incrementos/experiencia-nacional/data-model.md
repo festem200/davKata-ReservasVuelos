@@ -9,7 +9,7 @@ El diseño añade relaciones sin reasignar las claves de aeropuerto, vuelo, asie
 | --- | --- | --- |
 | Aeropuerto | `codigo`, `nombre`, `ciudadServida`, `municipio`, `pais`, `zonaHoraria` | El código identifica un aeropuerto concreto. País CO para el catálogo. El municipio puede diferir de la ciudad que sirve. Los códigos vigentes conservan su identidad. |
 | RutaNacional | `origen`, `destino`, `fuente` | Par dirigido único de aeropuertos nacionales distintos. La referencia incluye conjunto, licencia, fecha de consulta y criterio. Un par habilitado no implica que haya vuelos todos los días. |
-| ConfiguracionCabina | `id`, `filas`, `columnas`, `pasillos` | Versión inmutable una vez asignada. Filas numéricas ordenadas y columnas distinguibles. Los pasillos son posiciones vacías. |
+| ConfiguracionCabina | `id`, `modelo` opcional, `filas`, `columnas`, `pasillos` | Versión inmutable una vez asignada. Filas numéricas ordenadas y columnas distinguibles. Los pasillos son posiciones vacías. |
 | Vuelo | `configuracionCabinaId` y atributos vigentes | Puede conservar un inventario previo sin configuración asignada. Para ese caso la vista solo dibuja plazas que existen. |
 | AsientoVuelo | `vueloId`, `asientoId`, `fila`, `columna` | Mantiene la clave por vuelo y plaza. Las posiciones visibles corresponden a filas de inventario de ese vuelo. Las etiquetas de pasajero nunca forman parte del asiento compartido. |
 | Itinerario | `id`, `sesionTitularId`, `tipo`, `idaId`, `regresoId`, `cantidadPasajeros`, `estado` | Solo ida exige un tramo. Ida y regreso exige dos vuelos distintos con ruta inversa y regreso posterior a la llegada. Cantidad entera positiva y cubierta por ambos inventarios. El borrador pertenece a una sesión compradora. |
@@ -39,7 +39,9 @@ El diseño añade relaciones sin reasignar las claves de aeropuerto, vuelo, asie
 
 Crear datos nuevos por migraciones aditivas. El cargador de demo actualiza metadatos faltantes y
 usa claves estables por período, vuelo y asiento. Conserva configuraciones asignadas e inventario
-de vuelos existentes y evita agregar plazas que no los integraban.
+de vuelos ajenos al calendario administrado. Al actualizar ese calendario a `A320-180`, añade
+los códigos de plaza faltantes de la nueva configuración y conserva las claves, bloqueos y reservas
+de las plazas ya presentes. Otra carga de la misma versión no agrega plazas.
 
 El borrador es privado y temporal. Tras el vencimiento o descarte se eliminan sus datos temporales
 de pasajeros cuando no hay confirmación. La confirmación conserva solo los datos del viajero

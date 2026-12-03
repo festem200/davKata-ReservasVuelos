@@ -23,6 +23,9 @@
 - Las celdas accesibles informan código, estado y, solo en la vista de compra, su selección
   provisional. Bloqueado u ocupado no se ofrece para elegir. El mapa de cabina es un componente
   reutilizable de consulta o selección. Los pasillos no son celdas elegibles.
+- La cabina de la demo indica **Airbus A320**, **180 asientos** y **30 filas**. El mapa permite
+  recorrer las plazas dentro del fuselaje y saltar con **Ir a la fila**, con las letras visibles
+  al desplazarse.
 - La interfaz muestra mensajes de carga, vacío, error y datos atrasados sin confundirlos con
   disponibilidad cero. Se puede navegar en teléfono sin desplazamiento horizontal de la página.
 - Mantener los selectores observables de la compra anterior mientras exista el flujo individual.
@@ -33,6 +36,9 @@
 - `/admin/ingreso` recibe credenciales de una cuenta habilitada y muestra un error genérico ante
   credenciales inválidas. `/admin/ocupacion` lista vuelos elegibles y
   `/admin/vuelos/:vueloId/ocupacion` muestra la cabina y sus totales.
+- DaviAir usa un símbolo propio de avión y una paleta roja para las acciones principales.
+  El ingreso administrativo presenta la ilustración a la izquierda y el formulario a la derecha
+  en escritorio. En móvil, el formulario aparece primero y los campos conservan sus etiquetas visibles.
 - Los enlaces públicos antiguos del panel llevan al ingreso o al equivalente administrativo
   después de autorizar. La selección y el mapa de compra siguen públicos.
 - La vista distingue carga, error, pérdida de conexión y pérdida de autorización. Si vence la

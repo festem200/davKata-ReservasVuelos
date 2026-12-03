@@ -14,7 +14,8 @@ Esta prueba verifica los datos y las precondiciones. La carga en el adaptador, l
 las pruebas sobre la aplicación se ejecutan durante las [tareas](tasks.md).
 
 Para la demostración de diciembre, ejecutar `npm run demo:seed -- 2026-12` en una base
-exclusiva de demo. La carga inicial genera 558 salidas. Validar del 1 al 31 con un reloj de prueba anterior a las
+exclusiva de demo. La carga inicial genera 558 salidas con la configuración Airbus A320 de
+180 plazas. Validar del 1 al 31 con un reloj de prueba anterior a las
 salidas. Usar una fecha futura respecto al día de la sustentación cuando se ensaye con el
 reloj normal. El caso sin salidas de la tabla usa el fixture de ocho vuelos en un entorno aislado.
 
@@ -41,7 +42,8 @@ SPECIFY_FEATURE_DIRECTORY=docs/specs/reservas-vuelos/incrementos/experiencia-nac
 | Vigencia y reintento | Con reloj inyectado, cruzar 3 minutos sin edición o 10 desde la concesión. Reabrir otra pestaña y repetir una confirmación válida. | Los plazos originales se conservan. El conjunto vencido no produce reservas. Reintentar un éxito devuelve la misma confirmación y no duplica boletos. |
 | Panel protegido y mapa en vivo | Abrir enlace directo con y sin sesión administrativa. Desde otro contexto, bloquear, liberar y ocupar 12A. Después desconectar, realizar otra transición, reconectar y cambiar a DEMO-MB-01. | La sesión de compra no ve datos administrativos. El mapa señala la plaza exacta, los totales coinciden y al reconectar se recupera el estado vigente. No se mezclan las dos cabinas. |
 | Cierre de sesión y datos privados | Con SSE administrativo abierto, cerrar sesión y probar el enlace y el canal. Revisar cuerpos y eventos públicos. | El canal termina y las lecturas se bloquean. Pasajeros, tarjetas y credenciales no forman parte de los datos públicos. |
-| Recarga de demo y compatibilidad | Cargar el mismo período dos veces sobre un esquema con un vuelo y reserva anteriores. | Permanecen los identificadores, los estados y las reservas previos. Los vuelos cargados no se duplican ni suman plazas al inventario previo. |
+| Recarga de demo y compatibilidad | Cargar el mismo período dos veces sobre un esquema con un vuelo, una reserva y un bloqueo anteriores. | El vuelo administrado por la demo muestra 180 plazas tras la ampliación. Los identificadores, estados, reservas y bloqueos permanecen. La segunda carga conserva el número de vuelos y de plazas. |
+| Airbus A320 en el navegador | Buscar un vuelo de la demo, abrir su cabina y usar **Ir a la fila** para seleccionar 30F. | El mapa muestra el modelo, 30 filas, 180 plazas y pasillo central. La fila final queda a la vista y el resumen cambia a 30F. |
 
 ## Pruebas de la aplicación
 

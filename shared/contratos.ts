@@ -54,6 +54,7 @@ export type ConfirmacionViaje = {
 export type PlazaCabina = Asiento & { fila: number | null; columna: string | null };
 export type DatosCabina = {
   configuracionId: string | null;
+  modelo?: string | null;
   filas: number[];
   columnas: string[];
   pasillos: number[];
