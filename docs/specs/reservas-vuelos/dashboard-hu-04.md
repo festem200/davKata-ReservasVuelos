@@ -24,7 +24,7 @@ La referencia de DariExpress se limita a la organización del panel en navegaci�
 
 | Necesidad | Estado de la especificación |
 | --- | --- |
-| Listar los vuelos consultables | Pendiente definir si se reutiliza la búsqueda de HU-01 con filtros o si el panel requiere un listado propio. Acordar también si se muestra un resumen antes de elegir un vuelo. |
+| Listar los vuelos consultables | `GET /api/vuelos/consultables` lista los vuelos elegibles para el panel. Al elegir uno se muestra su resumen de ocupación. [Contrato HTTP](contracts/http-sse.md#lecturas-y-búsqueda) |
 | Leer los tres totales del vuelo activo | `GET /api/vuelos/:vueloId/ocupacion` devuelve `disponibles`, `bloqueados` y `ocupados` según los ejemplos y pruebas actuales. |
 | Detectar un cambio en el vuelo activo | `GET /api/vuelos/:vueloId/eventos` entrega `asiento.actualizado` con `vueloId`, `asientoId` y `estado`. La propuesta es usar el evento como aviso para volver a consultar los totales del servidor. Así, recibir el mismo evento dos veces no modifica dos veces los conteos. |
 

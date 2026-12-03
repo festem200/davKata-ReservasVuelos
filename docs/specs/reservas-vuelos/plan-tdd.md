@@ -25,7 +25,7 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 
 - **Dominio y frontend.** Las pruebas unitarias esperan `puedeLiberarPorVencimiento` en `backend/src/reservas/vencimiento.ts` y `reducirMapa` en `frontend/src/reservas/estado-mapa.ts`. Son puntos de entrada iniciales de prueba; sus acciones y resultados quedan descritos en las aserciones.
 - **API y navegador.** El punto de conexión será `crearEntornoDePruebas` en `backend/test/adaptador.ts`. Recibe el conjunto de datos de prueba, un reloj controlable y el observador de recepción para la prueba de prioridad. Debe levantar la API en un puerto efímero, preparar PostgreSQL de pruebas, proporcionar las credenciales de cada sesión y cerrar los recursos al finalizar. El [contrato inicial del entorno](test-entorno.md) describe sus métodos.
-- **Interfaz.** Los casos de Chromium usan las pantallas de búsqueda, mapa y ocupación, con etiquetas accesibles y selectores estables. Las rutas, los campos HTTP/SSE y los selectores elegidos son el contrato inicial de las pruebas, basado en los [ejemplos de integración](../../ejemplos-integracion.md). El mecanismo de titularidad y el registro de las ediciones del formulario siguen pendientes en el contrato de HU-02.
+- **Interfaz.** Los casos de Chromium usan las pantallas de búsqueda, mapa y ocupación, con etiquetas accesibles y selectores estables. Los contratos de fase 1 conservan esas rutas, campos y selectores, y definen la titularidad y el registro de las ediciones del formulario. [HTTP y SSE](contracts/http-sse.md) · [Vistas](contracts/ui.md)
 
 ## Casos de prueba por historia
 
