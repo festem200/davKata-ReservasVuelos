@@ -13,3 +13,17 @@ La aplicación conserva un único origen HTTPS para interfaz, API y SSE. Una sol
 El workflow de producción comprueba que el commit sea un merge de `laboratory` a `main`, ejecuta las pruebas y usa OIDC. El despliegue está bloqueado hasta configurar el secreto Kubernetes `reservas-app` y fijar `PRODUCTION_DEPLOY_ENABLED=true` en el ambiente `main`. No activar el interruptor hasta verificar la conexión cifrada a PostgreSQL, el secreto y el procedimiento de prueba. El certificado y el balanceador pueden tardar en aprovisionarse; un fallo de HTTPS no significa que el despliegue haya terminado correctamente.
 
 Para incorporar cambios del calendario simulado, configura temporalmente `DEMO_CALENDAR_MONTH` en el ambiente de GitHub `main` con un mes `AAAA-MM`. Después del rollout, el workflow ejecuta la carga idempotente desde el contenedor de la versión promovida, usando la conexión de la app a PostgreSQL. Comprueba los vuelos por HTTPS y retira la variable después de verificar la carga. Para diciembre de 2026, una consulta Cali a Bogotá para el día 17 debe mostrar tres salidas antes del primer horario.
+
+## Identidad de la publicación y promoción de imágenes
+
+`integration` registra una versión `-alpha.N` tras pasar la suite. `laboratory` registra una
+`-rc.N` después de validar y exportar la imagen OCI. La etiqueta de cada publicación referencia
+su commit y su ejecución de pruebas. La versión estable se elige desde la base de `package.json`
+y debe superar cualquier etiqueta estable previa. Al preparar una nueva base, actualizar también
+el archivo de bloqueo de npm. Un reintento del mismo commit reutiliza su versión.
+
+El workflow de laboratorio conserva el archivo OCI y su digest como artefacto de la ejecución.
+Producción identifica el commit fuente de la promoción, verifica que su árbol coincide con el
+de `main` y descarga el candidato de una ejecución exitosa de laboratory. Lo importa al registro
+sin cambiar el digest y despliega con una referencia `@sha256:`. La etiqueta estable registra
+la evidencia de la candidatura, las pruebas y el digest tras la verificación del despliegue.

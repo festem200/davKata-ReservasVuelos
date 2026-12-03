@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { confirmarPago, consulta, obtenerBloqueo } from '../../test/support/api.mjs';
+import { confirmarPago, consulta, iniciarPago, obtenerBloqueo } from '../../test/support/api.mjs';
 import { crearEscenario, diezMinutos, fechaInicial } from '../../test/support/entorno.mjs';
 
 function leer(escenario, bloqueoId, sesion) {
@@ -37,39 +37,65 @@ test('para un vuelo que salió, rechaza continuar y confirmar con el bloqueo vig
   assert.deepEqual(await escenario.leerReservasConfirmadas('V001', '12A'), []);
 });
 
-test('la confirmación verifica el vencimiento tras adquirir la fila', async (t) => {
-  const escenario = await crearEscenario();
-  t.after(() => escenario.cerrar());
-  const bloqueoId = await obtenerBloqueo(escenario, 'A');
-  escenario.avanzar(diezMinutos - 1);
-  await escenario.conClienteDePruebas(async (cliente) => {
-    await cliente.query('BEGIN');
-    await cliente.query("SELECT 1 FROM asientos WHERE vuelo_id='V001' AND asiento_id='12A' FOR UPDATE");
-    const espera = confirmarPago(escenario, 'A', bloqueoId);
-    let esperaTerminada = false;
-    void espera.finally(() => { esperaTerminada = true; }).catch(() => {});
-    try {
-      const limite = Date.now() + 3_000;
-      while (!esperaTerminada && Date.now() < limite) {
-        await cliente.query('SELECT pg_stat_clear_snapshot()');
-        const { rows } = await cliente.query(`SELECT EXISTS(
-          SELECT 1 FROM pg_stat_activity WHERE pg_backend_pid() = ANY(pg_blocking_pids(pid))
-        ) AS esperando`);
-        if (rows[0].esperando) break;
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
-      assert.equal(esperaTerminada, false, 'La confirmación debe esperar a que se libere la fila.');
-      assert.ok(Date.now() < limite, 'La confirmación debe adquirir la fila antes de verificar.');
-      escenario.avanzar(1);
-    } finally {
-      await cliente.query('ROLLBACK');
+for (const estado of ['cancelado', 'agotado']) {
+  test('el pago individual rechaza un vuelo ' + estado, async (t) => {
+    const escenario = await crearEscenario();
+    t.after(() => escenario.cerrar());
+    const bloqueoId = await obtenerBloqueo(escenario, 'A');
+    await escenario.cambiarEstadoVuelo('V001', estado);
+    const respuestas = await Promise.all([
+      iniciarPago(escenario, 'B', '12B'),
+      leer(escenario, bloqueoId, 'A'),
+      confirmarPago(escenario, 'A', bloqueoId),
+    ]);
+    for (const respuesta of respuestas) {
+      assert.equal(respuesta.estado, 409);
+      assert.equal(respuesta.cuerpo.codigo, 'VUELO_NO_ELEGIBLE');
     }
-    const respuesta = await espera;
-    assert.equal(respuesta.estado, 409);
-    assert.equal(respuesta.cuerpo.codigo, 'BLOQUEO_NO_VIGENTE');
+    assert.deepEqual(await escenario.leerReservasConfirmadas('V001', '12A'), []);
   });
-  assert.deepEqual(await escenario.leerReservasConfirmadas('V001', '12A'), []);
-});
+}
+
+for (const [limiteDelVuelo, duracion] of [
+  ['el límite absoluto', null], ['la inactividad', 180_000], ['la salida', null],
+]) {
+  test('la confirmación verifica ' + limiteDelVuelo + ' tras adquirir la fila', async (t) => {
+    const escenario = await crearEscenario({ inactividadMaximaMs: duracion });
+    t.after(() => escenario.cerrar());
+    if (limiteDelVuelo === 'la salida') {
+      escenario.avanzar(Date.parse(escenario.datos.vuelos[0].salida) - fechaInicial);
+    }
+    const bloqueoId = await obtenerBloqueo(escenario, 'A');
+    if (limiteDelVuelo !== 'la salida') escenario.avanzar((duracion ?? diezMinutos) - 1);
+    await escenario.conClienteDePruebas(async (cliente) => {
+      await cliente.query('BEGIN');
+      await cliente.query("SELECT 1 FROM asientos WHERE vuelo_id='V001' AND asiento_id='12A' FOR UPDATE");
+      const espera = confirmarPago(escenario, 'A', bloqueoId);
+      let esperaTerminada = false;
+      void espera.finally(() => { esperaTerminada = true; }).catch(() => {});
+      try {
+        const limite = Date.now() + 3_000;
+        while (!esperaTerminada && Date.now() < limite) {
+          await cliente.query('SELECT pg_stat_clear_snapshot()');
+          const { rows } = await cliente.query(`SELECT EXISTS(
+            SELECT 1 FROM pg_stat_activity WHERE pg_backend_pid() = ANY(pg_blocking_pids(pid))
+          ) AS esperando`);
+          if (rows[0].esperando) break;
+          await new Promise((resolve) => setTimeout(resolve, 10));
+        }
+        assert.equal(esperaTerminada, false, 'La confirmación debe esperar a que se libere la fila.');
+        assert.ok(Date.now() < limite, 'La confirmación debe adquirir la fila antes de verificar.');
+        escenario.avanzar(1);
+      } finally {
+        await cliente.query('ROLLBACK');
+      }
+      const respuesta = await espera;
+      assert.equal(respuesta.estado, 409);
+      assert.equal(respuesta.cuerpo.codigo, limiteDelVuelo === 'la salida' ? 'VUELO_YA_SALIO' : 'BLOQUEO_NO_VIGENTE');
+    });
+    assert.deepEqual(await escenario.leerReservasConfirmadas('V001', '12A'), []);
+  });
+}
 
 test('el contrato rechaza datos adicionales del formulario', async (t) => {
   const escenario = await crearEscenario();

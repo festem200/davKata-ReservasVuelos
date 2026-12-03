@@ -55,7 +55,7 @@ export function Mapa({ vueloId }: { vueloId: string }) {
         disabled={!mapa.seleccion || enviando || Boolean(lectura.error)}>
         <Icono nombre="tarjeta" />{enviando ? 'Bloqueando asiento…' : 'Iniciar pago'}
       </button>}
-    {aviso && <p role="alert">{aviso}</p>}
+    {(aviso || mapa.aviso) && <p role="alert">{aviso || mapa.aviso}</p>}
   </section>;
 
 }

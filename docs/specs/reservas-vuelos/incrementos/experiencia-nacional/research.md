@@ -7,6 +7,8 @@ Aerocivil, bajo CC BY-SA 4.0. El archivo de prueba registra la consulta, la atri
 Separar ubicación y ciudad servida, de modo que Medellín y Rionegro encuentren el mismo aeropuerto
 MDE cuando esté habilitado. El calendario sintetiza salidas, importes y cupos, sin dependencia en
 tiempo de ejecución del portal externo. Se descartó consultar horarios de aerolíneas para la demo.
+La consulta del campo `a_o = 2024`, agrupada por `origen` y `destino`, confirmó registros en los
+ocho trayectos habilitados. La carga conserva enero a diciembre de 2024 como período de referencia.
 [Tráfico comercial](https://www.datos.gov.co/d/gb6w-ynu4) · [Aeropuerto José María Córdova](https://www.ani.gov.co/sv/w/la-exposici%C3%B3n-fotogr%C3%A1fica-avances-de-la-infraestructura-lleg%C3%B3-al-aeropuerto-de-rionegro)
 
 ## Cabina y concurrencia

@@ -33,8 +33,7 @@ export function servicioExpiracionConjunto(pool: Pool, ahora: Reloj, publicar: P
         UPDATE bloqueos SET estado='liberado', finalizado_en=$2 WHERE conjunto_id=$1 AND estado='activo'
         RETURNING vuelo_id AS "vueloId", asiento_id AS "asientoId"
       `, [id, instante]);
-      await cliente.query("UPDATE itinerarios SET estado='vencido', actualizado_en=$2 WHERE id=$1", [grupo.itinerario_id, instante]);
-      await cliente.query('DELETE FROM pasajeros WHERE itinerario_id=$1', [grupo.itinerario_id]);
+      await cliente.query("UPDATE itinerarios SET estado='vencido' WHERE id=$1", [grupo.itinerario_id]);
       return rows;
     });
     for (const plaza of plazas) publicar({ ...plaza, estado: 'disponible' });
@@ -48,7 +47,20 @@ export function servicioExpiracionConjunto(pool: Pool, ahora: Reloj, publicar: P
       `, [new Date(instante)]);
       for (const grupo of rows) await liberar(grupo.id);
       const corte = new Date(instante - plazoBorradorMs);
-      await pool.query("DELETE FROM itinerarios WHERE estado='borrador' AND actualizado_en <= $1", [corte]);
+      await pool.query(`
+        WITH archivados AS (
+          UPDATE itinerarios i SET estado='vencido'
+          WHERE i.estado IN ('borrador','vencido') AND i.actualizado_en <= $1
+            AND EXISTS (SELECT 1 FROM conjuntos_bloqueo c WHERE c.itinerario_id=i.id)
+            AND (i.estado='borrador' OR EXISTS (SELECT 1 FROM pasajeros p WHERE p.itinerario_id=i.id))
+          RETURNING i.id
+        )
+        DELETE FROM pasajeros p USING archivados a WHERE p.itinerario_id=a.id
+      `, [corte]);
+      await pool.query(`
+        DELETE FROM itinerarios i WHERE i.estado='borrador' AND i.actualizado_en <= $1
+          AND NOT EXISTS (SELECT 1 FROM conjuntos_bloqueo c WHERE c.itinerario_id=i.id)
+      `, [corte]);
     },
   };
 }

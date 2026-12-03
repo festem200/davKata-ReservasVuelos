@@ -66,7 +66,7 @@ export function crearAplicacion({ pool, secreto, ahora = relojDelSistema, fronte
   montarAdmin(api, pool, ahora, administracion, canal);
   const pago = servicioDePago(pool, ahora, canal.publicarAsiento, expiraciones.reprogramar);
   montarReservas(api, sesion, iniciarPago, registrarActividad(pool, ahora, expiraciones.reprogramar), pago,
-    servicioItinerario(pool, ahora), servicioConjuntos({
+    servicioItinerario(pool, ahora, grupos.liberar), servicioConjuntos({
       pool, ahora, admitir, inactividadMaximaMs, liberarGrupo: grupos.liberar,
       publicar: canal.publicarAsiento, actualizarPlazos: expiraciones.reprogramar,
     }), servicioPagoViaje(pool, ahora, canal.publicarAsiento, expiraciones.reprogramar));

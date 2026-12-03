@@ -49,6 +49,13 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 
 Con el contenedor PostgreSQL anterior, crea una base independiente para la demo. La carga usa el mes actual de Bogotá por defecto y acepta un mes explícito en formato `AAAA-MM`.
 
+Para ensayar los cambios de estado de un vuelo, arranca con `DEMO_ESTADOS=1 npm start` usando
+la base local de demo. Abre una búsqueda en el navegador y escribe en la terminal del servidor
+`estado M101-20261218 retrasado`, `estado M101-20261218 cancelado` o
+`estado M101-20261218 agotado`. Usa un identificador y una fecha que todavía estén disponibles.
+El comando confirma la escritura en la terminal y la lista abierta se actualiza mediante SSE.
+El control requiere un host de loopback y opera desde la entrada estándar del proceso.
+
 La carga programa tres salidas diarias por sentido para los cuatro pares de ciudades de la
 demo. En diciembre de 2026 son 744 salidas simuladas. Bogotá a Medellín mantiene las **08:30**,
 **12:00** y **17:15**, hora de Bogotá. La cabina Airbus A320 tiene 180 plazas en 30 filas,

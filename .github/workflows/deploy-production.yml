@@ -8,60 +8,84 @@ on:
 permissions:
   contents: read
   pull-requests: read
+  actions: read
+
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: reservas-production
   cancel-in-progress: false
 
 jobs:
-  validar:
+  origen:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:18
-        env:
-          POSTGRES_USER: kata
-          POSTGRES_PASSWORD: kata-test
-          POSTGRES_DB: kata_reservas_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U kata -d kata_reservas_test"
-          --health-interval 10s --health-timeout 5s --health-retries 10
-    env:
-      TEST_DATABASE_URL: postgresql://kata:kata-test@127.0.0.1:5432/kata_reservas_test
+    outputs:
+      candidata: ${{ steps.promocion.outputs.candidata }}
     steps:
       - name: Comprobar promoción desde laboratory
+        id: promocion
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls" --paginate --jq \
-            '.[] | select(.merged_at != null and .base.ref == "main" and .head.ref == "laboratory" and .head.repo.full_name == env.GH_REPO and .merge_commit_sha == env.GITHUB_SHA) | .number' \
-            | grep -qE '^[0-9]+$'
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+          candidata=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls" --paginate --jq \
+            '.[] | select(.merged_at != null and .base.ref == "main" and .head.ref == "laboratory" and .head.repo.full_name == env.GH_REPO and .merge_commit_sha == env.GITHUB_SHA) | .head.sha')
+          [[ "$candidata" =~ ^[a-f0-9]{40}$ ]]
+          arbol=$(gh api "repos/$GH_REPO/git/commits/$candidata" --jq '.tree.sha')
+          test "$arbol" = "$(gh api "repos/$GH_REPO/git/commits/$GITHUB_SHA" --jq '.tree.sha')"
+          echo "candidata=$candidata" >> "$GITHUB_OUTPUT"
+
+  validar:
+    needs: origen
+    uses: ./.github/workflows/validar-aplicacion.yml
 
   desplegar:
-    needs: validar
+    needs: [origen, validar]
     runs-on: ubuntu-latest
     environment: main
     permissions:
-      contents: read
+      contents: write
+      actions: read
       id-token: write
     env:
-      IMAGE: southamerica-west1-docker.pkg.dev/kata-e1-reserva-vuelo/reservas-demo/app:${{ github.sha }}
+      IMAGE_REPO: southamerica-west1-docker.pkg.dev/kata-e1-reserva-vuelo/reservas-demo/app
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Asignar versión estable
+        run: |
+          version=$(node .github/scripts/version-publicacion.mjs main)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Descargar la imagen validada en laboratorio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATA: ${{ needs.origen.outputs.candidata }}
+        run: |
+          ejecucion=''
+          for intento in {1..18}; do
+            ejecucion=$(gh run list --workflow publicar-candidata.yml --branch laboratory --commit "$CANDIDATA" \
+              --event push --status success --limit 1 --json databaseId,attempt \
+              --jq '.[0] // empty | [.databaseId,.attempt] | @tsv')
+            if [[ -n "$ejecucion" ]]; then break; fi
+            sleep 10
+          done
+          [[ -n "$ejecucion" ]]
+          read -r id intento <<< "$ejecucion"
+          gh run download "$id" --name "candidata-$CANDIDATA-$intento" --dir candidata
+          digest=$(cat candidata/digest)
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          jq -e --arg commit "$CANDIDATA" --arg digest "$digest" \
+            '.commit == $commit and .digest == $digest' candidata/publicacion.json
+          echo "DIGEST=$digest" >> "$GITHUB_ENV"
+          echo "CANDIDATA_RUN=$id" >> "$GITHUB_ENV"
+          echo "IMAGE=$IMAGE_REPO@$digest" >> "$GITHUB_ENV"
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           project_id: ${{ vars.GCP_PROJECT_ID }}
@@ -79,11 +103,14 @@ jobs:
         run: |
           test "$DEPLOY_ENABLED" = true || { echo 'El despliegue aún no está habilitado para este ambiente.'; exit 1; }
           kubectl get secret reservas-app -n default -o json | jq -e '.data | has("DATABASE_URL") and has("SESSION_SECRET")' > /dev/null
-      - name: Construir y publicar imagen
+      - name: Importar la imagen sin cambiar el digest
         run: |
-          gcloud auth configure-docker southamerica-west1-docker.pkg.dev --quiet
-          docker build --platform linux/amd64 -t "$IMAGE" .
-          docker push "$IMAGE"
+          sudo apt-get update -qq
+          sudo apt-get install -y skopeo
+          test "$DIGEST" = "sha256:$(skopeo inspect --raw oci-archive:candidata/app.oci | sha256sum | cut -d ' ' -f 1)"
+          gcloud auth print-access-token | skopeo login --username oauth2accesstoken --password-stdin "${IMAGE_REPO%%/*}"
+          skopeo copy --preserve-digests oci-archive:candidata/app.oci "docker://$IMAGE_REPO:$VERSION"
+          test "$DIGEST" = "sha256:$(skopeo inspect --raw "docker://$IMAGE" | sha256sum | cut -d ' ' -f 1)"
       - name: Desplegar versión verificada
         run: |
           sed "s|southamerica-west1-docker.pkg.dev/kata-e1-reserva-vuelo/reservas-demo/app:pending|$IMAGE|" k8s/production/app.yaml | kubectl apply -f -
@@ -96,3 +123,7 @@ jobs:
         run: kubectl exec -n default deployment/reservas -c reservas -- node backend/src/demo.ts "$DEMO_CALENDAR_MONTH"
       - name: Verificar HTTPS
         run: curl --fail --silent --show-error --retry 30 --retry-delay 10 --retry-all-errors --max-time 10 https://136-81-86-56.sslip.io/ > /dev/null
+      - name: Registrar etiqueta estable y evidencia
+        run: |
+          bash .github/scripts/etiquetar-publicacion.sh "$VERSION" \
+            "main $GITHUB_SHA | Pruebas $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID | Laboratorio $CANDIDATA_RUN | Digest $DIGEST"

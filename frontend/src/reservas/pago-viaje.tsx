@@ -19,6 +19,7 @@ export function PagoViaje({ id }: { id: string }) {
   const [pago, fijarPago] = useState<ResumenViaje>();
   const [confirmacion, fijarConfirmacion] = useState<ConfirmacionViaje>();
   const [error, fijarError] = useState<string>();
+  const [codigoError, fijarCodigoError] = useState<string>();
   const [terminado, fijarTerminado] = useState(false);
   const [enviando, fijarEnviando] = useState(false);
   const operaciones = useRef(Promise.resolve());
@@ -33,7 +34,7 @@ export function PagoViaje({ id }: { id: string }) {
       if (borrador.estado === 'confirmado') fijarConfirmacion(await consultar(ruta + '/pago/confirmacion', opciones));
       else fijarPago(await consultar(ruta + '/pago', opciones));
     }
-    void leer().catch((problema: unknown) => { if (!cancelar.signal.aborted) fijarError(mensajeDeError(problema)); });
+    void leer().catch((problema: unknown) => { if (!cancelar.signal.aborted) avisar(problema); });
     void consultar<Aeropuerto[]>('/api/aeropuertos?alcance=todos', opciones).then((catalogo) => {
       if (!cancelar.signal.aborted) fijarAeropuertos(catalogo);
     }, () => {});
@@ -41,8 +42,20 @@ export function PagoViaje({ id }: { id: string }) {
   }, [ruta]);
   function avisar(problema: unknown) {
     fijarError(mensajeDeError(problema));
+    fijarCodigoError(problema instanceof ProblemaApi ? problema.datos.codigo : undefined);
     if (problema instanceof ProblemaApi && ['BLOQUEO_NO_VIGENTE', 'VUELO_YA_SALIO', 'VUELO_NO_ELEGIBLE'].includes(problema.datos.codigo ?? '')) {
       fijarTerminado(true);
+    }
+  }
+  async function reanudar() {
+    fijarEnviando(true);
+    try {
+      const nuevo = await consultar<Borrador>(ruta + '/reanudar', { method: 'POST' });
+      window.location.assign('/viaje/' + nuevo.id + '?paso=asientos');
+    } catch (problema) {
+      avisar(problema);
+    } finally {
+      fijarEnviando(false);
     }
   }
   function editar() {
@@ -111,6 +124,9 @@ export function PagoViaje({ id }: { id: string }) {
         </section>
       </div>
     </div>}
-    {error && <a className="enlace-accion" href="/"><Icono nombre="buscar" />Buscar otro vuelo</a>}
+    {codigoError === 'BLOQUEO_NO_VIGENTE' && <button type="button" className="principal" disabled={enviando} onClick={() => void reanudar()}>
+      <Icono nombre="asiento" />Volver a elegir asientos
+    </button>}
+    {error && codigoError !== 'BLOQUEO_NO_VIGENTE' && <a className="enlace-accion" href="/"><Icono nombre="buscar" />Buscar otro vuelo</a>}
   </section>;
 }
