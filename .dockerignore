@@ -1,0 +1,14 @@
+.git/
+.github/
+.agents/
+.specify/
+**/node_modules/
+**/dist/
+playwright-report/
+test-results/
+coverage/
+*.log*
+.env*
+.DS_Store
+Dockerfile*
+.dockerignore

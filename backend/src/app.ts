@@ -57,7 +57,7 @@ export function crearAplicacion({ pool, secreto, ahora = relojDelSistema, fronte
   api.use(() => { throw new ErrorPublico('RECURSO_NO_ENCONTRADO'); });
   if (frontend) {
     app.use('/assets', express.static(frontend + '/assets', { immutable: true, maxAge: '1y', fallthrough: false }));
-    app.get('/{*ruta}', sesion.establecer, (_req, res) => {
+    app.get(['/', '/ocupacion', '/vuelos/:vueloId', '/vuelos/:vueloId/ocupacion', '/pago/:bloqueoId'], sesion.establecer, (_req, res) => {
       res.sendFile('index.html', { root: frontend });
     });
   }

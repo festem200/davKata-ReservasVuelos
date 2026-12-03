@@ -11,8 +11,10 @@ export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura
   useEffect(() => {
     if (!lectura || !eventos) return;
     const ruta = lectura;
-    const conexion = new EventSource(eventos);
+    const canal = eventos;
     const controlador = new AbortController();
+    let conexion: EventSource | undefined;
+    let reintento: ReturnType<typeof setTimeout> | undefined;
     let consultando = false;
     let pendiente = false;
     let sinConexion = false;
@@ -41,22 +43,30 @@ export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura
       }
     }
 
-    conexion.onopen = () => {
-      sinConexion = false;
-      void leer();
-    };
-    conexion.onerror = () => {
-      sinConexion = true;
-      guardar((actual) => ({
-        lectura,
-        estado: { ...(actual?.lectura === lectura ? actual.estado : inicial), sinConexion },
-      }));
-      if (datos === null) void leer();
-    };
-    conexion.addEventListener(tipo, leer);
+    function conectar() {
+      const fuente = new EventSource(canal);
+      conexion = fuente;
+      fuente.onopen = () => {
+        sinConexion = false;
+        void leer();
+      };
+      fuente.onerror = () => {
+        sinConexion = true;
+        guardar((actual) => ({
+          lectura: ruta,
+          estado: { ...(actual?.lectura === ruta ? actual.estado : inicial), sinConexion },
+        }));
+        if (datos === null) void leer();
+        if (fuente.readyState === EventSource.CLOSED) reintento = setTimeout(conectar, 1_000);
+      };
+      fuente.addEventListener(tipo, leer);
+    }
+
+    conectar();
     actualizar.current = () => { void leer(); };
     return () => {
-      conexion.close();
+      clearTimeout(reintento);
+      conexion?.close();
       controlador.abort();
       actualizar.current = () => {};
     };
