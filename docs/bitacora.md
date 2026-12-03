@@ -290,6 +290,8 @@ Se preparó un bucket privado y versionado en Santiago para el estado remoto de 
 
 La configuración de bootstrap define federación OIDC restringida al repositorio y al ambiente `main`, sin llaves persistentes. Aún no se ha aplicado ni se han concedido permisos de despliegue a la cuenta. Terraform valida tanto la infraestructura como la identidad por separado. [Identidad](../infra/bootstrap/README.md)
 
+Se aplicaron la infraestructura y la identidad federada en GCP. GKE y Cloud SQL quedaron activos, con nodos y base de datos privados, y el acceso administrativo al clúster se verificó. Se prepararon permisos acotados para publicar y descargar imágenes y desplegar en Kubernetes; esos permisos requieren promoción y aplicación antes de usar Actions. [Seguimiento](https://github.com/festem200/davKata-ReservasVuelos/issues/149)
+
 ## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
 
 Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.
