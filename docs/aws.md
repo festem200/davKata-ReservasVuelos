@@ -19,14 +19,21 @@ La kata más reciente, `davKata-CoreEcommerce`, empaquetó el frontend compilado
 | AWS Secrets Manager y Amazon CloudWatch Logs | Proveerán a la tarea las credenciales de la base de datos y recibirán los registros del contenedor, respectivamente. [Secretos en ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html) · [Registros en CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) |
 | GitHub Actions con OIDC | Ejecutará las pruebas y podrá publicar o desplegar la imagen con un rol de AWS limitado al repositorio y al ambiente autorizado. [OIDC con AWS](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) |
 
-```mermaid
-flowchart LR
-  Browser["Navegador"] -->|"HTTPS y SSE"| ALB["Application Load Balancer"]
-  ALB --> App["ECS Fargate · Express y React compilado"]
-  App --> DB[("RDS para PostgreSQL · privado")]
-  Actions["GitHub Actions"] -->|"Publicación de imagen"| ECR["Amazon ECR"]
-  ECR -->|"Imagen del contenedor"| App
-```
+![Despliegue propuesto en AWS, con un ALB público, una tarea Fargate y RDS en redes privadas. La fila inferior muestra la evolución a varias tareas.](diagrams/diagrama-arquitectura-aws.png)
+
+[Fuente editable en draw.io](diagrams/diagrama-arquitectura-aws.drawio) · [Ver los tres diagramas](diagrams/README.md)
+
+## Seguridad del despliegue
+
+Los controles de red, identidad y registros del diagrama se complementan con los criterios de ciberseguridad de la aplicación y su evidencia esperada. [Criterios de ciberseguridad](seguridad.md#controles-y-evidencia)
+
+| Superficie | Control propuesto para la demo |
+| --- | --- |
+| Entrada pública | ALB con listener HTTPS en el puerto 443 y certificado ACM. El ALB usa subredes públicas en dos zonas de disponibilidad. El grupo de seguridad de la tarea acepta tráfico de aplicación y salud desde el del ALB. [Subredes del ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html) · [Grupos de seguridad del ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html) |
+| Aplicación y base de datos | Tarea Fargate sin IP pública. RDS con acceso público desactivado, grupo de subredes privadas en al menos dos zonas y entrada TCP 5432 desde el grupo de la tarea. La conexión de la API a PostgreSQL usará TLS con validación del certificado y del nombre del servidor. Queda por elegir cómo accede Fargate a ECR, Secrets Manager y CloudWatch Logs desde la red privada. [Red de tareas Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html) · [RDS en una VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html) · [TLS en RDS para PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html) |
+| Identidad y secretos | Roles OIDC acotados por repositorio y ambiente para publicar y desplegar. El rol de ejecución de ECS autoriza la descarga de la imagen, la lectura de los secretos autorizados y el envío de registros. Secrets Manager guarda las credenciales de PostgreSQL y la clave de firma de la cookie, que se mantiene estable durante el reemplazo. [OIDC con AWS](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) · [Rol de ejecución de ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) · [Titularidad de la sesión](specs/reservas-vuelos/research.md#5-sesión-del-navegador-y-datos-del-pago-simulado) |
+| Aplicación y registros | La API verifica la sesión titular y el origen según el contrato HTTP. CloudWatch Logs recibe diagnóstico con identificadores de correlación. Los valores de tarjeta se quedan en el navegador y las cookies y secretos se excluyen de los registros. [Contrato HTTP y SSE](specs/reservas-vuelos/contracts/http-sse.md#bloqueo-continuación-y-confirmación) |
+| Abuso del inventario | Evaluar AWS WAF asociado al ALB con una regla de tasa limitada a la ruta de inicio de pago. Medir el efecto sobre intentos legítimos antes de elegir el umbral. Los dos plazos de liberación y la validación de titularidad se siguen aplicando en la API. [Reglas de tasa de AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html) · [Riesgo de inventario](architecture.md#denegación-de-inventario-y-sustentación) |
 
 ## Una sola tarea durante el reemplazo
 
@@ -34,11 +41,20 @@ La kata anterior usó ECS Express Mode. Su actualización canary predeterminada 
 
 Para la demo proponemos un servicio ECS estándar, con `desiredCount=1` y reemplazo de la tarea anterior antes de iniciar la nueva (`minimumHealthyPercent=0` y `maximumPercent=100`). La API tendrá una interrupción durante el reemplazo. Los bloqueos registrados permanecen en RDS y el mapa recuperará el estado vigente al reconectar. [Reemplazo de tareas en ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html)
 
+## Evolución con varias tareas
+
+Antes de aumentar el número de tareas, medir las conexiones SSE simultáneas, la latencia de inicio de pago, la espera por turno y la contención de PostgreSQL. Esas mediciones orientarán el dimensionamiento y las pruebas de carga.
+
+1. **Orden de recepción por asiento.** Registrar el turno de cada inicio de pago en un punto de recepción compartido antes del procesamiento asíncrono. Ese punto define el orden para cada par `(vueloId, asientoId)`. Mantener el bloqueo de fila y las restricciones de PostgreSQL. Definir el contrato de orden y reintento antes de habilitar varias tareas.
+2. **Entrega de eventos.** Escribir el evento pendiente en una tabla *outbox* dentro de la misma transacción que modifica el asiento. Después del commit, distribuir el evento a cada tarea con clientes SSE. Diseñar el consumo para tolerar reentregas y mantener la recuperación del estado por HTTP al reconectar. El servicio de distribución queda por definir. [Patrón transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+3. **Vencimientos y verificación.** Coordinar el procesamiento de los plazos persistidos y conservar la comprobación del identificador y vigencia bajo bloqueo de fila. Antes de habilitar el escalamiento, repetir la prueba de dos compradores para el mismo asiento con sesiones conectadas a tareas distintas, comprobar las actualizaciones en ambos mapas y verificar la reconexión tras retirar una tarea. [Vigencia y transiciones](specs/reservas-vuelos/data-model.md#transiciones-del-inventario)
+
 ## Verificación en AWS
 
 1. Abrir la demo por HTTPS y comprobar que carga el mapa desde la API desplegada.
 2. Abrir dos sesiones e intentar iniciar el pago por el mismo asiento. Verificar un solo bloqueo registrado, prioridad para la primera solicitud válida y el cambio en ambos mapas sin recargar la página.
 3. Verificar el canal SSE tras un período sin cambios. Configurar mensajes de mantenimiento de conexión antes del tiempo de inactividad del balanceador. Esos mensajes mantienen el canal de red y el vencimiento del bloqueo conserva su plazo. [Tiempo de inactividad del ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#connection-idle-timeout)
 4. Reemplazar la tarea con un bloqueo vigente. Verificar que solo una versión tramita solicitudes en cada momento y que el mapa recupera el estado persistido al reconectar.
+5. Comprobar las reglas de acceso al contenedor y a RDS, la validación TLS de PostgreSQL y que los registros de la demo excluyen cookies, secretos y datos de tarjeta.
 
 Quedan por definir la cuenta, la región, el dominio y el ambiente que recibirá el primer despliegue. La promoción a `laboratory` y `main` y el aprovisionamiento se definirán para esta kata.

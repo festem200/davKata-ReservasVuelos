@@ -4,6 +4,10 @@ Diseño lógico para las cuatro historias. Las reglas de negocio se toman de la 
 
 ## Entidades y relaciones
 
+![Modelo lógico propuesto de PostgreSQL. Aeropuerto, Vuelo, Asiento de vuelo, Bloqueo y Reserva con sus claves y cardinalidades.](../../diagrams/diagrama-bd.png)
+
+[Fuente editable en draw.io](../../diagrams/diagrama-bd.drawio) · [Ver los tres diagramas](../../diagrams/README.md)
+
 | Entidad | Campos relevantes | Relaciones e invariantes |
 | --- | --- | --- |
 | Aeropuerto | `codigo`, `zonaHoraria` | Código único como `BOG`. La zona es un identificador IANA del aeropuerto, como `America/Bogota`. |

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="diagrama-bd" name="Modelo de datos propuesto">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1430" pageHeight="855" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header-rule" value="" style="rounded=0;fillColor=#006C68;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="42" y="32" width="44" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="header-meta" value="DAVKATA · RESERVAS DE VUELOS" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#006C68;align=left;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="24" width="1130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Modelo de datos propuesto" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=38;fontColor=#142538;align=left;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="55" width="1346" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Entidades, claves y reglas de integridad del inventario en PostgreSQL." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#526578;align=left;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="43" y="108" width="1344" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="status" value="DISEÑO PARA REVISIÓN" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#526578;align=right;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1177" y="25" width="211" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="aeropuerto" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#B5C6D5;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="223" width="186" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="aeropuerto-header" value="Aeropuerto" style="rounded=0;html=1;fillColor=#175487;strokeColor=none;fontColor=#FFFFFF;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=13;" vertex="1" parent="aeropuerto">
+          <mxGeometry x="0" y="0" width="186" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="aeropuerto-key-0" value="PK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="aeropuerto">
+          <mxGeometry x="10" y="42" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="aeropuerto-field-0" value="codigo" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="aeropuerto">
+          <mxGeometry x="70" y="42" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="aeropuerto-row-1" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="aeropuerto">
+          <mxGeometry x="1" y="70" width="184" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="aeropuerto-key-1" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="aeropuerto">
+          <mxGeometry x="10" y="70" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="aeropuerto-field-1" value="zonaHoraria" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="aeropuerto">
+          <mxGeometry x="70" y="70" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#B5C6D5;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="191" width="253" height="266" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-header" value="Vuelo" style="rounded=0;html=1;fillColor=#175487;strokeColor=none;fontColor=#FFFFFF;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=13;" vertex="1" parent="vuelo">
+          <mxGeometry x="0" y="0" width="253" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-0" value="PK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="42" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-0" value="vueloId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="42" width="175" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-row-1" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="vuelo">
+          <mxGeometry x="1" y="70" width="251" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-1" value="FK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="70" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-1" value="origen" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="70" width="175" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-2" value="FK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="98" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-2" value="destino" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="98" width="175" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-row-3" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="vuelo">
+          <mxGeometry x="1" y="126" width="251" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-3" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="126" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-3" value="salida" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="126" width="132" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-type-3" value="timestamptz" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#526578;align=right;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="160" y="126" width="82" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-4" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="154" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-4" value="llegada" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="154" width="132" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-type-4" value="timestamptz" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#526578;align=right;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="160" y="154" width="82" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-row-5" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="vuelo">
+          <mxGeometry x="1" y="182" width="251" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-5" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="182" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-5" value="montoTarifa" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="182" width="132" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-type-5" value="decimal" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#526578;align=right;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="160" y="182" width="82" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-6" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="210" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-6" value="moneda" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="210" width="175" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-row-7" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="vuelo">
+          <mxGeometry x="1" y="238" width="251" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-key-7" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelo">
+          <mxGeometry x="10" y="238" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelo-field-7" value="estado" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="vuelo">
+          <mxGeometry x="70" y="238" width="175" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#B5C6D5;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="681" y="215" width="215" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento-header" value="Asiento de vuelo" style="rounded=0;html=1;fillColor=#006C68;strokeColor=none;fontColor=#FFFFFF;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=13;" vertex="1" parent="asiento">
+          <mxGeometry x="0" y="0" width="215" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento-key-0" value="PK, FK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#006C68;align=left;fontStyle=1;" vertex="1" parent="asiento">
+          <mxGeometry x="10" y="42" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento-field-0" value="vueloId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="asiento">
+          <mxGeometry x="70" y="42" width="137" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento-row-1" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="asiento">
+          <mxGeometry x="1" y="70" width="213" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento-key-1" value="PK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#006C68;align=left;fontStyle=1;" vertex="1" parent="asiento">
+          <mxGeometry x="10" y="70" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento-field-1" value="asientoId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="asiento">
+          <mxGeometry x="70" y="70" width="137" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#B5C6D5;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="191" width="388" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-header" value="Bloqueo" style="rounded=0;html=1;fillColor=#5C398E;strokeColor=none;fontColor=#FFFFFF;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=13;" vertex="1" parent="bloqueo">
+          <mxGeometry x="0" y="0" width="388" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-0" value="PK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="42" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-0" value="bloqueoId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="42" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-row-1" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="bloqueo">
+          <mxGeometry x="1" y="70" width="386" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-1" value="FK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="70" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-1" value="vueloId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="70" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-2" value="FK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="98" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-2" value="asientoId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="98" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-row-3" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="bloqueo">
+          <mxGeometry x="1" y="126" width="386" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-3" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="126" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-3" value="sesionTitularId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="126" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-4" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="154" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-4" value="concedidoEn" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="154" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-row-5" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="bloqueo">
+          <mxGeometry x="1" y="182" width="386" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-5" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="182" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-5" value="venceEn" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="182" width="267" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-type-5" value="timestamptz" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#526578;align=right;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="295" y="182" width="82" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-6" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="210" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-6" value="ultimaEdicionEn" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="210" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-row-7" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="bloqueo">
+          <mxGeometry x="1" y="238" width="386" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-7" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="238" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-7" value="venceInactividadEn" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="238" width="267" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-type-7" value="timestamptz" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#526578;align=right;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="295" y="238" width="82" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-8" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="266" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-8" value="estado" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="266" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-row-9" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="bloqueo">
+          <mxGeometry x="1" y="294" width="386" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-key-9" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="bloqueo">
+          <mxGeometry x="10" y="294" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueo-field-9" value="finalizadoEn" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="bloqueo">
+          <mxGeometry x="70" y="294" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#B5C6D5;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="681" y="511" width="287" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-header" value="Reserva" style="rounded=0;html=1;fillColor=#5C398E;strokeColor=none;fontColor=#FFFFFF;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=13;" vertex="1" parent="reserva">
+          <mxGeometry x="0" y="0" width="287" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-key-0" value="PK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="reserva">
+          <mxGeometry x="10" y="42" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-field-0" value="codigoReserva" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="reserva">
+          <mxGeometry x="70" y="42" width="209" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-row-1" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="reserva">
+          <mxGeometry x="1" y="70" width="285" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-key-1" value="FK, UQ" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="reserva">
+          <mxGeometry x="10" y="70" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-field-1" value="bloqueoId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="reserva">
+          <mxGeometry x="70" y="70" width="209" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-key-2" value="FK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="reserva">
+          <mxGeometry x="10" y="98" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-field-2" value="vueloId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="reserva">
+          <mxGeometry x="70" y="98" width="209" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-row-3" value="" style="rounded=0;fillColor=#F4F7FA;strokeColor=none;" vertex="1" parent="reserva">
+          <mxGeometry x="1" y="126" width="285" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-key-3" value="FK" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="reserva">
+          <mxGeometry x="10" y="126" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-field-3" value="asientoId" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="reserva">
+          <mxGeometry x="70" y="126" width="209" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-key-4" value="" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="reserva">
+          <mxGeometry x="10" y="154" width="57" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="reserva-field-4" value="confirmadaEn" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Menlo;fontSize=13;fontColor=#142538;align=left;fontStyle=0;" vertex="1" parent="reserva">
+          <mxGeometry x="70" y="154" width="209" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="db-notation" value="PK = clave primaria   ·   FK = clave foránea   ·   UQ = unicidad   ·   Las cardinalidades se leen en cada extremo." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#526578;align=left;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="150" width="1346" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="origin" parent="1" source="aeropuerto" target="vuelo" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#175487;dashed=0;dashPattern=6 4;startArrow=none;endArrow=none;startFill=1;endFill=1;exitX=1;exitY=0.28;entryX=0;entryY=0.224;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="origin-verb" value="Origen" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#175487;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="233" y="219" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="origin-one" value="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#175487;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="229" y="251" width="35" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="origin-many" value="0..N" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#175487;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="281" y="251" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="destination" parent="1" source="aeropuerto" target="vuelo" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#175487;dashed=0;dashPattern=6 4;startArrow=none;endArrow=none;startFill=1;endFill=1;exitX=1;exitY=0.57;entryX=0;entryY=0.33;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="destination-verb" value="Destino" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#175487;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="233" y="279" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dest-one" value="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#175487;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="229" y="295" width="35" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dest-many" value="0..N" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#175487;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="281" y="295" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory" parent="1" source="vuelo" target="asiento" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#006C68;dashed=0;dashPattern=6 4;startArrow=none;endArrow=none;startFill=1;endFill=1;exitX=1;exitY=0.26;entryX=0;entryY=0.46;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory-verb" value="Inventario" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#006C68;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="581" y="231" width="98" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-one" value="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#006C68;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="581" y="259" width="35" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-many" value="0..N" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#006C68;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="636" y="259" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="history" parent="1" source="asiento" target="bloqueo" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#5C398E;dashed=0;dashPattern=6 4;startArrow=none;endArrow=none;startFill=1;endFill=1;exitX=1;exitY=0.46;entryX=0;entryY=0.214;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="history-verb" value="Historial" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="897" y="231" width="101" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="history-one" value="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="897" y="259" width="35" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="history-many" value="0..N" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="954" y="259" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="seat-reservation" parent="1" source="asiento" target="reserva" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#5C398E;dashed=0;dashPattern=6 4;startArrow=none;endArrow=none;startFill=1;endFill=1;exitX=0.5;exitY=1;entryX=0.373;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation-verb" value="Reserva confirmada" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="639" y="395" width="144" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="seat-one" value="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="789" y="318" width="33" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="res-optional" value="0..1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="489" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="block-reservation" parent="1" source="bloqueo" target="reserva" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#5C398E;dashed=0;dashPattern=6 4;startArrow=none;endArrow=none;startFill=1;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.384;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1194" y="581" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="consume-verb" value="Bloqueo consumido" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="985" y="551" width="185" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="block-one" value="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="517" width="33" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="block-optional" value="0..1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="969" y="585" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="seat-key" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#E8F6F3;strokeColor=#A9D8D2;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="482" width="537" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="seat-key-title" value="Clave del inventario" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#006C68;align=left;fontStyle=1;" vertex="1" parent="seat-key">
+          <mxGeometry x="15" y="10" width="507" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="seat-key-body" value="La PK de Asiento de vuelo es (vueloId, asientoId). Bloqueo y Reserva referencian ese par. La reserva referencia un bloqueo del mismo asiento." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="seat-key">
+          <mxGeometry x="15" y="38" width="507" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#EDF5FB;strokeColor=#BFD6EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="600" width="537" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="state-title" value="Estado derivado del asiento" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="state">
+          <mxGeometry x="15" y="10" width="507" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="state-body" value="Una reserva confirmada determina ocupado. Sin reserva, un bloqueo vigente determina bloqueado. Los demás casos quedan disponibles." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="state">
+          <mxGeometry x="15" y="38" width="507" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="constraints" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#F3EDFA;strokeColor=#D6C5EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="725" width="658" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="constraints-title" value="Unicidad" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="constraints">
+          <mxGeometry x="15" y="10" width="628" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="constraints-body" value="Índice parcial por asiento para Bloqueo en estado activo. Una sola Reserva por asiento del vuelo y por bloqueo consumido." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="constraints">
+          <mxGeometry x="15" y="38" width="628" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="expiration" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#F3EDFA;strokeColor=#D6C5EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="726" y="725" width="662" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="expiration-title" value="Vencimiento efectivo" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="expiration">
+          <mxGeometry x="15" y="10" width="632" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="expiration-body" value="Rige el menor entre venceEn y venceInactividadEn. Bloqueo puede quedar activo, liberado o consumido." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="expiration">
+          <mxGeometry x="15" y="38" width="632" height="52" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
