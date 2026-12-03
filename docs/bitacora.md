@@ -292,6 +292,8 @@ La configuración de bootstrap define federación OIDC restringida al repositori
 
 Se aplicaron la infraestructura y la identidad federada en GCP. GKE y Cloud SQL quedaron activos, con nodos y base de datos privados, y el acceso administrativo al clúster se verificó. Se prepararon permisos acotados para publicar y descargar imágenes y desplegar en Kubernetes; esos permisos requieren promoción y aplicación antes de usar Actions. [Seguimiento](https://github.com/festem200/davKata-ReservasVuelos/issues/149)
 
+Los permisos para publicar imágenes y desplegar en GKE se promovieron hasta `main` y se aplicaron en GCP. Se agregó una comprobación manual y de solo lectura para probar la identidad federada desde el ambiente `main`; no despliega la aplicación. [Seguimiento](https://github.com/festem200/davKata-ReservasVuelos/issues/162)
+
 ## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
 
 Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.
