@@ -58,3 +58,17 @@ Antes de aumentar el número de tareas, medir las conexiones SSE simultáneas, l
 5. Comprobar las reglas de acceso al contenedor y a RDS, la validación TLS de PostgreSQL y que los registros de la demo excluyen cookies, secretos y datos de tarjeta.
 
 Quedan por definir la cuenta, la región, el dominio y el ambiente que recibirá el primer despliegue. La promoción a `laboratory` y `main` y el aprovisionamiento se definirán para esta kata.
+
+## Evidencia de la candidata de integración
+
+| Dato | Valor verificado |
+| --- | --- |
+| Versión SemVer | [`v0.1.0-alpha.1`](https://github.com/festem200/davKata-ReservasVuelos/tree/v0.1.0-alpha.1) |
+| Commit de la imagen | [`c3fcb54`](https://github.com/festem200/davKata-ReservasVuelos/commit/c3fcb54375f8d1722e49ee1cc21d49e4f76082a8) |
+| Imagen local `linux/amd64` | `kata-reservas:0.1.0-alpha.1` |
+| Digest del manifiesto local | `sha256:60c74abbe1ccbfe0febf10f1a965a175b88688668fe1017b8f50d21365263a11` |
+| Evidencia TDD | 31 pruebas de Node y 15 de Chromium, con PostgreSQL 18.7. [Validación de la candidata](https://github.com/festem200/davKata-ReservasVuelos/pull/105) |
+
+En Docker Desktop sobre un equipo ARM se ejecutó la imagen Linux x86-64 y se reemplazó un contenedor por otro del mismo digest sin ejecutar ambos al mismo tiempo. PostgreSQL permaneció activo. La sesión titular recuperó el bloqueo con el plazo original, la sesión ajena recibió `404` y el panel reconectó por SSE. La confirmación posterior produjo un boleto y actualizó la ocupación sin recargar la vista de la segunda sesión.
+
+La ejecución en ECS, la publicación del digest en ECR y la comprobación HTTPS quedan pendientes de la cuenta, la región, el dominio y el ambiente acordados. En la primera ejecución en AWS, repetir las verificaciones anteriores sobre el digest de ECR y registrar la revisión de ECS, el resultado de la reconexión, la conservación de la cookie `Secure` y la persistencia del bloqueo en RDS. [Contrato de IaC](iac.md#registro-de-la-candidata)

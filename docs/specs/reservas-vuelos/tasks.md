@@ -109,7 +109,7 @@
 - [X] T043 Incorporar el arranque y la compilación de la demo descritos en `docs/specs/reservas-vuelos/quickstart.md` mediante `package.json`, `backend/src/servidor.ts` y `frontend/vite.config.ts`. Servir la interfaz compilada, la API y SSE bajo el mismo origen.
 - [X] T044 [P] Revisar en `backend/src/http/errores.ts` y `frontend/src/reservas/pago.tsx` los códigos públicos, los textos aptos para el usuario y el alcance de los datos ficticios. Verificar la cobertura correspondiente en `backend/test/confirmacion.test.mjs` y `test/e2e/reservas.spec.mjs`.
 - [X] T045 Ejecutar comprobación de tipos, `npm test`, `npm run test:e2e` y el recorrido local completo de `docs/specs/reservas-vuelos/quickstart.md`. Actualizar los comandos comprobados en `README.md` y registrar la evidencia en `docs/bitacora.md`.
-- [ ] T046 Preparar la verificación de demo para el ambiente que se habilite en `docs/aws.md` y `docs/iac.md`. Asociar commit, versión SemVer, digest y evidencia TDD. Verificar sesión, reconexión y persistencia durante el reemplazo de la tarea cuando existan los prerequisitos de despliegue.
+- [X] T046 Preparar la verificación de demo para el ambiente que se habilite en `docs/aws.md` y `docs/iac.md`. Asociar commit, versión SemVer, digest y evidencia TDD. Verificar sesión, reconexión y persistencia durante el reemplazo de la tarea cuando existan los prerequisitos de despliegue.
 
 ## Dependencias y orden de ejecución
 

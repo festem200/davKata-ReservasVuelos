@@ -218,3 +218,9 @@ Pasaron seis casos de API y cuatro de Chromium. Se comprobaron las tres transici
 Configuramos la carga idempotente de vuelos, la compilación de React y el arranque de Express con PostgreSQL. Reproducimos y corregimos la pérdida de reconexión tras un `503` transitorio. Revisamos los errores públicos y el alcance del pago ficticio. La demo se ejecutó con una base distinta de la de pruebas. En dos contextos de Chromium se comprobó búsqueda, selección, bloqueo, pago, boleto y ocupación. La revisión adaptable incluyó 375, 768, 1024 y 1440 píxeles.
 
 Node.js 24 y PostgreSQL 18.7 ejecutaron 31 pruebas de Node y 15 de Chromium en verde. También pasaron TypeScript, la compilación y la auditoría de dependencias de producción. La versión candidata de integración es `0.1.0-alpha.1`. Sigue la comprobación de su imagen y la preparación de evidencia para AWS. [Guía de inicio](specs/reservas-vuelos/quickstart.md)
+
+## 2 de diciembre de 2026 | Evidencia de la imagen candidata
+
+Construimos `v0.1.0-alpha.1` para Linux x86-64 desde el commit integrado del PR #105 y cotejamos su digest con el manifiesto local. Reemplazamos el contenedor sobre PostgreSQL persistente. La pestaña titular mantuvo su cookie y el plazo original, la sesión ajena recibió `404` y el panel reconectó. La confirmación posterior mostró el boleto y actualizó los totales sin recarga.
+
+Cotejamos el checklist del enunciado con el arranque, el recorrido en dos sesiones y la documentación obligatoria. Queda preparada la evidencia de T046. La publicación en AWS requiere concretar el ambiente, la región, la cuenta y el dominio. [Evidencia de la candidata](aws.md#evidencia-de-la-candidata-de-integración) · [Contrato de IaC](iac.md#registro-de-la-candidata)
