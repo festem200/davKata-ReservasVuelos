@@ -31,7 +31,8 @@ const datosDePrueba = {
 
 const adaptador = new URL('../../backend/test/adaptador.ts', import.meta.url);
 
-export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaximaMs = null, modificarDatos, nacional = false } = {}) {
+export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaximaMs = null, modificarDatos,
+  nacional = false, vigenciaAdminMs } = {}) {
   let instante = nacional ? Date.parse(colombia.reloj) : fechaInicial;
   const datos = structuredClone(datosDePrueba);
   modificarDatos?.(datos);
@@ -42,6 +43,7 @@ export async function crearEscenario({ alRegistrarInicioDePago, inactividadMaxim
       alRegistrarInicioDePago,
       inactividadMaximaMs,
       nacional,
+      vigenciaAdminMs,
     })
     : await servidorSinAplicacion();
 

@@ -69,7 +69,24 @@ export function Pago({ bloqueoId }: { bloqueoId: string }) {
         </dd></div>}
       </dl>
       <p id="instruccion-pago">Usa únicamente datos de tarjeta ficticios.</p>
-      <form aria-describedby="instruccion-pago" autoComplete="off" onChange={editar} onSubmit={confirmar}>
+      <FormularioTarjeta enviando={enviando} editar={editar} confirmar={confirmar} />
+    </>}
+    {(fallo || bloqueo) && <p><a href={mapa}>{mapa === '/' ? 'Buscar otro vuelo' : 'Volver al mapa'}</a></p>}
+  </section>;
+}
+
+function describir(error: unknown): Fallo {
+  return {
+    mensaje: mensajeDeError(error),
+    codigo: error instanceof ProblemaApi ? error.datos.codigo : undefined,
+    vueloId: error instanceof ProblemaApi ? error.datos.vueloId : undefined,
+  };
+}
+
+export function FormularioTarjeta({ enviando, editar, confirmar }: {
+  enviando: boolean; editar: () => void; confirmar: (evento: FormEvent<HTMLFormElement>) => void;
+}) {
+  return <form aria-describedby="instruccion-pago" autoComplete="off" onChange={editar} onSubmit={confirmar}>
         <fieldset className="formulario" disabled={enviando}>
           <label>Tipo de tarjeta<select required defaultValue="">
             <option value="" disabled>Elige un tipo</option>
@@ -82,16 +99,5 @@ export function Pago({ bloqueoId }: { bloqueoId: string }) {
           <label>Código ficticio<input inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
           <button className="principal" type="submit">{enviando ? 'Confirmando…' : 'Confirmar reserva'}</button>
         </fieldset>
-      </form>
-    </>}
-    {(fallo || bloqueo) && <p><a href={mapa}>{mapa === '/' ? 'Buscar otro vuelo' : 'Volver al mapa'}</a></p>}
-  </section>;
-}
-
-function describir(error: unknown): Fallo {
-  return {
-    mensaje: mensajeDeError(error),
-    codigo: error instanceof ProblemaApi ? error.datos.codigo : undefined,
-    vueloId: error instanceof ProblemaApi ? error.datos.vueloId : undefined,
-  };
+      </form>;
 }

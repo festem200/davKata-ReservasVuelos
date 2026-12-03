@@ -21,7 +21,9 @@ export function vencido(bloqueo: BloqueoPersistido, instante: number) {
 
 export async function liberarVencido(pool: Pool, ahora: Reloj, bloqueoId: string, publicar: PublicarAsiento) {
   const asiento = await enTransaccion(pool, async (cliente) => {
-    const { rows } = await cliente.query<BloqueoPersistido>('SELECT * FROM bloqueos WHERE bloqueo_id=$1 AND estado=\'activo\'', [bloqueoId]);
+    const { rows } = await cliente.query<BloqueoPersistido>(
+      "SELECT * FROM bloqueos WHERE bloqueo_id=$1 AND estado='activo' AND conjunto_id IS NULL", [bloqueoId],
+    );
     const objetivo = rows[0];
     if (!objetivo) return null;
     const { vuelo_id: vueloId, asiento_id: asientoId } = objetivo;

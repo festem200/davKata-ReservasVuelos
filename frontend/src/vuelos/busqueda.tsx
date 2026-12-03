@@ -1,9 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import type { Vuelo } from '../../../shared/contratos.ts';
+import type { Aeropuerto, Vuelo } from '../../../shared/contratos.ts';
+import { consultar, mensajeDeError } from '../api.ts';
 import { useEstadoEnVivo } from '../actualizaciones/estado-en-vivo.ts';
+import { PortadaNacional } from './portada.tsx';
 
 export function Busqueda() {
+  const [catalogo, fijarCatalogo] = useState<Aeropuerto[]>();
+  const [error, fijarError] = useState<string>();
+  useEffect(() => {
+    const cancelar = new AbortController();
+    consultar<Aeropuerto[]>('/api/aeropuertos', { signal: cancelar.signal }).then(fijarCatalogo)
+      .catch((problema: unknown) => { if (!cancelar.signal.aborted) fijarError(mensajeDeError(problema)); });
+    return () => cancelar.abort();
+  }, []);
+  if (error) return <p role="alert">{error}</p>;
+  if (!catalogo) return <p role="status">Cargando el buscador…</p>;
+  return catalogo.length ? <PortadaNacional aeropuertos={catalogo} /> : <BusquedaPorCodigo />;
+}
+
+function BusquedaPorCodigo() {
   const [lectura, fijarLectura] = useState<string | null>(null);
   const vuelos = useEstadoEnVivo<Vuelo[]>(lectura ? '/api/vuelos/eventos' : null, 'vuelo.actualizado', lectura);
 

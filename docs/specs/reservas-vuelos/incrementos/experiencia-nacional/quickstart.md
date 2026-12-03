@@ -13,8 +13,8 @@ cabinas, ocho salidas simuladas, dos pasajeros ficticios, un reloj fijo y asigna
 Esta prueba verifica los datos y las precondiciones. La carga en el adaptador, las migraciones y
 las pruebas sobre la aplicación se ejecutan durante las [tareas](tasks.md).
 
-Para la demostración de diciembre, aplicar T063 y ejecutar `npm run demo:seed -- 2026-12` en
-una base exclusiva de demo. Validar del 1 al 31 con un reloj de prueba anterior a las
+Para la demostración de diciembre, ejecutar `npm run demo:seed -- 2026-12` en una base
+exclusiva de demo. La carga inicial genera 558 salidas. Validar del 1 al 31 con un reloj de prueba anterior a las
 salidas. Usar una fecha futura respecto al día de la sustentación cuando se ensaye con el
 reloj normal. El caso sin salidas de la tabla usa el fixture de ocho vuelos en un entorno aislado.
 
@@ -53,5 +53,7 @@ npm test
 npm run test:e2e
 ```
 
-Preparar la sesión administrativa mediante una cuenta de ambiente de prueba. Usar únicamente los
-pasajeros del fixture y una base de desarrollo o de pruebas separada de los datos de una demo viva.
+Preparar la sesión administrativa de la demo con `npm run demo:admin -- operador-demo`
+y la credencial definida en `DEMO_ADMIN_PASSWORD`. La compra y el panel se comprueban en
+contextos independientes del navegador. Usar únicamente los pasajeros del fixture y una base
+de desarrollo o de pruebas separada de los datos de una demo viva.

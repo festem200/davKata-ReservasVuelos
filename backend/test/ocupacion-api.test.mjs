@@ -9,13 +9,14 @@ test('la lista de ocupación omite las salidas pasadas y el acceso directo las r
   const salida = Date.parse(escenario.datos.vuelos[0].salida);
   escenario.avanzar(salida - fechaInicial);
   const ruta = '/api/vuelos/consultables';
-  const alSalir = await consulta(escenario, ruta);
+  const headers = await escenario.cabecerasAdmin();
+  const alSalir = await consulta(escenario, ruta, { headers });
   assert.equal(alSalir.estado, 200);
   assert.deepEqual(alSalir.cuerpo.map(({ id }) => id), ['V001', 'V002', 'V003', 'V004']);
   assert.deepEqual(alSalir.cuerpo[0].tarifa, { monto: 180000, moneda: 'COP' });
   escenario.avanzar(1);
-  assert.deepEqual((await consulta(escenario, ruta)).cuerpo.map(({ id }) => id), ['V004']);
-  const expiro = await consulta(escenario, '/api/vuelos/V001/ocupacion');
+  assert.deepEqual((await consulta(escenario, ruta, { headers })).cuerpo.map(({ id }) => id), ['V004']);
+  const expiro = await consulta(escenario, '/api/vuelos/V001/ocupacion', { headers });
   assert.equal(expiro.estado, 409);
   assert.equal(expiro.cuerpo.codigo, 'VUELO_YA_SALIO');
 });

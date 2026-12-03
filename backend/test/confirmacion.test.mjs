@@ -86,3 +86,66 @@ test('el contrato rechaza datos adicionales del formulario', async (t) => {
   }
   assert.deepEqual(await escenario.leerReservasConfirmadas('V001', '12A'), []);
 });
+
+test('el pago del viaje es privado, atómico y reutiliza la confirmación en un reintento', async (t) => {
+  const { prepararViaje, operarViaje, asignaciones } = await import('../../test/support/viajes.mjs');
+  const escenario = await crearEscenario({ nacional: true, inactividadMaximaMs: 180_000 });
+  t.after(() => escenario.cerrar());
+  const viaje = await prepararViaje(escenario);
+  const reserva = await operarViaje(escenario, 'A', viaje + '/bloqueos', 'POST', { asignaciones });
+  assert.equal(reserva.estado, 201);
+  const ruta = viaje + '/pago/confirmacion';
+  const confirmar = (sesion) => operarViaje(escenario, sesion, ruta, 'POST', { pagoFicticio: true });
+  assert.equal((await confirmar('B')).estado, 404);
+  const { estado, cuerpo } = await confirmar('A');
+  assert.equal(estado, 201);
+  assert.equal(cuerpo.totalCOP, 850000);
+  assert.equal(cuerpo.boletos.length, 2);
+  assert.deepEqual(cuerpo.boletos.map((boleto) => boleto.asignaciones.length), [2, 2]);
+  assert.deepEqual(await confirmar('A'), { estado: 200, cuerpo });
+  for (const p of asignaciones) assert.equal((await escenario.leerReservasConfirmadas(p.vueloId, p.asientoId)).length, 1);
+  assert.deepEqual((await operarViaje(escenario, 'A', ruta)).cuerpo, cuerpo);
+});
+
+test('un viaje vencido o con un tramo cancelado confirma cero plazas', async (t) => {
+  for (const causa of ['vencimiento', 'cancelación']) await t.test(causa, async (t) => {
+    const { prepararViaje, operarViaje, asignaciones } = await import('../../test/support/viajes.mjs');
+    const escenario = await crearEscenario({ nacional: true, inactividadMaximaMs: 180_000 });
+    t.after(() => escenario.cerrar());
+    const viaje = await prepararViaje(escenario);
+    assert.equal((await operarViaje(escenario, 'A', viaje + '/bloqueos', 'POST', { asignaciones })).estado, 201);
+    if (causa === 'vencimiento') escenario.avanzar(180_000);
+    else await escenario.cambiarEstadoVuelo('DEMO-MB-01', 'cancelado');
+    const pago = await operarViaje(escenario, 'A', viaje + '/pago/confirmacion', 'POST', { pagoFicticio: true });
+    assert.equal(pago.estado, 409);
+    for (const p of asignaciones) assert.equal((await escenario.leerReservasConfirmadas(p.vueloId, p.asientoId)).length, 0);
+  });
+});
+
+test('la confirmación agrupada vuelve a leer el reloj después de esperar al inventario', async (t) => {
+  const { prepararViaje, operarViaje, asignaciones } = await import('../../test/support/viajes.mjs');
+  const escenario = await crearEscenario({ nacional: true, inactividadMaximaMs: 180_000 });
+  t.after(() => escenario.cerrar());
+  const viaje = await prepararViaje(escenario);
+  assert.equal((await operarViaje(escenario, 'A', viaje + '/bloqueos', 'POST', { asignaciones })).estado, 201);
+  await escenario.conClienteDePruebas(async (cliente) => {
+    await cliente.query('BEGIN');
+    await cliente.query("SELECT 1 FROM asientos WHERE vuelo_id='DEMO-BM-01' AND asiento_id='12A' FOR UPDATE");
+    const pago = operarViaje(escenario, 'A', viaje + '/pago/confirmacion', 'POST', { pagoFicticio: true });
+    await escenario.conClienteDePruebas(async (observador) => {
+      for (let intento = 0; intento < 200; intento++) {
+        const { rows: [espera] } = await observador.query(`
+          SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE $1=ANY(pg_blocking_pids(pid))
+            AND query ILIKE '%FOR UPDATE OF a%') AS pendiente
+        `, [cliente.processID]);
+        if (espera.pendiente) return;
+        await new Promise((resolver) => setTimeout(resolver, 5));
+      }
+      assert.fail('La confirmación no esperó la primera plaza.');
+    });
+    escenario.avanzar(180_000);
+    await cliente.query('COMMIT');
+    assert.equal((await pago).estado, 409);
+  });
+  for (const p of asignaciones) assert.equal((await escenario.leerReservasConfirmadas(p.vueloId, p.asientoId)).length, 0);
+});

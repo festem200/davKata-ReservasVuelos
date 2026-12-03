@@ -57,6 +57,12 @@ try {
         CROSS JOIN LATERAL unnest(CASE configuracion_cabina_id
           WHEN 'CAB-A' THEN ARRAY['12A','12B','12C','12D','12E','12F','13A','13B','13C']
           ELSE ARRAY['2A','2B','2C','2D','3A','3B','3C','3D'] END) AS plazas(asiento)
+      ), cabinas_anteriores AS (
+        UPDATE vuelos v SET configuracion_cabina_id='CAB-A' FROM horarios h
+        WHERE v.vuelo_id=h.vuelo_id AND h.origen='BOG' AND h.destino='MDE'
+          AND v.origen=h.origen AND v.destino=h.destino AND v.configuracion_cabina_id IS NULL
+          AND (SELECT array_agg(a.asiento_id ORDER BY a.asiento_id) FROM asientos a WHERE a.vuelo_id=v.vuelo_id)
+            = ARRAY['12A','12B','12C','12D','12E','12F','13A','13B','13C']
       )
       SELECT to_char(inicio,'YYYY-MM') AS mes, (SELECT count(*)::int FROM horarios) AS vuelos,
         (SELECT count(*)::int FROM vuelos_nuevos) AS nuevos FROM mes_demo

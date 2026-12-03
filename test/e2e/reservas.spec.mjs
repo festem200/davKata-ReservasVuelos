@@ -28,6 +28,12 @@ const test = base.extend({
 });
 
 async function abrirPagina(pagina, escenario, ruta) {
+  if (ruta.endsWith('/ocupacion')) {
+    const autenticacion = await pagina.request.post(new URL('/api/admin/sesion', escenario.url).href, {
+      data: { usuario: 'operador-demo', credencial: 'solo-para-pruebas-kata' },
+    });
+    expect(autenticacion.status()).toBe(201);
+  }
   const respuesta = await pagina.goto(new URL(ruta, escenario.url).href);
   expect(respuesta?.status(), `La pantalla ${ruta} debe estar disponible.`).toBe(200);
 }
@@ -228,7 +234,7 @@ test('HU-04 recupera un bloqueo ocurrido durante la desconexión SSE', async ({ 
   const comprobarSinRecargas = vigilarRecargas(pagina);
   const permitirReconectar = diferida();
   let intento = 0;
-  await pagina.route('**/api/vuelos/V001/eventos', async (ruta) => {
+  await pagina.route('**/api/admin/vuelos/V001/eventos', async (ruta) => {
     if (++intento === 1) {
       await ruta.fulfill({ status: 503 });
       return;

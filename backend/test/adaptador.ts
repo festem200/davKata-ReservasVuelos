@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { EstadoVuelo } from '../../shared/contratos.ts';
 import type { AvisoInicioPago } from '../src/reservas/servicio.ts';
 import { crearAplicacion } from '../src/app.ts';
+import { provisionarAdministrador } from '../src/admin/sesion.ts';
 import { cookieSesion } from '../src/http/sesion.ts';
 import { abrirPostgres, enTransaccion } from '../src/infra/postgres.ts';
 import { migrar } from '../src/infra/migraciones.ts';
@@ -31,23 +32,26 @@ type Opciones = {
   ahora: Reloj;
   inactividadMaximaMs: number | null;
   nacional?: boolean;
+  vigenciaAdminMs?: number;
   alRegistrarInicioDePago?: (aviso: AvisoInicioPago) => void | Promise<void>;
 };
 
-export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs, alRegistrarInicioDePago, nacional }: Opciones) {
+export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs, alRegistrarInicioDePago, nacional,
+  vigenciaAdminMs }: Opciones) {
   const base = await crearBaseAislada();
   const pool = abrirPostgres(base.config);
   const frontend = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
   const sesiones = { A: randomUUID(), B: randomUUID() };
   const secreto = randomUUID();
   const componer = () => crearAplicacion({
-    pool, secreto, ahora, frontend, inactividadMaximaMs, vencimientosAutomaticos: false,
+    pool, secreto, ahora, frontend, inactividadMaximaMs, vencimientosAutomaticos: false, vigenciaAdminMs,
     alRegistrarInicioDePago: ({ sesion, ...asiento }) => alRegistrarInicioDePago?.({
       ...asiento, sesion: Object.keys(sesiones).find((nombre) => sesiones[nombre as keyof typeof sesiones] === sesion) ?? sesion,
     }),
   });
   try {
     await migrar(pool);
+    await provisionarAdministrador(pool, 'operador-demo', 'solo-para-pruebas-kata');
     await enTransaccion(pool, async (cliente) => {
       if (nacional) {
         await cargarCatalogoDemo(cliente);
@@ -96,6 +100,7 @@ export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs,
     await once(server, 'listening');
     const direccion = server.address();
     if (!direccion || typeof direccion === 'string') throw new Error('El servidor de pruebas no obtuvo puerto TCP.');
+    let autenticarAdmin: Promise<{ cookie: string }> | undefined;
     async function detener() {
       const cerrado = new Promise<void>((resolve) => server.close(() => resolve()));
       await aplicacion.cerrar();
@@ -106,6 +111,18 @@ export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs,
       url: 'http://127.0.0.1:' + direccion.port,
       cabecerasSesion(nombre: keyof typeof sesiones) {
         return { cookie: cookieSesion + '=' + aplicacion.sesion.firmar(sesiones[nombre]) };
+      },
+      cabecerasAdmin() {
+        autenticarAdmin ??= (async () => {
+          const respuesta = await fetch('http://127.0.0.1:' + direccion.port + '/api/admin/sesion', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ usuario: 'operador-demo', credencial: 'solo-para-pruebas-kata' }),
+          });
+          const cookie = respuesta.headers.get('set-cookie')?.split(';')[0];
+          if (respuesta.status !== 201 || !cookie) throw new Error('No se obtuvo la sesión administrativa de prueba.');
+          return { cookie };
+        })();
+        return autenticarAdmin;
       },
       opcionesNavegador(nombre: keyof typeof sesiones) {
         return { storageState: {
