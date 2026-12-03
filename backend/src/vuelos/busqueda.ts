@@ -5,7 +5,7 @@ import { ErrorPublico } from '../http/errores.ts';
 import { fechaSalidaSql, salidaElegibleSql } from './elegibilidad.ts';
 
 type Filtros = { origen: string; destino: string; fecha: string };
-type FilaVuelo = Omit<Vuelo, 'salida' | 'llegada' | 'tarifa'> & {
+export type FilaVuelo = Omit<Vuelo, 'salida' | 'llegada' | 'tarifa'> & {
   salida: Date; llegada: Date; monto_tarifa: string; moneda: string;
 };
 

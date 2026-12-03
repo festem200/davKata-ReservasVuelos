@@ -206,3 +206,9 @@ Pasaron nueve pruebas de Node de pago, actividad y concurrencia, y siete casos d
 Reproducimos el rojo de filtros, zona de origen y canal general. Las consultas usan la zona del aeropuerto para la fecha y comparan la salida y el reloj como instantes. La lista recupera los resultados vigentes tras cada cambio por SSE. Si la salida pasó después de buscar, el mapa indica que se debe elegir otro vuelo.
 
 Pasaron tres casos de API y cuatro de Chromium, incluidos los cambios a retrasado, cancelado y agotado con los mismos filtros y sin recargar. Queda pendiente integrar el selector del panel y probar su recuperación de conexión. [Tareas T032 a T037](specs/reservas-vuelos/tasks.md)
+
+## 2 de diciembre de 2026 | Panel de ocupación y reconexión
+
+La lista de vuelos consultables falló con `404` en el rojo. La lectura de totales ya pasaba porque el MVP la necesitaba para comprobar la selección provisional. Agregamos la navegación del panel, el selector y los totales del vuelo activo. Ajustamos la asociación de la etiqueta del selector y repetimos la suite en Chromium.
+
+Pasaron seis casos de API y cuatro de Chromium. Se comprobaron las tres transiciones, un bloqueo ocurrido durante el corte de SSE, el cambio de vuelo sin recarga y el rechazo del acceso directo a un vuelo que ya salió. [Tareas T038 a T042](specs/reservas-vuelos/tasks.md)

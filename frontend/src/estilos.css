@@ -67,3 +67,10 @@ input, select {
 .ruta-vuelo span { color: #475569; }
 .enlace-accion { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 @media (min-width: 58rem) { .filtros { grid-template-columns: 1fr 1fr 1.25fr auto; } }
+.selector { max-width: 32rem; }
+.selector label { display: block; margin-bottom: .35rem; font-weight: 650; }
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
+.indicador { padding: 1rem 1.25rem; }
+.indicador dt { font-weight: 650; }
+.indicador dd { margin: 0; font-size: clamp(2rem, 6vw, 3rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.cabecera nav { margin-left: auto; }
