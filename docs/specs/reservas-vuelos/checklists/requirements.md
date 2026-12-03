@@ -1,0 +1,35 @@
+# Lista de calidad de la especificación de reservas de vuelos
+
+- **Propósito** Validar la especificación antes de planificar los incrementos.
+- **Creada** 2026-12-02
+- **Especificación** [Reservas de vuelos](../spec.md)
+
+## Content Quality
+
+- [x] La especificación funcional describe resultados observables y mantiene los detalles de implementación en los contratos y el plan.
+- [x] El objetivo explica el valor del recorrido de reserva y de la ocupación en tiempo real.
+- [x] El texto usa términos funcionales para las personas que revisan el alcance.
+- [x] Están completos el objetivo, los escenarios, los requisitos, las entidades, los supuestos y los criterios de éxito.
+
+## Requirement Completeness
+
+- [x] Quedaron resueltos todos los marcadores de aclaración.
+- [x] Los requisitos funcionales describen resultados comprobables.
+- [x] Los criterios de éxito se pueden medir mediante escenarios, conteos o el límite de tiempo indicado.
+- [x] Los criterios de éxito se verifican desde el comportamiento observable del prototipo.
+- [x] Los escenarios documentan las precondiciones funcionales necesarias para el resultado esperado.
+- [x] Están identificados los casos de competencia, vencimiento, confirmación concurrente y vuelos cuya salida pasa entre la consulta y la selección.
+- [x] Está delimitado el alcance del pago simulado, la confirmación dentro de la aplicación y las notificaciones externas.
+- [x] Están documentados los supuestos de datos ficticios y sesiones de prueba.
+
+## Feature Readiness
+
+- [x] Cada requisito se vincula a su historia y a los criterios funcionales de aceptación.
+- [x] Las cuatro historias cubren la búsqueda, el bloqueo, la confirmación y la ocupación.
+- [x] Los criterios de éxito cubren los resultados observables de las cuatro historias. Su ejecución corresponde a la fase de pruebas.
+- [x] Los requisitos funcionales mantienen el foco en lo que hace el sistema y lo que ve la persona.
+
+## Notes
+
+- **FR-006 / HU-02.5.** El cliente confirmó 3 minutos sin editar un campo del formulario de pago. El tiempo se cuenta desde la concesión o desde la última edición y respeta el máximo de 10 minutos desde la concesión.
+- **FR-011 / HU-01, HU-04.** La elegibilidad se verifica por la fecha y la hora de salida, también al volver a consultar o al elegir un resultado que ya estaba visible.

@@ -16,6 +16,8 @@ El estado de un asiento se identifica dentro de su vuelo. El servidor debe resol
 
 El servidor cuenta los 10 minutos desde que acepta el inicio del pago. Cada cambio efectivo de disponibilidad actualiza el mapa de asientos y la vista de ocupación. Los cambios de estado del vuelo actualizan la lista de resultados.
 
+El servidor comprueba la elegibilidad del vuelo al listar, consultar o seleccionar. La fecha de búsqueda se valida respecto al día actual y la salida se compara por fecha y hora, incluida una salida anterior del mismo día. [Regla funcional de consulta](spec.md#hu-01-buscar-vuelos)
+
 ## Contrato preliminar del primer incremento
 
 El [contrato de HU-02](contrato-hu-02.md) fija las rutas, las respuestas del inicio de pago y el evento de disponibilidad que usaremos en las pruebas.
@@ -39,7 +41,7 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 
 1. Ambas sesiones seleccionan el mismo asiento y lo siguen viendo disponible.
 2. Las dos pulsan **Iniciar pago** por el mismo asiento. Comprobar que continúa al pago la sesión cuya solicitud válida llegó primero al servidor. La otra recibe el aviso, ve el asiento bloqueado y puede elegir otro. Repetir con el orden de recepción invertido y verificar que cambia la sesión que obtiene el bloqueo. En ambos casos queda un solo bloqueo activo y el mapa se actualiza sin recargar la página.
-3. Sin confirmación, comprobar por separado la liberación a los 10 minutos y la liberación anticipada por inactividad, una vez definido su criterio. En ambos casos, las dos sesiones vuelven a ver el asiento disponible y una de ellas puede iniciar un nuevo pago.
+3. Sin confirmación, comprobar por separado la liberación a los 10 minutos desde la concesión y la liberación anticipada a los 3 minutos sin editar el formulario de pago. En ambos casos, las dos sesiones vuelven a ver el asiento disponible y una de ellas puede iniciar un nuevo pago.
 
 ### Tareas del primer incremento
 
@@ -47,13 +49,13 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 - [x] Escribir la prueba de prioridad por llegada en ambos órdenes y verificar la fase roja.
 - [ ] Preparar el modelo de un vuelo de prueba y sus asientos, con el estado y el vencimiento de cada bloqueo, e implementar el inicio de pago para hacer pasar la prueba.
 - [ ] Conectar el mapa a los cambios en tiempo real y comprobar que ambas sesiones ven el bloqueo y la liberación sin recargar.
-- [ ] Incorporar la liberación por inactividad cuando estén definidos el umbral y las interacciones que cuentan como actividad.
+- [ ] Incorporar la liberación por inactividad según FR-006, con el contador de 3 minutos y el límite absoluto de 10 minutos.
 
 ## Desarrollo guiado por pruebas
 
 Aplicaremos **TDD** a los criterios de aceptación que salgan de SDD. Para cada comportamiento, escribiremos primero una prueba y comprobaremos que falla por el motivo esperado. Luego implementaremos el cambio mínimo para que pase y refactorizaremos con las pruebas en verde. [Ciclo de TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
 
-El [plan funcional de TDD](plan-tdd.md) relaciona los 14 criterios con sus pruebas y fija el orden del primer incremento.
+El [plan funcional de TDD](plan-tdd.md) relaciona los criterios con sus pruebas y fija el orden del primer incremento.
 
 | Nivel | Primeros casos |
 | --- | --- |
@@ -66,7 +68,8 @@ El [plan funcional de TDD](plan-tdd.md) relaciona los 14 criterios con sus prueb
 - Completar el modelo de datos, incluida la titularidad del bloqueo, a partir del [diseño del primer incremento](../../architecture.md#propuesta-para-el-primer-incremento).
 - Completar los contratos de las historias restantes y la sincronización de HU-02 al reconectar SSE.
 - Precisar cómo se registra el orden de llegada y cómo se aplican el bloqueo, la liberación y la confirmación de forma consistente.
-- Definir qué actividad cuenta y cuánto tiempo sin actividad libera el bloqueo antes del límite de 10 minutos. Precisar cómo se resuelve una confirmación que coincide con la liberación.
+- Precisar cómo se registra la edición que reinicia el contador de inactividad y cómo se resuelve una confirmación que coincide con la liberación.
+- Definir en los contratos de consulta la zona horaria con la que se interpreta el día de búsqueda y cómo se representa el instante de salida para aplicar FR-011.
 
 ## Orden de desarrollo y verificación
 

@@ -82,4 +82,4 @@ En la demo, abrir el mismo vuelo en dos sesiones. Seleccionar el asiento en una 
 | Modelo de datos y titularidad | Identificadores, restricciones y forma de vincular cada bloqueo con la sesión que inició el pago. |
 | Contratos HTTP y SSE | Rutas, formatos, errores y sincronización del mapa al conectar o reconectar. |
 | Orden y transiciones | Cómo se registra y comprueba el orden de llegada y cómo se resuelve una confirmación que coincide con una liberación. |
-| Liberación por inactividad | Qué actividad cuenta y cuánto tiempo de inactividad adelanta la liberación. |
+| Liberación por inactividad | Cómo se registra la edición de un campo del formulario para reiniciar el plazo de tres minutos del bloqueo vigente. [Regla funcional](specs/reservas-vuelos/spec.md#hu-02-seleccionar-y-bloquear-un-asiento) |
