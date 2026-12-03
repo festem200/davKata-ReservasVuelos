@@ -1,5 +1,8 @@
 # Contrato de vistas de reservas
 
+Este es el contrato de la primera entrega. Los nuevos pasos de compra y la sustitución del panel
+público quedan en el [contrato de vistas de experiencia nacional](../incrementos/experiencia-nacional/contracts/ui.md).
+
 Las vistas consumen el [contrato HTTP y SSE](http-sse.md). Los selectores de prueba y los campos observables existentes se mantienen para implementar con TDD.
 
 ## Búsqueda y mapa

@@ -4,6 +4,10 @@
 - **Fecha** 2026-12-02
 - **Entrada** [Especificación funcional](spec.md)
 
+El diseño de este documento sirve de base. Para implementar la búsqueda nacional, el viaje por
+tramos y pasajeros y el panel con credenciales, usar el [plan del nuevo incremento](incrementos/experiencia-nacional/plan.md)
+y su [backlog de desarrollo](incrementos/experiencia-nacional/tasks.md).
+
 ## Summary
 
 La kata demuestra la búsqueda de vuelos, el bloqueo temporal de un asiento por orden de llegada, la reserva mediante pago simulado y la consulta de ocupación sin recargar. La API usa el monolito modular acordado, con PostgreSQL para el inventario y SSE para comunicar cambios confirmados. La implementación comienza con las dos variantes de HU-02.3 y continúa mediante TDD. [Decisiones de diseño](research.md) · [Matriz de pruebas](plan-tdd.md)

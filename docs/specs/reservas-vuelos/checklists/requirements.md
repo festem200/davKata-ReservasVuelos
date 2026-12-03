@@ -7,7 +7,7 @@
 ## Content Quality
 
 - [x] La especificación funcional describe resultados observables y mantiene los detalles de implementación en los contratos y el plan.
-- [x] El objetivo explica el valor del recorrido de reserva y de la ocupación en tiempo real.
+- [x] El objetivo explica el recorrido de reserva nacional y la consulta administrativa en vivo.
 - [x] El texto usa términos funcionales para las personas que revisan el alcance.
 - [x] Están completos el objetivo, los escenarios, los requisitos, las entidades, los supuestos y los criterios de éxito.
 
@@ -18,9 +18,9 @@
 - [x] Los criterios de éxito se pueden medir mediante escenarios, conteos o el límite de tiempo indicado.
 - [x] Los criterios de éxito se verifican desde el comportamiento observable del prototipo.
 - [x] Los escenarios documentan las precondiciones funcionales necesarias para el resultado esperado.
-- [x] Están identificados los casos de competencia, vencimiento, confirmación concurrente y vuelos cuya salida pasa entre la consulta y la selección.
-- [x] Está delimitado el alcance del pago simulado, la confirmación dentro de la aplicación y las notificaciones externas.
-- [x] Están documentados los supuestos de datos ficticios y sesiones de prueba.
+- [x] Están identificados los casos de competencia, vencimiento, salida pasada, ruta no elegible, conflicto parcial y sesión administrativa vencida.
+- [x] Está delimitado el alcance nacional, el pago simulado y el panel administrativo de consulta.
+- [x] Se identifican la procedencia del catálogo, los datos ficticios y las sesiones de prueba.
 
 ## Feature Readiness
 
@@ -33,3 +33,4 @@
 
 - **FR-006 / HU-02.5.** El cliente confirmó 3 minutos sin editar un campo del formulario de pago. El tiempo se cuenta desde la concesión o desde la última edición y respeta el máximo de 10 minutos desde la concesión.
 - **FR-011 / HU-01, HU-04.** La elegibilidad se verifica por la fecha y la hora de salida, también al volver a consultar o al elegir un resultado que ya estaba visible.
+- **Incremento de experiencia nacional.** FR-013 a FR-016 cubren selección nacional y portada. FR-017 a FR-020 cubren pasajeros, cabina, atomicidad y boletos. FR-021 y FR-022 cubren sesión administrativa y mapa en vivo. SC-006 a SC-009 describen la verificación de los cambios. [Guía y datos de prueba](../incrementos/experiencia-nacional/quickstart.md)

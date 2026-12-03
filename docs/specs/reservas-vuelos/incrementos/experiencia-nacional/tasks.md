@@ -1,0 +1,81 @@
+# Tareas de experiencia nacional
+
+Entradas [especificación](spec.md), [plan](plan.md), [datos](data-model.md), [contratos](contracts/ui.md)
+y [guía de validación](quickstart.md).
+
+El incremento continúa después de T054. `[P]` permite trabajo paralelo tras completar los
+prerrequisitos y cuando se usan archivos distintos. US1 a US4 corresponden a HU-01 a HU-04 de este
+incremento. Cada bloque registra el rojo antes del cambio y la evidencia en verde al cierre.
+
+## Fase 1. Preparación y fundamentos
+
+- [ ] T055 [P] Agregar el caso rojo de migración compatible en `backend/test/persistencia.test.mjs`. Partir de vuelos, plazas y reservas existentes, verificar las nuevas relaciones y volver a leer sus códigos e inventario.
+- [ ] T056 [P] Agregar el caso rojo de carga repetible en `backend/test/demo.test.mjs`. Comprobar varios orígenes, calendario elegido, conservación de vuelos y reservas anteriores y ausencia de duplicados.
+- [ ] T057 Incorporar en `backend/db/migrations/003_catalogo_cabina.sql` el catálogo y las cabinas según [los campos](data-model.md#entidades-y-relaciones) de `Aeropuerto.codigo`, `Aeropuerto.nombre`, `Aeropuerto.ciudadServida`, `Aeropuerto.municipio`, `Aeropuerto.pais`, `Aeropuerto.zonaHoraria`, `RutaNacional.origen`, `RutaNacional.destino`, `RutaNacional.fuente`, `ConfiguracionCabina.id`, `ConfiguracionCabina.filas`, `ConfiguracionCabina.columnas`, `ConfiguracionCabina.pasillos`, `Vuelo.configuracionCabinaId`, `AsientoVuelo.vueloId`, `AsientoVuelo.asientoId`, `AsientoVuelo.fila` y `AsientoVuelo.columna`. Verificar T055.
+- [ ] T058 [P] Escribir el rojo del borrador propio en `backend/test/itinerarios-api.test.mjs`. Cubrir regreso temprano, campos de pasajero incompletos, cantidad incompatible y acceso desde otra sesión.
+- [ ] T059 Agregar el esquema de itinerarios y pasajeros en `backend/db/migrations/004_itinerarios.sql` según [el modelo](data-model.md#entidades-y-relaciones) de `Itinerario.id`, `Itinerario.sesionTitularId`, `Itinerario.tipo`, `Itinerario.idaId`, `Itinerario.regresoId`, `Itinerario.cantidadPasajeros`, `Itinerario.estado`, `Pasajero.itinerarioId`, `Pasajero.orden`, `Pasajero.nombre`, `Pasajero.apellidos`, `Pasajero.documentoDemo`, `Pasajero.correoDemo` y `Pasajero.telefonoDemo`.
+- [ ] T060 Exponer el borrador privado y el registro de pasajeros en `backend/src/reservas/itinerario.ts`, `backend/src/reservas/rutas.ts` y `backend/src/app.ts`. Integrar el catálogo y los itinerarios de prueba de `docs/specs/reservas-vuelos/incrementos/experiencia-nacional/fixtures/colombia.json` en `backend/test/adaptador.ts`. Pasar T058.
+
+## Fase 2. US1 · Catálogo, portada y selección de vuelos
+
+**Prueba independiente.** Buscar desde Bogotá por nombre, seleccionar ida y regreso, rechazar un
+regreso anterior, cambiar origen y comprobar los destinos y el caso sin salidas.
+
+- [ ] T061 [P] Escribir pruebas rojas en `backend/test/vuelos-api.test.mjs` para catálogo nacional, filtro por texto y código, rutas por origen, fechas, capacidad y errores por campo. Usar los escenarios del fixture.
+- [ ] T062 [P] Escribir pruebas rojas en `test/e2e/busqueda-nacional.spec.mjs` para teclado, teléfono, dos modos de viaje, conservación de filtros, regreso temporalmente inválido y portada con campaña simulada.
+- [ ] T063 Adaptar `backend/src/demo.ts` a la carga mensual de rutas nacionales con atribución registrada. Preservar el calendario y los códigos previos de Bogotá a MDE y CTG, y los estados y plazas existentes. Pasar T056.
+- [ ] T064 Implementar catálogo, destinos dependientes y selección elegible de vuelo en `backend/src/vuelos/catalogo.ts`, `backend/src/vuelos/busqueda.ts` y `backend/src/vuelos/rutas.ts`. Pasar T061.
+- [ ] T065 Implementar portada, selectores accesibles y pasos de ida y regreso en `frontend/src/vuelos/busqueda.tsx`, `frontend/src/vuelos/selector-aeropuerto.tsx`, `frontend/src/vuelos/portada.tsx` y `frontend/src/estilos.css`. Conservar los mensajes por campo y la actualización de estados.
+- [ ] T066 Cerrar HU-01 en verde en `backend/test/vuelos-api.test.mjs`, `backend/test/demo.test.mjs` y `test/e2e/busqueda-nacional.spec.mjs`. Refactorizar y registrar los resultados en `docs/bitacora.md`.
+
+## Fase 3. US2 · Cabina y bloqueo de conjunto
+
+**Prueba independiente.** Con un itinerario preparado, elegir una plaza por viajero y tramo.
+Competir por una plaza en dos órdenes y verificar que quien pierde no bloquea una plaza adicional.
+
+- [ ] T067 [P] Escribir el rojo del conjunto en `backend/test/reservas-api.test.mjs`, `backend/test/vencimiento.test.mjs` y `backend/test/bloqueos-actividad.test.mjs`. Verificar colisión parcial, competencia individual y agrupada, dos órdenes, vencimientos 3/10, recuperación y aviso posterior al commit.
+- [ ] T068 [P] Escribir el rojo de los mapas en `test/e2e/cabina-reservas.spec.mjs`. Cubrir dos cabinas, elección por pasajero y tramo, intento de asignar una plaza dos veces, cambio remoto e identificación de la selección invalidada.
+- [ ] T069 Implementar la lectura de cabina del comprador en `backend/src/vuelos/inventario.ts` y `backend/src/vuelos/rutas.ts`. Derivar los espacios y plazas de la configuración y el inventario real, incluidas las filas legadas.
+- [ ] T070 Unificar la admisión FIFO de solicitudes individuales y de conjunto en `backend/src/reservas/cola.ts` y `backend/src/reservas/servicio.ts`. Registrar turno antes del primer trabajo asíncrono y mantener reproducibles las pruebas en ambos órdenes.
+- [ ] T071 Agregar en `backend/db/migrations/005_bloqueos_viaje.sql` y `backend/src/reservas/servicio.ts` el bloqueo atómico según [el modelo](data-model.md#entidades-y-relaciones) de `ConjuntoBloqueo.id`, `ConjuntoBloqueo.itinerarioId`, `ConjuntoBloqueo.sesionTitularId`, `ConjuntoBloqueo.concedidoEn`, `ConjuntoBloqueo.venceEn`, `ConjuntoBloqueo.ultimaEdicionEn`, `ConjuntoBloqueo.estado`, `Asignacion.itinerarioId`, `Asignacion.pasajeroOrden`, `Asignacion.vueloId`, `Asignacion.asientoId` y `Asignacion.bloqueoId`.
+- [ ] T072 Conectar vigencia, actividad y liberación del conjunto en `backend/src/reservas/rutas.ts`, `backend/src/reservas/actividad.ts`, `backend/src/reservas/expiraciones.ts` y `backend/src/actualizaciones/canal.ts`. Publicar después del commit y pasar T067.
+- [ ] T073 Construir la cabina 2D compartida y el resumen de asignaciones en `frontend/src/reservas/cabina.tsx`, `frontend/src/reservas/mapa.tsx` y `frontend/src/reservas/estado-mapa.ts`. Pasar T068 y registrar HU-02 en `docs/bitacora.md`.
+
+## Fase 4. US3 · Pasajeros, pago ficticio y confirmación
+
+**Prueba independiente.** Registrar dos pasajeros, simular el pago de cuatro asignaciones y
+comprobar total, boletos, privacidad, reintento y cero confirmaciones parciales.
+
+- [ ] T074 [P] Escribir el rojo del pago agrupado en `backend/test/confirmacion.test.mjs`. Cubrir titularidad, vencimiento leído tras adquirir filas y releer el bloqueo, vuelo no elegible, confirmación repetida y cero reservas parciales.
+- [ ] T075 [P] Escribir el rojo del asistente en `test/e2e/itinerario-pago.spec.mjs`. Verificar pasajeros, retroceso, campos inválidos, reanudación, pago ficticio, total y boletos por viajero.
+- [ ] T076 Añadir el registro en `backend/db/migrations/006_confirmacion_viaje.sql` e implementar la confirmación en `backend/src/reservas/pago.ts` y `backend/src/reservas/rutas.ts`, según [el modelo](data-model.md#entidades-y-relaciones) de `ConfirmacionViaje.itinerarioId`, `ConfirmacionViaje.codigoConfirmacion`, `ConfirmacionViaje.totalCOP` y `ConfirmacionViaje.confirmadaEn`. Pasar T074.
+- [ ] T077 Implementar pasajeros, navegación, pago y boletos del itinerario en `frontend/src/reservas/pasajeros.tsx`, `frontend/src/reservas/itinerario.tsx`, `frontend/src/reservas/pago.tsx`, `frontend/src/reservas/boleto.tsx` y `frontend/src/main.tsx`. Reusar el contexto de la sesión titular y mantener la tarjeta en la vista.
+- [ ] T078 Pasar `test/e2e/itinerario-pago.spec.mjs` en verde. Verificar la regresión de la compra individual en `test/e2e/reservas.spec.mjs` y registrar HU-03 en `docs/bitacora.md`.
+
+## Fase 5. US4 · Acceso administrativo y ocupación de cabina
+
+**Prueba independiente.** Ingresar como administrador y observar la plaza que otra sesión bloquea,
+libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras cerrar sesión.
+
+- [ ] T079 [P] Escribir el rojo de autenticación y datos protegidos en `backend/test/admin-sesion.test.mjs` y `backend/test/ocupacion-api.test.mjs`. Cubrir credenciales, enlace, tiempo de sesión, cierre con stream activo, campos privados e instantánea coherente.
+- [ ] T080 [P] Escribir el rojo del panel en `test/e2e/ocupacion-admin.spec.mjs`. Cubrir el ingreso, acceso directo, dos cabinas, bloqueo, liberación, ocupación, corte y cambio de vuelo.
+- [ ] T081 Incorporar sesión y cuenta administrativa en `backend/db/migrations/007_administracion.sql`, `backend/src/admin/sesion.ts` y `backend/src/admin/rutas.ts`, según [el modelo](data-model.md#entidades-y-relaciones) de `Administrador.id`, `Administrador.usuario`, `Administrador.hashCredencial`, `Administrador.habilitado`, `SesionAdmin.tokenHash`, `SesionAdmin.administradorId`, `SesionAdmin.venceEn` y `SesionAdmin.revocadaEn`.
+- [ ] T082 Proteger rutas privadas y suscripción, calcular mapa y totales juntos y cerrar streams al revocar o vencer la sesión en `backend/src/admin/rutas.ts`, `backend/src/vuelos/ocupacion.ts`, `backend/src/actualizaciones/rutas.ts` y `backend/src/app.ts`. Pasar T079.
+- [ ] T083 Migrar la vista operativa a las rutas de administración en `frontend/src/admin/ingreso.tsx`, `frontend/src/vuelos/ocupacion.tsx`, `frontend/src/actualizaciones/estado-en-vivo.ts` y `frontend/src/main.tsx`. Reusar la cabina en modo consulta y distinguir pérdida de sesión de desconexión. Pasar T080 y registrar HU-04 en `docs/bitacora.md`.
+
+## Fase 6. Verificación de entrega
+
+- [ ] T084 Ejecutar la validación completa de `docs/specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md`. Comprobar escritorio y teléfono, cliente y administrador, compra individual y agrupada, y migración sobre reservas previas.
+- [ ] T085 Documentar en `README.md` y `docs/bitacora.md` la carga comprobada, el arranque del administrador de demo, los comandos de prueba y la evidencia de cada historia. Publicar mediante PR a `integration`.
+
+## Dependencias y trabajo en paralelo
+
+- T055 y T056 pueden abrir el rojo en paralelo. T057 y T059 son migraciones ordenadas. T060 habilita
+  los borradores que US2 puede sembrar en el adaptador antes de terminar el asistente de US3.
+- Las pruebas de contrato y de navegador pueden escribirse en paralelo dentro de cada historia.
+  La promoción de una historia a verde depende del servidor y las vistas correspondientes.
+- HU-04 puede avanzar después de la lectura de cabina de T069. Coordinar `app.ts`, `main.tsx`,
+  la cabina compartida y el código de eventos. La aceptación de HU-04 con una compra real
+  depende de HU-02 y HU-03.
+- El primer incremento verificable es catálogo, portada y selección de vuelos. La entrega funcional
+  completa incluye cabinas, pago agrupado y panel protegido.

@@ -238,3 +238,15 @@ Actualizamos con `$speckit-constitution` la constitución a 1.2.0. El principio 
 Verificamos que la fuente histórica de Aerocivil incluye códigos, nombres y ciudades de los aeropuertos, y registra trayectos nacionales desde Bogotá hacia Rionegro (MDE), Cali, Cartagena, Barranquilla y Santa Marta. Sus metadatos indican la licencia CC BY-SA 4.0. El catálogo puede tomar esas referencias y documentar su procedencia. Los horarios, tarifas y cupos de la kata se identificarán como simulados. [Tráfico origen-destino](https://www.datos.gov.co/d/gb6w-ynu4)
 
 La revisión comprobó la versión, los seis principios anteriores, la fecha de ratificación y la estructura de la constitución. Quedan para la especificación los selectores de origen y destino, los criterios de carga del catálogo y de los vuelos, y el contenido editorial con imágenes de destinos y promociones de ejemplo.
+
+## 2 de diciembre de 2026 | Diseño de la experiencia nacional de reserva
+
+Ampliamos las cuatro historias con el buscador de aeropuertos colombianos, selección de vuelos de ida y regreso, pasajeros ficticios, cabina por tramo, pago simulado y boletos. El panel administrativo pasa a exigir sesión y muestra el estado de cada plaza y sus totales en vivo. El diseño conserva la prioridad de llegada y aplica el bloqueo y la confirmación del viaje de forma atómica. [Especificación](specs/reservas-vuelos/spec.md) · [Plan](specs/reservas-vuelos/incrementos/experiencia-nacional/plan.md)
+
+Definimos el modelo lógico, los contratos de vistas y datos, y 31 tareas de TDD para el incremento. El backlog T055 a T085 queda junto a los artefactos nuevos y separado de las tareas de convergencia del incremento original. Los datos de prueba incluyen cuatro aeropuertos, seis trayectos, ocho salidas simuladas, dos cabinas y dos pasajeros ficticios. Pasaron siete comprobaciones de esos datos. La especificación contiene 22 requisitos, nueve criterios medibles y los 16 controles de calidad revisados. [Tareas](specs/reservas-vuelos/incrementos/experiencia-nacional/tasks.md) · [Validación](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md)
+
+El siguiente avance implementa las migraciones, el flujo de compra y la sesión administrativa, y ejecuta las pruebas del recorrido sobre la aplicación.
+
+## 2 de diciembre de 2026 | Publicación de tareas en GitHub Projects
+
+Publicamos T055 a T085 como los issues #110 a #140 y verificamos las 31 tarjetas abiertas en `Todo`. Cada issue enlaza a su tarea del incremento y, cuando aplica, a la historia de usuario correspondiente. [Tablero](https://github.com/users/festem200/projects/2/views/1) · [Tareas del incremento](specs/reservas-vuelos/incrementos/experiencia-nacional/tasks.md)
