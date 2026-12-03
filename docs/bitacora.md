@@ -294,6 +294,8 @@ Se aplicaron la infraestructura y la identidad federada en GCP. GKE y Cloud SQL 
 
 Los permisos para publicar imágenes y desplegar en GKE se promovieron hasta `main` y se aplicaron en GCP. Se agregó una comprobación manual y de solo lectura para probar la identidad federada desde el ambiente `main`; no despliega la aplicación. [Seguimiento](https://github.com/festem200/davKata-ReservasVuelos/issues/162)
 
+La comprobación OIDC desde GitHub Actions pasó. Para la demostración sin dominio propio se preparó una IP global y un nombre temporal basado en `sslip.io`; el certificado y la conectividad HTTPS aún deben configurarse y verificarse. [Infraestructura](../infra/README.md)
+
 ## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
 
 Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.
