@@ -88,12 +88,16 @@ export function FormularioTarjeta({ enviando, editar, confirmar }: {
 }) {
   return <form autoComplete="off" onChange={editar} onSubmit={confirmar}>
         <fieldset className="formulario" disabled={enviando}>
-          <label><EtiquetaCampo id="etiqueta-tipo-tarjeta" icono="tarjeta">Tipo de tarjeta</EtiquetaCampo>
-          <select aria-labelledby="etiqueta-tipo-tarjeta" required defaultValue="">
-            <option value="" disabled>Elige un tipo</option>
-            <option value="credito">Crédito</option>
-            <option value="debito">Débito</option>
-          </select></label>
+          <label>
+            <EtiquetaCampo id="etiqueta-tipo-tarjeta" icono="tarjeta">Tipo de tarjeta</EtiquetaCampo>
+            <span className="campo-desplegable">
+              <select aria-labelledby="etiqueta-tipo-tarjeta" required defaultValue="">
+                <option value="" disabled>Elige un tipo</option>
+                <option value="credito">Crédito</option>
+                <option value="debito">Débito</option>
+              </select>
+            </span>
+          </label>
           <label><EtiquetaCampo icono="tarjeta">Número de tarjeta</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{13,19}" maxLength={19} required /></label>
           <label><EtiquetaCampo icono="persona">Nombre del titular</EtiquetaCampo><input maxLength={80} required /></label>
           <label><EtiquetaCampo icono="calendario">Vencimiento</EtiquetaCampo><input placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxLength={5} required /></label>

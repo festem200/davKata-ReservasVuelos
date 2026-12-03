@@ -49,8 +49,8 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 
 Con el contenedor PostgreSQL anterior, crea una base independiente para la demo. La carga usa el mes actual de Bogotá por defecto y acepta un mes explícito en formato `AAAA-MM`.
 
-La carga programa tres salidas diarias para cada uno de los seis trayectos colombianos de la
-demo. En diciembre de 2026 son 558 salidas simuladas. Bogotá a Medellín mantiene las **08:30**,
+La carga programa tres salidas diarias por sentido para los cuatro pares de ciudades de la
+demo. En diciembre de 2026 son 744 salidas simuladas. Bogotá a Medellín mantiene las **08:30**,
 **12:00** y **17:15**, hora de Bogotá. La cabina Airbus A320 tiene 180 plazas en 30 filas,
 con tres asientos a cada lado del pasillo. La actualización de cabinas anteriores conserva códigos,
 estados, reservas y bloqueos. Las recargas posteriores conservan el conteo de plazas.

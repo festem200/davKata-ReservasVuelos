@@ -189,7 +189,9 @@ for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '555
 
     const solicitudes = [];
     otraPestana.on('request', (solicitud) => solicitudes.push(solicitud));
-    await otraPestana.getByLabel('Tipo de tarjeta').selectOption({ label: tipo });
+    const tipoTarjeta = otraPestana.getByLabel('Tipo de tarjeta', { exact: true });
+    await expect(tipoTarjeta).toHaveCSS('appearance', 'none', { timeout: 2000 });
+    await tipoTarjeta.selectOption({ label: tipo });
     await otraPestana.getByLabel('Número de tarjeta', { exact: true }).fill(numero);
     await otraPestana.getByLabel('Nombre del titular', { exact: true }).fill('Pasajera de prueba');
     await otraPestana.getByLabel('Vencimiento', { exact: true }).fill('12/30');

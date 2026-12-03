@@ -86,6 +86,8 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 - [X] T099 Ilustrar la cabecera de resultados de ida y regreso y separar los horarios, número de vuelo, duración y tarifa de las opciones. Verificar la selección en la presentación adaptable.
 - [X] T100 Mostrar los vuelos elegidos en Pasajeros y permitir volver directo a los horarios de cada tramo. Conservar los datos digitados y las elecciones compatibles al regresar al formulario.
 - [X] T101 Mostrar el ingreso o el cierre de sesión en el botón rojo redondeado del encabezado, según el estado de la sesión. Retirar el cierre duplicado de Ocupación.
+- [X] T102 Completar las rutas inversas Cali a Bogotá y Cartagena a Medellín con tres horarios simulados diarios cada una. Recargar diciembre sin duplicar salidas ni alterar reservas y verificar que la selección Bogotá a Cali y regreso llega a Pasajeros.
+- [X] T103 Unificar la altura, el borde, la flecha y el foco de Tipo de tarjeta con el resto del formulario en pago individual y agrupado. Verificar en móvil y escritorio.
 
 ## Dependencias y trabajo en paralelo
 

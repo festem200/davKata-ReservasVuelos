@@ -6,7 +6,7 @@
 | --- | --- |
 | 1. Portada | Identidad DaviAir con una cabecera roja de fondo degradado y el formulario en una tarjeta clara. Solo ida o ida y regreso, origen, destino dependiente, fecha(s), pasajeros y **Buscar vuelos**. Después del buscador, destinos colombianos ilustrados y campaña de demostración. |
 | 2. Vuelo de ida | Cabecera con imagen del destino, ruta, fecha y pasajeros. Las tarjetas muestran salida, llegada, duración, número de vuelo, estado y tarifa total del tramo en COP. Seleccionar una opción elegible y continuar. |
-| 3. Vuelo de regreso | Mantener la cabecera ilustrada con la ruta inversa y la fecha de regreso. Indicar en el resumen qué vuelo se eligió de ida. En solo ida se omite el paso. |
+| 3. Vuelo de regreso | Mantener la cabecera ilustrada con la ruta inversa y la fecha de regreso. Indicar en el resumen qué vuelo se eligió de ida. El calendario de demo ofrece horarios de regreso para cada par de ciudades del catálogo, incluido Cali a Bogotá. Al elegir un regreso válido se pasa a Pasajeros con ambos vuelos. En solo ida se omite el paso. |
 | 4. Pasajeros | Mostrar los vuelos elegidos con número, origen, destino y horarios. **Cambiar horario** abre los resultados del tramo con los filtros precargados. Al cancelar o elegir otro horario se conservan los datos digitados y los tramos compatibles. Un grupo de campos por viajero muestra **Nombre**, **Apellidos**, **Cédula**, **Correo** y **Teléfono**. |
 | 5–6. Cabina de ida y regreso | En escritorio, la leyenda queda a la izquierda, la silueta cenital del avión al centro y el resumen a la derecha. El mapa distingue el frente y la parte trasera y muestra las filas, los pasillos y las plazas del inventario del vuelo. En móvil se elige el pasajero antes de llegar al mapa y la cabina conserva la relación entre filas y columnas. El resumen identifica la ruta, el vuelo, la fecha y el asiento de cada pasajero por tramo. |
 | 7. Pago simulado | Al pulsar **Iniciar pago** se solicita un bloqueo de conjunto. La pantalla presenta tarjetas de ida y regreso con ciudades, número de vuelo, horarios, pasajeros y asientos. Destaca el total en COP y agrupa los plazos aparte del formulario. En teléfono, el resumen aparece antes de la tarjeta. Ante conflicto, se indica la plaza en la cabina correspondiente. |
@@ -18,7 +18,9 @@
   imagen propia, el encabezado de resultados muestra la fotografía de la portada.
 - La pantalla de pago indica **Pago simulado** en el encabezado. El formulario usa las etiquetas
   **Tipo de tarjeta**, **Número de tarjeta**, **Nombre del titular**, **Vencimiento** y
-  **Código de seguridad**.
+  **Código de seguridad**. **Tipo de tarjeta** usa el selector nativo con la misma altura,
+  borde y foco de los demás campos y con la flecha separada del borde y del texto. Aplica al
+  pago individual y al pago agrupado en pantalla estrecha y amplia.
 - Usar una familia de iconos de línea para las etiquetas de campos y los botones de acción. En la
   cabina, el selector de pasajero agrupa un avatar de perfil, el número y el nombre. El botón
   activo cambia de color y conserva `aria-pressed`. Los iconos son decorativos y el texto visible

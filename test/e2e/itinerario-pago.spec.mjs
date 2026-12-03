@@ -90,18 +90,26 @@ test('dos pasajeros completan un viaje, recargan el pago y recuperan ambos bolet
     await expect(resumen.getByText('Asiento 12A', { exact: true })).toBeVisible();
     await expect(resumen.locator('time')).toHaveCount(4);
     await expect(pagina.getByRole('region', { name: 'Plazos de la reserva' }).locator('time')).toHaveCount(2);
-    for (const width of [320, 1440]) {
+    const tipo = tarjeta.getByLabel('Tipo de tarjeta', { exact: true });
+    const numero = tarjeta.getByLabel('Número de tarjeta', { exact: true });
+    for (const width of [320, 375, 1440]) {
       await pagina.setViewportSize({ width, height: 900 });
       expect(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const [viajeCaja, tarjetaCaja] = await Promise.all([resumen.boundingBox(), tarjeta.boundingBox()]);
-      if (width === 320) expect(viajeCaja.y + viajeCaja.height).toBeLessThan(tarjetaCaja.y);
+      if (width <= 375) expect(viajeCaja.y + viajeCaja.height).toBeLessThan(tarjetaCaja.y);
       else expect(viajeCaja.x + viajeCaja.width).toBeLessThan(tarjetaCaja.x);
+      const [tipoCaja, numeroCaja] = await Promise.all([tipo.boundingBox(), numero.boundingBox()]);
+      expect(tipoCaja.height).toBeGreaterThanOrEqual(44);
+      expect(tipoCaja.height).toBeCloseTo(numeroCaja.height);
+      await expect(tipo).toHaveCSS('border-color', await numero.evaluate((campo) => getComputedStyle(campo).borderColor));
     }
+    await expect(tipo).toHaveCSS('appearance', 'none', { timeout: 2000 });
     await pagina.reload();
     await expect(pagina.getByRole('heading', { name: 'Pago simulado', exact: true })).toBeVisible();
     await expect(pagina.getByText('Usa únicamente datos de tarjeta ficticios.', { exact: true })).toHaveCount(0);
     for (const campo of ['Tipo de tarjeta', 'Número de tarjeta', 'Nombre del titular', 'Vencimiento', 'Código de seguridad']) {
-      await expect(pagina.getByLabel(campo, { exact: true }).locator('..').locator('svg[aria-hidden="true"]')).toBeVisible();
+      const etiqueta = pagina.locator('label').filter({ has: pagina.getByLabel(campo, { exact: true }) });
+      await expect(etiqueta.locator('svg[aria-hidden="true"]')).toBeVisible();
     }
     await expect(pagina.getByRole('button', { name: 'Confirmar reserva', exact: true }).locator('svg[aria-hidden="true"]')).toBeVisible();
     await pagina.getByLabel('Tipo de tarjeta').selectOption('credito');
