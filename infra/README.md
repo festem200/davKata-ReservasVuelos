@@ -1,6 +1,8 @@
 # Infraestructura temporal
 
-La configuración define la VPC, la subred con rangos de Pods y servicios, el acceso privado a servicios, el registro de imágenes, un clúster GKE Autopilot y PostgreSQL privado. La región inicial es Santiago; falta comparar latencia desde Colombia. **No se ha aplicado ni despliega todavía la aplicación.**
+La configuración define la VPC, la subred con rangos de Pods y servicios, el acceso privado a servicios, el registro de imágenes, un clúster GKE Autopilot y PostgreSQL privado. Estos recursos ya se aplicaron en Santiago; falta comparar la latencia desde Colombia y desplegar la aplicación. Los cambios posteriores requieren revisión y aplicación por separado.
+
+Para la demo se reserva una IP pública global y se propone un nombre temporal basado en `sslip.io`. El nombre depende de un servicio DNS externo; no incluye certificado. El ingreso HTTPS y el certificado administrado se configuran por separado y deben verificarse antes de publicar credenciales o usar la aplicación.
 
 Para validar sin acceder a GCP: `terraform -chdir=infra init -backend=false`, `terraform -chdir=infra fmt -check` y `terraform -chdir=infra validate`. El estado de producción usa el bucket privado y versionado `kata-e1-reserva-vuelo-tfstate-662158291646`, creado como bootstrap fuera de Terraform. Antes de aplicar se debe revisar el plan, el costo y el procedimiento de retirada. No guardar estado ni credenciales en Git; preservar el bucket de estado hasta terminar la retirada.
 
