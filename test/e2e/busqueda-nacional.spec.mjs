@@ -65,6 +65,43 @@ test('la ida y regreso identifica el tramo inverso que sale demasiado temprano',
   }
 });
 
+for (const [origen, destino, ida, regreso] of [
+  [['Bogotá', 'BOG'], ['Cali', 'CLO'], 'DEMO-BL-01', 'DEMO-LB-01'],
+  [['Medellín', 'MDE'], ['Cartagena', 'CTG'], 'DEMO-MC-01', 'DEMO-CM-01'],
+]) {
+  test('se puede elegir el regreso de ' + destino[0] + ' a ' + origen[0] + ' y avanzar a Pasajeros', async ({ page }) => {
+    const entorno = await crearEscenario({ nacional: true });
+    try {
+      await page.setViewportSize({ width: 375, height: 780 });
+      await page.goto(entorno.url);
+      await page.getByLabel('Ida y regreso').check();
+      await escogerAeropuerto(page, 'Origen', ...origen);
+      await escogerAeropuerto(page, 'Destino', ...destino);
+      await page.getByLabel('Salida', { exact: true }).fill('2026-12-15');
+      await page.getByLabel('Regreso', { exact: true }).fill('2026-12-17');
+      await page.getByRole('button', { name: 'Buscar vuelos' }).click();
+      const consultaRegreso = page.waitForResponse((respuesta) => {
+        const url = new URL(respuesta.url());
+        return url.pathname === '/api/vuelos' && url.searchParams.get('origen') === destino[1]
+          && url.searchParams.get('destino') === origen[1];
+      });
+      await page.getByRole('button', { name: 'Elegir vuelo ' + ida, exact: true }).click();
+
+      expect((await consultaRegreso).status()).toBe(200);
+      const opciones = page.getByRole('region', { name: 'Vuelos de regreso', exact: true });
+      await expect(opciones.locator('header time')).toHaveAttribute('datetime', '2026-12-17');
+      await expect(opciones.getByRole('alert')).toHaveCount(0);
+      await opciones.getByRole('button', { name: 'Elegir vuelo ' + regreso, exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Pasajeros', exact: true })).toBeVisible();
+      const resumen = page.getByRole('region', { name: 'Vuelos elegidos', exact: true });
+      await expect(resumen.getByRole('heading', { name: 'Ida · Vuelo ' + ida })).toBeVisible();
+      await expect(resumen.getByRole('heading', { name: 'Regreso · Vuelo ' + regreso })).toBeVisible();
+    } finally {
+      await entorno.cerrar();
+    }
+  });
+}
+
 test('los controles del buscador se redistribuyen sin superponerse en ambos tipos de viaje', async ({ page }) => {
   const entorno = await crearEscenario({ nacional: true });
   try {

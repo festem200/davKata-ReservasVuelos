@@ -97,7 +97,8 @@ input, select {
 @media (min-width: 58rem) { .filtros { grid-template-columns: 1fr 1fr 1.25fr auto; } }
 .selector label { display: block; margin-bottom: .35rem; font-weight: 650; }
 .campo-desplegable { display: grid; position: relative; min-inline-size: 0; }
-.campo-desplegable input { padding-inline-end: 2.5rem; }
+.campo-desplegable :is(input, select) { padding-inline-end: 2.5rem; }
+.campo-desplegable select { appearance: none; }
 .campo-desplegable::after {
   content: "";
   position: absolute;

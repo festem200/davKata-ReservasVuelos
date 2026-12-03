@@ -361,3 +361,11 @@ Los resultados presentan un banner con la imagen de Cartagena o Medellín cuando
 El pago agrupado presenta un resumen ilustrado por tramo con fechas, pasajeros, asientos e importes. Los plazos y el total simulado en COP tienen espacios propios. Se simplificaron las etiquetas de tarjeta en ambos recorridos. [Etiquetas](https://github.com/festem200/davKata-ReservasVuelos/issues/191) · [Resumen](https://github.com/festem200/davKata-ReservasVuelos/issues/192)
 
 Las pruebas iniciales identificaron la ausencia de estos controles y del archivo accesible del icono. Pasaron TypeScript, 49 pruebas de Node y 27 de Chromium. Revisamos el pago a 375 y 1440 píxeles, los resultados de Bogotá a Cartagena con tres horarios, la vista de pasajeros y el encabezado con sesión activa. El incremento queda preparado para verificación en laboratorio después de integrar el cambio. [Contrato de vistas](specs/reservas-vuelos/incrementos/experiencia-nacional/contracts/ui.md)
+
+## 3 de diciembre de 2026 | Regresos de la demo y selector de tarjeta
+
+La consulta de Cali a Bogotá respondía con un error de destino porque faltaba el trayecto inverso en el catálogo. Cartagena a Medellín tenía la misma brecha. Se añadieron ambos trayectos al catálogo y al calendario simulado, con tres salidas diarias por sentido para los cuatro pares de ciudades. La recarga de diciembre agregó 186 salidas a la demo local y la repetición agregó cero. Comprobamos que el regreso de Cali a Bogotá del 17 de diciembre permite elegir un horario y llegar a Pasajeros con los dos vuelos. [T102](https://github.com/festem200/davKata-ReservasVuelos/issues/200)
+
+WebKit mostraba el selector de tarjeta a 23 píxeles de alto. Ahora comparte el borde y el foco de los campos del formulario y la flecha del selector de Ocupación. En WebKit, el selector y el campo de número de tarjeta midieron 44 píxeles a 375 y 1440 píxeles de ancho. Validamos crédito y débito. [T103](https://github.com/festem200/davKata-ReservasVuelos/issues/201)
+
+Pasaron TypeScript, la compilación, 49 pruebas de Node, 7 verificaciones del fixture, 29 pruebas de Chromium y 5 de WebKit. La base de demo de cada ambiente debe cargar el calendario actualizado para ofrecer los dos regresos nuevos. [Guía de validación](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md)
