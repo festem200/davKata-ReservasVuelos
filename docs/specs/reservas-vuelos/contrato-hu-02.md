@@ -23,4 +23,6 @@ El servidor registra el orden de recepción por vuelo y asiento antes de procesa
 
 `GET /api/vuelos/{vueloId}/eventos` abre un canal SSE. Al confirmarse el cambio en PostgreSQL, el servidor publica `asiento.actualizado` con `vueloId`, `asientoId` y `estado`. El navegador actualiza el mapa al recibir ese evento. El identificador del bloqueo se entrega en la respuesta al comprador.
 
-Al cumplir los 10 minutos sin confirmación, se libera el bloqueo vigente y se comunica el estado `disponible`. Quedan pendientes el umbral y las acciones de inactividad, la titularidad para confirmar el pago y los detalles de sincronización al reconectar el canal. La prueba de prioridad usa dos sesiones de prueba y se puede llevar a verde con la lectura inicial, el inicio de pago y la persistencia del bloqueo.
+Si la reserva sigue sin confirmar, se libera el bloqueo al llegar a 10 minutos desde su concesión o a 3 minutos sin que el titular edite el formulario de pago, lo que ocurra primero. Editar un campo reinicia el contador de inactividad y el vencimiento absoluto mantiene su plazo. La liberación comunica el estado `disponible`. [Regla funcional de inactividad](spec.md#hu-02-seleccionar-y-bloquear-un-asiento)
+
+Quedan pendientes cómo se registra una edición en el contrato del flujo de pago, la titularidad para confirmar el pago y los detalles de sincronización al reconectar el canal. La prueba de prioridad usa dos sesiones de prueba y se puede llevar a verde con la lectura inicial, el inicio de pago y la persistencia del bloqueo.

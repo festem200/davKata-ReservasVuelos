@@ -1,6 +1,6 @@
 # Plan de pruebas funcionales y TDD
 
-Esta matriz convierte los 14 criterios de la [especificación funcional](spec.md) en casos de prueba. Antes de implementar cada incremento, se acuerdan el contrato y los casos funcionales, se escribe la primera prueba del comportamiento y se verifica que falle por el motivo esperado. Luego se implementa lo mínimo para que pase y se refactoriza con las pruebas en verde. [Ciclo de TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
+Esta matriz vincula los criterios de la [especificación funcional](spec.md) con los casos de prueba por historia. Antes de implementar cada incremento, se acuerdan el contrato y los casos funcionales, se escribe la primera prueba del comportamiento y se verifica que falle por el motivo esperado. Luego se implementa lo mínimo para que pase y se refactoriza con las pruebas en verde. [Ciclo de TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
 
 ## Ejecutar la fase roja
 
@@ -13,7 +13,7 @@ npm test
 npm run test:e2e
 ```
 
-`npm test` incluye dominio, estado del frontend y API. `npm run test:e2e` abre Chromium y separa las sesiones de navegador. En el estado inicial, el entorno de prueba responde `501` frente a peticiones de la aplicación pendiente y las pruebas unitarias señalan el módulo pendiente. Los casos de inactividad usan umbrales simulados de dos y tres minutos para comprobar que el comportamiento depende de la configuración. El umbral y las acciones que cuentan en la aplicación siguen pendientes de definición.
+`npm test` incluye dominio, estado del frontend y API. `npm run test:e2e` abre Chromium y separa las sesiones de navegador. En el estado inicial, el entorno de prueba responde `501` frente a peticiones de la aplicación pendiente y las pruebas unitarias señalan el módulo pendiente. Los casos de inactividad usan umbrales simulados de dos y tres minutos para comprobar que el comportamiento depende de la configuración. La regla de la aplicación queda fijada en FR-006 en tres minutos sin editar el formulario de pago. [Especificación funcional](spec.md#hu-02-seleccionar-y-bloquear-un-asiento)
 
 Para concentrarse en el primer comportamiento del incremento, se puede filtrar el caso de prioridad por llegada.
 
@@ -25,7 +25,7 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 
 - **Dominio y frontend.** Las pruebas unitarias esperan `puedeLiberarPorVencimiento` en `backend/src/reservas/vencimiento.ts` y `reducirMapa` en `frontend/src/reservas/estado-mapa.ts`. Son puntos de entrada iniciales de prueba; sus acciones y resultados quedan descritos en las aserciones.
 - **API y navegador.** El punto de conexión será `crearEntornoDePruebas` en `backend/test/adaptador.ts`. Recibe el conjunto de datos de prueba, un reloj controlable y el observador de recepción para la prueba de prioridad. Debe levantar la API en un puerto efímero, preparar PostgreSQL de pruebas, proporcionar las credenciales de cada sesión y cerrar los recursos al finalizar. El [contrato inicial del entorno](test-entorno.md) describe sus métodos.
-- **Interfaz.** Los casos de Chromium usan las pantallas de búsqueda, mapa y ocupación, con etiquetas accesibles y selectores estables. Las rutas, los campos HTTP/SSE y los selectores elegidos son el contrato inicial de las pruebas, basado en los [ejemplos de integración](../../ejemplos-integracion.md). Las decisiones pendientes de titularidad e inactividad siguen en la especificación.
+- **Interfaz.** Los casos de Chromium usan las pantallas de búsqueda, mapa y ocupación, con etiquetas accesibles y selectores estables. Las rutas, los campos HTTP/SSE y los selectores elegidos son el contrato inicial de las pruebas, basado en los [ejemplos de integración](../../ejemplos-integracion.md). El mecanismo de titularidad y el registro de las ediciones del formulario siguen pendientes en el contrato de HU-02.
 
 ## Casos de prueba por historia
 
@@ -45,6 +45,12 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 | HU-04.2 | Liberar un bloqueo por vencimiento y repetir con la inactividad simulada. Verificar que bloqueados disminuye en uno y disponibles aumenta en uno. | Integración de API |
 | HU-04.3 | Confirmar una reserva con bloqueo vigente. Verificar que bloqueados disminuye en uno y ocupados aumenta en uno. | Integración de API |
 | HU-04.4 | Mantener abierta la vista de ocupación. Aplicar bloqueo, liberación y confirmación en escenarios controlados y comprobar que los totales cambian en vivo. | Extremo a extremo |
+
+Antes de implementar la búsqueda y el panel, cubrir FR-011 con un reloj controlado. Probar una consulta para ayer, dos salidas de hoy a ambos lados de la hora actual y una salida que pase entre mostrarla y seleccionarla. Comprobar también el acceso directo a un vuelo cuya salida ya pasó.
+
+Antes de implementar HU-02.5, ampliar su verificación con una edición que reinicie el contador y una secuencia de ediciones que llegue al máximo de 10 minutos desde la concesión. La liberación debe respetar el primer límite que se cumpla.
+
+Antes de implementar el pago simulado de HU-03, ampliar la verificación con un recorrido por tipo de tarjeta ficticia. Cada recorrido debe mostrar el boleto y su código en la aplicación, con cero cobros y cero notificaciones externas.
 
 La [especificación del panel de HU-04](dashboard-hu-04.md#cobertura-tdd) detalla los casos de selección de vuelo y reconexión que se añadirán antes de implementar esa navegación.
 
