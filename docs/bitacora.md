@@ -437,4 +437,4 @@ El paquete ocupa aproximadamente 11 MB y sus referencias locales están completa
 
 ## 3 de diciembre de 2026 | Retiro del botón Guion
 
-Quitamos el botón Guion y el cuadro de diálogo asociado del pie de la presentación, manteniendo las notas internas de cada escena. Dejamos el control de pantalla completa y la navegación. Pendiente: integrar el cambio y verificar la versión publicada.
+Quitamos el botón Guion y el cuadro de diálogo asociado del pie de la presentación, manteniendo las notas internas de cada escena. Dejamos el control de pantalla completa y la navegación. El PR #236 quedó integrado y la versión pública responde con HTTP 200; comprobamos que conserva las 13 escenas y no presenta errores de JavaScript. Pendiente: ninguno.
