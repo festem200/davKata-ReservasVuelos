@@ -10,6 +10,7 @@ import { crearCanal } from './actualizaciones/canal.ts';
 import { montarActualizaciones } from './actualizaciones/rutas.ts';
 import { registrarActividad } from './reservas/actividad.ts';
 import { crearExpiraciones } from './reservas/expiraciones.ts';
+import { servicioDePago } from './reservas/pago.ts';
 import { servicioDeBloqueos } from './reservas/servicio.ts';
 import type { AvisoInicioPago } from './reservas/servicio.ts';
 import { montarReservas } from './reservas/rutas.ts';
@@ -50,7 +51,8 @@ export function crearAplicacion({ pool, secreto, ahora = relojDelSistema, fronte
   });
   montarActualizaciones(api, canal);
   montarVuelos(api, pool, ahora);
-  montarReservas(api, sesion.exigirEscritura, iniciarPago, registrarActividad(pool, ahora, expiraciones.reprogramar));
+  const pago = servicioDePago(pool, ahora, canal.publicarAsiento, expiraciones.reprogramar);
+  montarReservas(api, sesion, iniciarPago, registrarActividad(pool, ahora, expiraciones.reprogramar), pago);
   api.use(() => { throw new ErrorPublico('RECURSO_NO_ENCONTRADO'); });
   if (frontend) {
     app.use('/assets', express.static(frontend + '/assets', { immutable: true, maxAge: '1y', fallthrough: false }));

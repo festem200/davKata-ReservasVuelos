@@ -34,3 +34,25 @@ button:disabled { cursor: default; }
 .asiento:disabled { background: #e5ecf5; color: #344861; }
 .asiento[aria-pressed="true"] { border-color: var(--azul); box-shadow: inset 0 0 0 2px var(--azul); background: #e5eeff; }
 [role="alert"] { color: #922729; }
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  max-width: 48rem;
+  padding: clamp(1rem, 4vw, 2.25rem);
+}
+.datos { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1.25rem; }
+.datos dt { color: #475569; }
+.datos dd { margin: .1rem 0 0; font-weight: 700; }
+.codigo { overflow-wrap: anywhere; }
+.formulario { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1rem; align-items: end; }
+.formulario label { display: grid; gap: .25rem; font-weight: 650; }
+input, select {
+  color: inherit;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: .4rem;
+  padding: .45rem .65rem;
+  width: 100%;
+}
+@media (min-width: 40rem) { .formulario { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

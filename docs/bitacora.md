@@ -194,3 +194,9 @@ Verificamos el rojo de persistencia y sesión. PostgreSQL 18.7 pasó las restric
 Con el adaptador activo, el rojo inicial de la lectura fue `404`. Tras implementar el mapa, ambas variantes llegaron al registro pendiente del inicio de pago. La cola por asiento y la transacción con bloqueo de fila hicieron pasar los dos órdenes de HU-02.3. Las lecturas de disponibilidad y ocupación usan la misma instantánea de inventario. Adelantamos la lectura de totales para verificar que HU-02.1 conserva la ocupación al seleccionar.
 
 Pasaron 14 pruebas de Node para prioridad, sesión de actividad, reinicio, plazos, SSE y reductor, y cuatro casos de Chromium para selección provisional, bloqueo y liberación sin recarga. La siguiente historia implementa la continuación del pago y la confirmación. [Tareas T012 a T024](specs/reservas-vuelos/tasks.md)
+
+## 2 de diciembre de 2026 | Pago simulado y boleto
+
+Reproducimos el rojo de continuación, confirmación y obtención del boleto. La confirmación comprueba titularidad, salida y vigencia después del bloqueo de fila. Crea la reserva y consume el bloqueo dentro de la misma transacción. La respuesta privada de bloqueo terminado incluye el vuelo para regresar al mapa, incluso desde un enlace directo.
+
+Pasaron nueve pruebas de Node de pago, actividad y concurrencia, y siete casos de Chromium de HU-02 y HU-03. El navegador conservó el plazo al recargar o abrir otra pestaña. En ambos tipos de tarjeta, los avisos de actividad enviaron un cuerpo vacío y la confirmación envió solo el indicador ficticio. Las solicitudes observadas durante el pago usaron el origen de la aplicación. [Tareas T025 a T031](specs/reservas-vuelos/tasks.md)

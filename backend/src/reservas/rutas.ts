@@ -1,6 +1,9 @@
+import { json } from 'express';
 import type { RequestHandler, Router } from 'express';
 import { ErrorPublico, idDeBloqueo, identificador } from '../http/errores.ts';
 import type { registrarActividad } from './actividad.ts';
+import type { crearSesion } from '../http/sesion.ts';
+import type { servicioDePago } from './pago.ts';
 import type { servicioDeBloqueos } from './servicio.ts';
 
 const exigirSinCuerpo: RequestHandler = (req, _res, next) => {
@@ -12,10 +15,23 @@ const exigirSinCuerpo: RequestHandler = (req, _res, next) => {
 
 export function montarReservas(
   api: Router,
-  exigirEscritura: RequestHandler,
+  sesion: ReturnType<typeof crearSesion>,
   iniciarPago: ReturnType<typeof servicioDeBloqueos>,
   editar: ReturnType<typeof registrarActividad>,
+  pago: ReturnType<typeof servicioDePago>,
 ) {
+  const { exigirEscritura } = sesion;
+  api.get('/bloqueos/:bloqueoId', async (req, res) => {
+    const titular = sesion.leer(req);
+    if (!titular) throw new ErrorPublico('RECURSO_NO_ENCONTRADO');
+    res.json(await pago.continuar(idDeBloqueo(req.params.bloqueoId), titular));
+  });
+  api.post('/bloqueos/:bloqueoId/confirmacion', exigirEscritura, json({ limit: '1kb' }), async (req, res) => {
+    if (req.body?.pagoFicticio !== true || Object.keys(req.body).length !== 1) {
+      throw new ErrorPublico('ENTRADA_INVALIDA', { campos: ['pagoFicticio'] });
+    }
+    res.status(201).json(await pago.confirmar(idDeBloqueo(req.params.bloqueoId), res.locals.sesion));
+  });
   api.post('/bloqueos/:bloqueoId/actividad', exigirEscritura, exigirSinCuerpo, async (req, res) => {
     res.json(await editar(idDeBloqueo(req.params.bloqueoId), res.locals.sesion));
   });

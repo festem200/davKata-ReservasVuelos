@@ -13,7 +13,7 @@ export function registrarActividad(pool: Pool, ahora: Reloj, actualizarPlazos: (
       await tomarAsiento(cliente, objetivo.vuelo_id, objetivo.asiento_id);
       const actual = await leerBloqueoTitular(cliente, bloqueoId, sesion);
       const instante = ahora();
-      if (actual.estado !== 'activo' || vencido(actual, instante)) throw new ErrorPublico('BLOQUEO_NO_VIGENTE');
+      if (actual.estado !== 'activo' || vencido(actual, instante)) throw new ErrorPublico('BLOQUEO_NO_VIGENTE', { vueloId: actual.vuelo_id });
       const { rows } = await cliente.query<BloqueoPersistido>(`
         UPDATE bloqueos
         SET ultima_edicion_en=GREATEST(ultima_edicion_en, $2),

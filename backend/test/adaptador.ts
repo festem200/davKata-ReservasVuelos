@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
+import type { PoolClient } from 'pg';
 import { fileURLToPath } from 'node:url';
 import type { AvisoInicioPago } from '../src/reservas/servicio.ts';
 import { crearAplicacion } from '../src/app.ts';
@@ -88,6 +89,19 @@ export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs,
             sameSite: 'Lax' as const,
           }],
         } };
+      },
+      async conClienteDePruebas<T>(ejecutar: (cliente: PoolClient) => Promise<T>) {
+        const cliente = await pool.connect();
+        try {
+          return await ejecutar(cliente);
+        } finally {
+          try {
+            await cliente.query('ROLLBACK');
+            cliente.release();
+          } catch (error) {
+            cliente.release(error instanceof Error ? error : true);
+          }
+        }
       },
       procesarVencimientos: () => aplicacion.procesarVencimientos(),
       async reiniciarAplicacion() {

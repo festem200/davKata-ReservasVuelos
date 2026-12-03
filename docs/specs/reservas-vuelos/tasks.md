@@ -58,16 +58,16 @@
 
 ### Pruebas primero
 
-- [ ] T025 [US2] Escribir en `backend/test/confirmacion.test.mjs` pruebas rojas de los contratos `GET /api/bloqueos/{bloqueoId}` y `POST /api/bloqueos/{bloqueoId}/confirmacion` para titular, otra sesión, salida pasada y verificación después de vencer. Reusar los casos HU-03.1 y HU-03.3 de `backend/test/reservas-api.test.mjs` para código y unicidad.
-- [ ] T026 [P] [US2] Ampliar en `test/e2e/reservas.spec.mjs` los casos rojos de pago ficticio de crédito y débito, recarga y pestañas, boleto en la aplicación y datos que se envían. Reusar HU-03.2 para observar el asiento ocupado en la otra sesión.
+- [X] T025 [US2] Escribir en `backend/test/confirmacion.test.mjs` pruebas rojas de los contratos `GET /api/bloqueos/{bloqueoId}` y `POST /api/bloqueos/{bloqueoId}/confirmacion` para titular, otra sesión, salida pasada y verificación después de vencer. Reusar los casos HU-03.1 y HU-03.3 de `backend/test/reservas-api.test.mjs` para código y unicidad.
+- [X] T026 [P] [US2] Ampliar en `test/e2e/reservas.spec.mjs` los casos rojos de pago ficticio de crédito y débito, recarga y pestañas, boleto en la aplicación y datos que se envían. Reusar HU-03.2 para observar el asiento ocupado en la otra sesión.
 
 ### Implementación y comprobación
 
-- [ ] T027 [US2] Implementar la lectura de titular y la confirmación atómica en `backend/src/reservas/pago.ts`, verificando salida y vigencia con el reloj tomado tras bloquear la fila. Crear la reserva y consumir el bloqueo en la misma transacción según [data-model.md](data-model.md#transiciones-del-inventario) para `Bloqueo.sesionTitularId`, `Bloqueo.estado`, `Bloqueo.finalizadoEn`, `Reserva.codigoReserva`, `Reserva.bloqueoId` y `Reserva.confirmadaEn`. Publicar ocupación después del commit.
-- [ ] T028 [US2] Exponer las operaciones de continuación y confirmación en `backend/src/reservas/rutas.ts`. Aplicar la respuesta privada de titularidad, la forma de `pagoFicticio`, el retorno de `codigoReserva` y los rechazos previstos en [el contrato HTTP](contracts/http-sse.md#bloqueo-continuación-y-confirmación). Pasar T025.
-- [ ] T029 [US2] Implementar `frontend/src/reservas/pago.tsx` y la vista de boleto en `frontend/src/reservas/boleto.tsx`. Mantener los valores de tarjeta en la vista, coordinar los avisos de edición y enviar solo el indicador de pago ficticio.
-- [ ] T030 [US2] Enlazar `/pago/:bloqueoId` desde el mapa en `frontend/src/main.tsx` y `frontend/src/reservas/mapa.tsx`. Rehidratar el bloqueo con su plazo original y aplicar las orientaciones de salida, vencimiento y sesión ajena del [contrato de vistas](contracts/ui.md#pago-simulado-y-boleto).
-- [ ] T031 [US2] Ejecutar T025 y T026 en verde, refactorizar y verificar una reserva por asiento, aviso al observador y cero envíos externos en `backend/test/confirmacion.test.mjs` y `test/e2e/reservas.spec.mjs`. Registrar el resultado en `docs/bitacora.md`.
+- [X] T027 [US2] Implementar la lectura de titular y la confirmación atómica en `backend/src/reservas/pago.ts`, verificando salida y vigencia con el reloj tomado tras bloquear la fila. Crear la reserva y consumir el bloqueo en la misma transacción según [data-model.md](data-model.md#transiciones-del-inventario) para `Bloqueo.sesionTitularId`, `Bloqueo.estado`, `Bloqueo.finalizadoEn`, `Reserva.codigoReserva`, `Reserva.bloqueoId` y `Reserva.confirmadaEn`. Publicar ocupación después del commit.
+- [X] T028 [US2] Exponer las operaciones de continuación y confirmación en `backend/src/reservas/rutas.ts`. Aplicar la respuesta privada de titularidad, la forma de `pagoFicticio`, el retorno de `codigoReserva` y los rechazos previstos en [el contrato HTTP](contracts/http-sse.md#bloqueo-continuación-y-confirmación). Pasar T025.
+- [X] T029 [US2] Implementar `frontend/src/reservas/pago.tsx` y la vista de boleto en `frontend/src/reservas/boleto.tsx`. Mantener los valores de tarjeta en la vista, coordinar los avisos de edición y enviar solo el indicador de pago ficticio.
+- [X] T030 [US2] Enlazar `/pago/:bloqueoId` desde el mapa en `frontend/src/main.tsx` y `frontend/src/reservas/mapa.tsx`. Rehidratar el bloqueo con su plazo original y aplicar las orientaciones de salida, vencimiento y sesión ajena del [contrato de vistas](contracts/ui.md#pago-simulado-y-boleto).
+- [X] T031 [US2] Ejecutar T025 y T026 en verde, refactorizar y verificar una reserva por asiento, aviso al observador y cero envíos externos en `backend/test/confirmacion.test.mjs` y `test/e2e/reservas.spec.mjs`. Registrar el resultado en `docs/bitacora.md`.
 
 ## Fase 5. US3 · HU-01 Buscar vuelos (P3)
 
