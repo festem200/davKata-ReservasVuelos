@@ -172,3 +172,11 @@ Verificamos las 46 tarjetas con estado `Todo`, ambas fechas y sus asignaciones. 
 ## 2 de diciembre de 2026 | Criterios de ciberseguridad
 
 Documentamos la denegación de inventario (OWASP OAT-021), DoS y los controles de titularidad, integridad de reservas, sesión, validación, protección de datos y operación. Vinculamos la evidencia esperada con TDD y el checklist de salida. Los umbrales de frecuencia, las cuotas de bloqueo y WAF quedan como decisiones de diseño. [Criterios de seguridad](seguridad.md)
+
+## 2 de diciembre de 2026 | Diagramas de diseño para revisión
+
+Preparamos los diagramas del monolito modular, el despliegue en AWS y el modelo lógico PostgreSQL. Usamos los archivos editables de draw.io y las vistas PNG de `davKata-CoreEcommerce` como referencia de formato. Vinculamos las vistas con los contratos vigentes y con los criterios de ciberseguridad. [Diagramas](diagrams/README.md)
+
+El diseño de AWS muestra HTTPS en el ALB, ECS y RDS en redes privadas, permisos OIDC, secretos y registros. Conserva una sola tarea en la demo. La evolución propuesta incorpora un punto común de orden por asiento, una tabla *outbox* transaccional y distribución a cada tarea para SSE. Quedan por definir la salida de red desde ECS, la adopción de WAF y los servicios de coordinación y distribución para varias tareas. [Seguridad en AWS](aws.md#seguridad-del-despliegue) · [Escalamiento](aws.md#evolución-con-varias-tareas)
+
+Exportamos los tres archivos con draw.io y revisamos visualmente sus PNG. Validamos las referencias de las celdas en XML, las imágenes y los enlaces locales de los documentos de diseño. El incremento queda listo para revisar antes de implementar.

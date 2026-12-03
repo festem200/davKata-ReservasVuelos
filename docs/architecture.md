@@ -22,12 +22,9 @@ Elegimos un **monolito modular** para el backend, con Node.js, Express y TypeScr
 | Módulo de actualizaciones | Difundir por SSE los cambios confirmados a las sesiones del vuelo. |
 | PostgreSQL | Guardar el estado vigente y aplicar las transiciones de asientos y reservas en transacciones. |
 
-```mermaid
-flowchart LR
-  UI["React en el navegador"] -->|"Consultas e inicio de pago por HTTP"| API["API Express · vuelos, reservas y actualizaciones"]
-  API -->|"Cambios confirmados por SSE"| UI
-  API -->|"Lecturas y transacciones"| DB[("PostgreSQL")]
-```
+![Arquitectura propuesta de la aplicación. React se comunica por HTTP y SSE con el monolito modular Express, que usa PostgreSQL.](diagrams/diagrama-arquitectura.png)
+
+[Fuente editable en draw.io](diagrams/diagrama-arquitectura.drawio) · [Ver los tres diagramas](diagrams/README.md)
 
 ### Por qué un monolito modular
 
@@ -65,7 +62,7 @@ La selección del asiento es provisional. Cuando dos sesiones intentan iniciar e
 2. **Persistencia.** Usar PostgreSQL para comprobar la disponibilidad y guardar el bloqueo en una operación atómica. El servidor procesa las solicitudes según el orden registrado y responde después de que la base de datos confirma el resultado. [Transacciones en PostgreSQL](https://www.postgresql.org/docs/current/tutorial-transactions.html)
 3. **Actualización en vivo.** El cliente consulta e inicia el pago mediante HTTP. Usar Server-Sent Events (SSE) para que el servidor publique a las sesiones del vuelo los cambios ya guardados. Al reconectar, el cliente recupera el estado vigente y vuelve a recibir las actualizaciones. [Estándar de Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
 
-Si el despliegue requiere varias instancias, el orden de recepción necesita coordinación compartida.
+Si el despliegue requiere varias instancias, el orden de recepción necesita coordinación compartida y cada instancia necesita recibir los cambios confirmados para difundirlos a sus clientes SSE. [Evolución con varias tareas](aws.md#evolución-con-varias-tareas)
 
 ## Denegación de inventario y sustentación
 
