@@ -212,3 +212,9 @@ Pasaron tres casos de API y cuatro de Chromium, incluidos los cambios a retrasad
 La lista de vuelos consultables falló con `404` en el rojo. La lectura de totales ya pasaba porque el MVP la necesitaba para comprobar la selección provisional. Agregamos la navegación del panel, el selector y los totales del vuelo activo. Ajustamos la asociación de la etiqueta del selector y repetimos la suite en Chromium.
 
 Pasaron seis casos de API y cuatro de Chromium. Se comprobaron las tres transiciones, un bloqueo ocurrido durante el corte de SSE, el cambio de vuelo sin recarga y el rechazo del acceso directo a un vuelo que ya salió. [Tareas T038 a T042](specs/reservas-vuelos/tasks.md)
+
+## 2 de diciembre de 2026 | Validación local de la demo
+
+Configuramos la carga idempotente de vuelos, la compilación de React y el arranque de Express con PostgreSQL. Reproducimos y corregimos la pérdida de reconexión tras un `503` transitorio. Revisamos los errores públicos y el alcance del pago ficticio. La demo se ejecutó con una base distinta de la de pruebas. En dos contextos de Chromium se comprobó búsqueda, selección, bloqueo, pago, boleto y ocupación. La revisión adaptable incluyó 375, 768, 1024 y 1440 píxeles.
+
+Node.js 24 y PostgreSQL 18.7 ejecutaron 31 pruebas de Node y 15 de Chromium en verde. También pasaron TypeScript, la compilación y la auditoría de dependencias de producción. La versión candidata de integración es `0.1.0-alpha.1`. Sigue la comprobación de su imagen y la preparación de evidencia para AWS. [Guía de inicio](specs/reservas-vuelos/quickstart.md)

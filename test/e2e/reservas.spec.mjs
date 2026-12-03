@@ -227,13 +227,19 @@ test('HU-04 recupera un bloqueo ocurrido durante la desconexión SSE', async ({ 
   await comprobarOcupacion(pagina, { disponibles: 3, bloqueados: 0, ocupados: 0 });
   const comprobarSinRecargas = vigilarRecargas(pagina);
   const permitirReconectar = diferida();
+  let intento = 0;
   await pagina.route('**/api/vuelos/V001/eventos', async (ruta) => {
+    if (++intento === 1) {
+      await ruta.fulfill({ status: 503 });
+      return;
+    }
     await permitirReconectar.promise;
     await ruta.continue();
   });
   try {
     await escenario.reiniciarAplicacion();
     await expect(pagina.getByRole('status')).toContainText('Reconectando');
+    await expect.poll(() => intento).toBeGreaterThan(0);
     await obtenerBloqueo(escenario, 'A');
     await comprobarOcupacion(pagina, { disponibles: 3, bloqueados: 0, ocupados: 0 });
   } finally {

@@ -16,10 +16,11 @@ if (esOcupacion) vista = <Ocupacion />;
 
 createRoot(document.getElementById('root')!).render(
   <>
+    <a href="#contenido" className="saltar">Saltar al contenido</a>
     <header className="cabecera"><div className="contenedor">
       <a href="/">Reservas de vuelos</a>
       <nav aria-label="Navegación principal"><a href="/ocupacion" aria-current={esOcupacion ? 'page' : undefined}>Ocupación</a></nav>
     </div></header>
-    <main className="contenedor">{vista}</main>
+    <main className="contenedor" id="contenido" tabIndex={-1}>{vista}</main>
   </>,
 );

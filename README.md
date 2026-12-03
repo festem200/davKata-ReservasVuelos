@@ -8,12 +8,23 @@ Prototipo para buscar vuelos, elegir un asiento, confirmar una reserva con datos
 | --- | --- |
 | `backend/` | Código del servidor y la API. |
 | `frontend/` | Código de la aplicación cliente. |
-| `shared/` | Espacio opcional para tipos, DTOs o utilidades compartidas. |
+| `shared/` | Contratos TypeScript compartidos entre Express y React. |
 | `docs/` | Especificaciones, arquitectura, uso de IA y bitácora. |
 
 ## Ejecución local
 
-El proyecto está en la fase roja de TDD. Las pruebas ya se pueden ejecutar con Node.js 24 o posterior. Sigue las [instrucciones de la suite](docs/specs/reservas-vuelos/plan-tdd.md#ejecutar-la-fase-roja).
+Usa Node.js 24, npm y PostgreSQL 18. Chromium se instala con Playwright para los casos de navegador. La guía incluye la creación de las dos bases locales, la carga de vuelos y los comandos de prueba. [Guía de inicio](docs/specs/reservas-vuelos/quickstart.md)
+
+Con `DATABASE_URL` y `SESSION_SECRET` configurados, ejecuta:
+
+```bash
+npm ci
+npm run demo:seed
+npm run build
+npm start
+```
+
+La demo abre en `http://127.0.0.1:3000`. En otra terminal, configura `TEST_DATABASE_URL` para ejecutar `npm run typecheck`, `npm test` y `npm run test:e2e`.
 
 ## Flujo de ramas
 

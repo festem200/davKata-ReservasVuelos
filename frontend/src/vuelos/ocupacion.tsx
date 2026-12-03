@@ -18,6 +18,7 @@ export function Ocupacion() {
   const [lista, actualizarLista] = useState<Vuelo[] | null>(null);
   const [errorLista, avisarLista] = useState('');
   const [reintento, reintentar] = useState(0);
+  const seleccionado = lista?.find(({ id }) => id === vueloId);
   const ruta = vueloId ? rutaVuelo(vueloId) : null;
   const inventario = useEstadoEnVivo<Totales>(
     ruta ? ruta + '/eventos' : null, 'asiento.actualizado', ruta ? ruta + '/ocupacion' : null,
@@ -49,13 +50,16 @@ export function Ocupacion() {
     <h1>Ocupación de vuelos</h1>
     <div className="panel selector">
       <label htmlFor="vuelo-ocupacion">Vuelo</label>
-      <select id="vuelo-ocupacion" value={lista?.some(({ id }) => id === vueloId) ? vueloId : ''} disabled={!lista?.length}
+      <select id="vuelo-ocupacion" value={seleccionado ? vueloId : ''} disabled={!lista?.length}
         onChange={(evento) => cambiar(evento.currentTarget.value)}>
         <option value="">Elige un vuelo</option>
         {lista?.map((vuelo) => <option key={vuelo.id} value={vuelo.id}>
-          {vuelo.id} · {vuelo.origen} → {vuelo.destino} · {vuelo.fecha}
+          {vuelo.id} · {vuelo.origen} → {vuelo.destino}
         </option>)}
       </select>
+      {seleccionado && <p className="ayuda">Salida <time dateTime={seleccionado.salida}>{new Intl.DateTimeFormat('es-CO', {
+        timeZone: seleccionado.zonaHorariaOrigen, dateStyle: 'medium', timeStyle: 'short',
+      }).format(new Date(seleccionado.salida))}</time></p>}
       {!lista && !errorLista && <p role="status">Consultando los vuelos…</p>}
       {lista?.length === 0 && <p>No hay vuelos consultables.</p>}
       {errorLista && <><p role="alert">{errorLista}</p>

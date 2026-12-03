@@ -32,6 +32,8 @@ export const responderError: ErrorRequestHandler = (error, _req, res, next) => {
   let publico: ErrorPublico;
   if (error instanceof ErrorPublico) {
     publico = error;
+  } else if (error?.status === 404) {
+    publico = new ErrorPublico('RECURSO_NO_ENCONTRADO');
   } else if (error instanceof URIError || ['entity.parse.failed', 'entity.too.large', 'encoding.unsupported', 'charset.unsupported'].includes(error?.type)) {
     publico = new ErrorPublico('ENTRADA_INVALIDA');
   } else {
