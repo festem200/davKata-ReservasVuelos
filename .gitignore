@@ -12,3 +12,8 @@ Thumbs.db
 .idea/
 playwright-report/
 test-results/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+gha-creds-*.json
