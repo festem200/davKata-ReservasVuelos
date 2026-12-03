@@ -45,25 +45,34 @@ test('la cabina identifica pasajeros y tramos y conserva las plazas que siguen l
   }
 });
 
-test('el pasajero puede recorrer las 30 filas y elegir un asiento al fondo del A320', async ({ page }) => {
+test('la compra permite recorrer las 30 filas y elegir 30F sin selector de fila', async ({ browser }) => {
   const entorno = await crearEscenario({ nacional: true });
+  const contexto = await browser.newContext(entorno.opcionesNavegador('A'));
   try {
     await instalarCabinaComercial(entorno, 'DEMO-BM-01');
-    await page.setViewportSize({ width: 320, height: 820 });
-    await page.goto(entorno.url + '/vuelos/DEMO-BM-01');
-    const mapa = page.getByRole('group', { name: 'Mapa de cabina' });
-    await expect(mapa.getByText('Airbus A320', { exact: true })).toBeVisible();
-    await expect(mapa.getByRole('button')).toHaveCount(180);
-    const filas = mapa.getByRole('region', { name: 'Filas de la cabina' });
-    expect(await filas.evaluate((el) => el.scrollHeight > el.clientHeight && el.scrollWidth <= el.clientWidth)).toBe(true);
-    const ultimaPlaza = filas.getByRole('button', { name: '30F disponible' });
-    await mapa.getByLabel('Ir a la fila').selectOption('30');
-    await expect(ultimaPlaza).toBeInViewport();
-    await ultimaPlaza.focus();
-    await ultimaPlaza.press('Enter');
-    await expect(filas.getByRole('button', { name: '30F seleccionado' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(mapa.getByText('Frente del avión')).toBeInViewport();
+    const viaje = await prepararViaje(entorno);
+    const pagina = await contexto.newPage();
+    for (const width of [320, 1440]) {
+      await pagina.setViewportSize({ width, height: 820 });
+      await pagina.goto(entorno.url + '/viaje' + viaje);
+      await pagina.getByRole('button', { name: 'Continuar a asientos' }).click();
+      const mapa = pagina.getByRole('group', { name: 'Mapa de cabina' });
+      await expect(mapa.getByText('Airbus A320', { exact: true })).toBeVisible();
+      await expect(mapa.getByRole('combobox')).toHaveCount(0);
+      await expect(mapa.getByRole('button')).toHaveCount(180);
+      const filas = mapa.getByRole('region', { name: 'Filas de la cabina' });
+      expect(await filas.evaluate((el) => el.scrollHeight > el.clientHeight && el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const ultimaPlaza = filas.getByRole('button', { name: '30F disponible', exact: true });
+      await filas.focus();
+      await filas.press('End');
+      await expect(ultimaPlaza).toBeInViewport();
+      await ultimaPlaza.focus();
+      await ultimaPlaza.press('Enter');
+      await expect(filas.getByRole('button', { name: '30F seleccionado', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    }
   } finally {
+    await contexto.close();
     await entorno.cerrar();
   }
 });

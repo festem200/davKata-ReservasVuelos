@@ -33,8 +33,9 @@
   el campo de cada repetición, conservar lo digitado y permanecer en Pasajeros. Compartir
   correo o teléfono está permitido.
 - La cabina de la demo indica **Airbus A320**, **180 asientos** y **30 filas**. El mapa permite
-  recorrer las plazas. En la compra, se puede saltar con **Ir a la fila** y las letras se mantienen
-  visibles al recorrer el mapa dentro del fuselaje.
+  recorrer todas las plazas. En la compra, las letras se mantienen visibles al desplazarse dentro
+  del fuselaje y se puede llegar a la última fila con el teclado. El mapa se muestra sin selector
+  de fila.
 - La interfaz muestra mensajes de carga, vacío, error y datos atrasados sin confundirlos con
   disponibilidad cero. Se puede navegar en teléfono sin desplazamiento horizontal de la página.
 - Mantener los selectores observables de la compra anterior mientras exista el flujo individual.

@@ -1,0 +1,93 @@
+name: Desplegar producción
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: reservas-production
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: kata
+          POSTGRES_PASSWORD: kata-test
+          POSTGRES_DB: kata_reservas_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kata -d kata_reservas_test"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://kata:kata-test@127.0.0.1:5432/kata_reservas_test
+    steps:
+      - name: Comprobar promoción desde laboratory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls" --paginate --jq \
+            '.[] | select(.merged_at != null and .base.ref == "main" and .head.ref == "laboratory" and .head.repo.full_name == env.GH_REPO and .merge_commit_sha == env.GITHUB_SHA) | .number' \
+            | grep -qE '^[0-9]+$'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  desplegar:
+    needs: validar
+    runs-on: ubuntu-latest
+    environment: main
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      IMAGE: southamerica-west1-docker.pkg.dev/kata-e1-reserva-vuelo/reservas-demo/app:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+      - uses: google-github-actions/get-gke-credentials@3da1e46a907576cefaa90c484278bb5b259dd395 # v3
+        with:
+          cluster_name: reservas-demo
+          location: southamerica-west1
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+      - name: Comprobar preparación del ambiente
+        env:
+          DEPLOY_ENABLED: ${{ vars.PRODUCTION_DEPLOY_ENABLED }}
+        run: |
+          test "$DEPLOY_ENABLED" = true || { echo 'El despliegue aún no está habilitado para este ambiente.'; exit 1; }
+          kubectl get secret reservas-app -n default -o json | jq -e '.data | has("DATABASE_URL") and has("SESSION_SECRET")' > /dev/null
+      - name: Construir y publicar imagen
+        run: |
+          gcloud auth configure-docker southamerica-west1-docker.pkg.dev --quiet
+          docker build --platform linux/amd64 -t "$IMAGE" .
+          docker push "$IMAGE"
+      - name: Desplegar versión verificada
+        run: |
+          sed "s|southamerica-west1-docker.pkg.dev/kata-e1-reserva-vuelo/reservas-demo/app:pending|$IMAGE|" k8s/production/app.yaml | kubectl apply -f -
+          kubectl apply -f k8s/production/ingress.yaml
+          kubectl rollout status deployment/reservas -n default --timeout=5m
+      - name: Verificar HTTPS
+        run: curl --fail --silent --show-error --retry 30 --retry-delay 10 --retry-all-errors --max-time 10 https://136-81-86-56.sslip.io/ > /dev/null
