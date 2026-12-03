@@ -15,7 +15,7 @@ migraciones compatibles y pruebas en rojo antes de cada cambio.
 | Aspecto | Decisión |
 | --- | --- |
 | Plataforma | React y TypeScript con Vite. Monolito modular Node.js 24, Express y PostgreSQL 18. |
-| Datos | Catálogo colombiano derivado de Aerocivil, cabinas 2D de demostración y calendario sintético repetible por mes. |
+| Datos | Catálogo colombiano derivado de Aerocivil, cabinas 2D y calendario sintético repetible por mes. Diciembre de 2026 cubre al menos tres horarios diarios en cada uno de los seis trayectos de referencia, con inventario inicial para dos pasajeros por salida. |
 | Sesiones | Identidad existente del comprador. Identidad y sesión administrativa independientes y revocables. |
 | Comunicación | HTTP para operaciones e instantáneas, SSE para cambios persistidos. |
 | Concurrencia | Una instancia de recepción según la constitución. Admisión FIFO común de intentos de inicio de pago. |
@@ -25,7 +25,7 @@ migraciones compatibles y pruebas en rojo antes de cada cambio.
 
 | Principio | Antes del diseño | Resultado del diseño |
 | --- | --- | --- |
-| I. Especificación | Limitar sesiones administrativas y viajes agrupados a lo aprobado en el incremento. | FR-013 a FR-022 cubren el alcance. La compra sigue siendo anónima. |
+| I. Especificación | Limitar sesiones administrativas y viajes agrupados a lo aprobado en el incremento. | FR-013 a FR-023 cubren el alcance. La compra sigue siendo anónima. |
 | II. TDD | Verificar primero filtros, asignaciones, conflictos y autorización. | Cada fase de tareas empieza con pruebas y conserva las regresiones previas. |
 | III y IV. Inventario y tiempo real | Mantener prioridad, atomicidad y plazos. | Bloqueo de conjunto, instantánea coherente de mapa y totales, y eventos posteriores a la confirmación de la transacción. |
 | V y VI. Arquitectura y validación | Reutilizar módulos y proteger datos. | El comprador y el administrador comparten el mapa y el inventario. Las sesiones y los contratos de acceso son distintos. |
@@ -42,7 +42,8 @@ migraciones compatibles y pruebas en rojo antes de cada cambio.
 ## Orden de entrega
 
 1. Preparar datos deterministas y probar la migración sobre el inventario existente.
-2. Entregar HU-01 con catálogo, portada y selección de vuelos. Conservar los filtros de elegibilidad.
+2. Entregar HU-01 con catálogo, portada, calendario mensual y selección de vuelos. Comprobar
+   con un reloj de prueba todo diciembre de 2026 y conservar los filtros de elegibilidad.
 3. Entregar HU-02 con cabina y bloqueo agrupado, y HU-03 con los datos de pasajeros, pago y boletos.
 4. Entregar HU-04 con autenticación y consulta en vivo. Puede avanzar desde el contrato de inventario
    sin esperar el pago agrupado. La aceptación final usa ambas sesiones.

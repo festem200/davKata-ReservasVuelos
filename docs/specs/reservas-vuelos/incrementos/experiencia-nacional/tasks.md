@@ -10,7 +10,7 @@ incremento. Cada bloque registra el rojo antes del cambio y la evidencia en verd
 ## Fase 1. Preparación y fundamentos
 
 - [ ] T055 [P] Agregar el caso rojo de migración compatible en `backend/test/persistencia.test.mjs`. Partir de vuelos, plazas y reservas existentes, verificar las nuevas relaciones y volver a leer sus códigos e inventario.
-- [ ] T056 [P] Agregar el caso rojo de carga repetible en `backend/test/demo.test.mjs`. Comprobar varios orígenes, calendario elegido, conservación de vuelos y reservas anteriores y ausencia de duplicados.
+- [ ] T056 [P] Ampliar el caso rojo de carga mensual en `backend/test/demo.test.mjs` para FR-023 y SC-010. Comprobar los 31 días de diciembre de 2026 para las seis rutas de FR-015, con tres horarios distintos y dos plazas iniciales por salida como mínimo. Repetir la carga y verificar cero duplicados y la conservación de códigos, estados, plazas y reservas previas.
 - [ ] T057 Incorporar en `backend/db/migrations/003_catalogo_cabina.sql` el catálogo y las cabinas según [los campos](data-model.md#entidades-y-relaciones) de `Aeropuerto.codigo`, `Aeropuerto.nombre`, `Aeropuerto.ciudadServida`, `Aeropuerto.municipio`, `Aeropuerto.pais`, `Aeropuerto.zonaHoraria`, `RutaNacional.origen`, `RutaNacional.destino`, `RutaNacional.fuente`, `ConfiguracionCabina.id`, `ConfiguracionCabina.filas`, `ConfiguracionCabina.columnas`, `ConfiguracionCabina.pasillos`, `Vuelo.configuracionCabinaId`, `AsientoVuelo.vueloId`, `AsientoVuelo.asientoId`, `AsientoVuelo.fila` y `AsientoVuelo.columna`. Verificar T055.
 - [ ] T058 [P] Escribir el rojo del borrador propio en `backend/test/itinerarios-api.test.mjs`. Cubrir regreso temprano, campos de pasajero incompletos, cantidad incompatible y acceso desde otra sesión.
 - [ ] T059 Agregar el esquema de itinerarios y pasajeros en `backend/db/migrations/004_itinerarios.sql` según [el modelo](data-model.md#entidades-y-relaciones) de `Itinerario.id`, `Itinerario.sesionTitularId`, `Itinerario.tipo`, `Itinerario.idaId`, `Itinerario.regresoId`, `Itinerario.cantidadPasajeros`, `Itinerario.estado`, `Pasajero.itinerarioId`, `Pasajero.orden`, `Pasajero.nombre`, `Pasajero.apellidos`, `Pasajero.documentoDemo`, `Pasajero.correoDemo` y `Pasajero.telefonoDemo`.
@@ -23,7 +23,7 @@ regreso anterior, cambiar origen y comprobar los destinos y el caso sin salidas.
 
 - [ ] T061 [P] Escribir pruebas rojas en `backend/test/vuelos-api.test.mjs` para catálogo nacional, filtro por texto y código, rutas por origen, fechas, capacidad y errores por campo. Usar los escenarios del fixture.
 - [ ] T062 [P] Escribir pruebas rojas en `test/e2e/busqueda-nacional.spec.mjs` para teclado, teléfono, dos modos de viaje, conservación de filtros, regreso temporalmente inválido y portada con campaña simulada.
-- [ ] T063 Adaptar `backend/src/demo.ts` a la carga mensual de rutas nacionales con atribución registrada. Preservar el calendario y los códigos previos de Bogotá a MDE y CTG, y los estados y plazas existentes. Pasar T056.
+- [ ] T063 Adaptar `backend/src/demo.ts` para que `npm run demo:seed -- 2026-12` cargue al menos tres salidas simuladas diarias por cada una de las seis rutas de FR-015, del 1 al 31 de diciembre inclusive, con tarifa COP e inventario inicial para dos pasajeros. Registrar la atribución del catálogo. Preservar el calendario y los códigos existentes de BOG a MDE y CTG, junto con sus estados, plazas y reservas. Pasar T056.
 - [ ] T064 Implementar catálogo, destinos dependientes y selección elegible de vuelo en `backend/src/vuelos/catalogo.ts`, `backend/src/vuelos/busqueda.ts` y `backend/src/vuelos/rutas.ts`. Pasar T061.
 - [ ] T065 Implementar portada, selectores accesibles y pasos de ida y regreso en `frontend/src/vuelos/busqueda.tsx`, `frontend/src/vuelos/selector-aeropuerto.tsx`, `frontend/src/vuelos/portada.tsx` y `frontend/src/estilos.css`. Conservar los mensajes por campo y la actualización de estados.
 - [ ] T066 Cerrar HU-01 en verde en `backend/test/vuelos-api.test.mjs`, `backend/test/demo.test.mjs` y `test/e2e/busqueda-nacional.spec.mjs`. Refactorizar y registrar los resultados en `docs/bitacora.md`.
@@ -65,7 +65,7 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 
 ## Fase 6. Verificación de entrega
 
-- [ ] T084 Ejecutar la validación completa de `docs/specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md`. Comprobar escritorio y teléfono, cliente y administrador, compra individual y agrupada, y migración sobre reservas previas.
+- [ ] T084 Ejecutar la validación completa de `docs/specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md`. Cargar el calendario mensual, verificar la cobertura de SC-010 y seleccionar en el navegador un vuelo del 31 de diciembre. Comprobar los filtros de salidas pasadas, escritorio y teléfono, cliente y administrador, compra individual y agrupada, y migración sobre reservas previas.
 - [ ] T085 Documentar en `README.md` y `docs/bitacora.md` la carga comprobada, el arranque del administrador de demo, los comandos de prueba y la evidencia de cada historia. Publicar mediante PR a `integration`.
 
 ## Dependencias y trabajo en paralelo
