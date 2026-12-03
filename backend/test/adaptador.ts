@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
+import type { AvisoInicioPago } from '../src/reservas/servicio.ts';
 import { crearAplicacion } from '../src/app.ts';
 import { cookieSesion } from '../src/http/sesion.ts';
 import { abrirPostgres, enTransaccion } from '../src/infra/postgres.ts';
@@ -24,14 +25,22 @@ type Datos = {
 type Opciones = {
   datos: Datos;
   ahora: Reloj;
+  inactividadMaximaMs: number | null;
+  alRegistrarInicioDePago?: (aviso: AvisoInicioPago) => void | Promise<void>;
 };
 
-export async function crearEntornoDePruebas({ datos, ahora }: Opciones) {
+export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs, alRegistrarInicioDePago }: Opciones) {
   const base = await crearBaseAislada();
   const pool = abrirPostgres(base.config);
   const frontend = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
-  const { app, sesion } = crearAplicacion({ secreto: randomUUID(), ahora, frontend });
   const sesiones = { A: randomUUID(), B: randomUUID() };
+  const secreto = randomUUID();
+  const componer = () => crearAplicacion({
+    pool, secreto, ahora, frontend, inactividadMaximaMs, vencimientosAutomaticos: false,
+    alRegistrarInicioDePago: ({ sesion, ...asiento }) => alRegistrarInicioDePago?.({
+      ...asiento, sesion: Object.keys(sesiones).find((nombre) => sesiones[nombre as keyof typeof sesiones] === sesion) ?? sesion,
+    }),
+  });
   try {
     await migrar(pool);
     await enTransaccion(pool, async (cliente) => {
@@ -48,21 +57,29 @@ export async function crearEntornoDePruebas({ datos, ahora }: Opciones) {
         await cliente.query('INSERT INTO asientos VALUES ($1,$2)', [asiento.vueloId, asiento.asientoId]);
       }
     });
-    const server = app.listen(0, '127.0.0.1');
+    let aplicacion = componer();
+    await aplicacion.iniciar();
+    let server = aplicacion.app.listen(0, '127.0.0.1');
     await once(server, 'listening');
     const direccion = server.address();
     if (!direccion || typeof direccion === 'string') throw new Error('El servidor de pruebas no obtuvo puerto TCP.');
+    async function detener() {
+      const cerrado = new Promise<void>((resolve) => server.close(() => resolve()));
+      await aplicacion.cerrar();
+      server.closeAllConnections();
+      await cerrado;
+    }
     return {
       url: 'http://127.0.0.1:' + direccion.port,
       cabecerasSesion(nombre: keyof typeof sesiones) {
-        return { cookie: cookieSesion + '=' + sesion.firmar(sesiones[nombre]) };
+        return { cookie: cookieSesion + '=' + aplicacion.sesion.firmar(sesiones[nombre]) };
       },
       opcionesNavegador(nombre: keyof typeof sesiones) {
         return { storageState: {
           origins: [],
           cookies: [{
             name: cookieSesion,
-            value: sesion.firmar(sesiones[nombre]),
+            value: aplicacion.sesion.firmar(sesiones[nombre]),
             domain: '127.0.0.1',
             path: '/',
             expires: -1,
@@ -71,6 +88,14 @@ export async function crearEntornoDePruebas({ datos, ahora }: Opciones) {
             sameSite: 'Lax' as const,
           }],
         } };
+      },
+      procesarVencimientos: () => aplicacion.procesarVencimientos(),
+      async reiniciarAplicacion() {
+        await detener();
+        aplicacion = componer();
+        await aplicacion.iniciar();
+        server = aplicacion.app.listen(direccion.port, '127.0.0.1');
+        await once(server, 'listening');
       },
       async leerBloqueosActivos(vueloId: string, asientoId: string) {
         const { rows } = await pool.query('SELECT bloqueo_id AS "bloqueoId" FROM bloqueos WHERE vuelo_id=$1 AND asiento_id=$2 AND estado=\'activo\'', [vueloId, asientoId]);
@@ -81,9 +106,7 @@ export async function crearEntornoDePruebas({ datos, ahora }: Opciones) {
         return rows;
       },
       async cerrar() {
-        const cerrado = new Promise<void>((resolve) => server.close(() => resolve()));
-        server.closeAllConnections();
-        await cerrado;
+        await detener();
         await pool.end();
         await base.cerrar();
       },

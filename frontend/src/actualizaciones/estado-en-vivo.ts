@@ -1,0 +1,66 @@
+import { useEffect, useRef, useState } from 'react';
+import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
+
+type Estado<T> = { datos: T | null; sinConexion: boolean; error: string | null; codigo?: string };
+const inicial = { datos: null, sinConexion: false, error: null };
+
+export function useEstadoEnVivo<T>(eventos: string | null, tipo: string, lectura: string | null) {
+  const [resultado, guardar] = useState<{ lectura: string; estado: Estado<T> } | null>(null);
+  const actualizar = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    if (!lectura || !eventos) return;
+    const ruta = lectura;
+    const conexion = new EventSource(eventos);
+    const controlador = new AbortController();
+    let consultando = false;
+    let pendiente = false;
+    let sinConexion = false;
+    let datos: T | null = null;
+
+    async function leer() {
+      pendiente = true;
+      if (consultando || controlador.signal.aborted) return;
+      consultando = true;
+      try {
+        while (pendiente && !controlador.signal.aborted) {
+          pendiente = false;
+          try {
+            const vigentes = await consultar<T>(ruta, { signal: controlador.signal });
+            if (controlador.signal.aborted || pendiente) continue;
+            datos = vigentes;
+            guardar({ lectura: ruta, estado: { datos, sinConexion, error: null } });
+          } catch (error) {
+            if (controlador.signal.aborted || pendiente) continue;
+            const codigo = error instanceof ProblemaApi ? error.datos.codigo : undefined;
+            guardar({ lectura: ruta, estado: { datos, sinConexion, error: mensajeDeError(error), codigo } });
+          }
+        }
+      } finally {
+        consultando = false;
+      }
+    }
+
+    conexion.onopen = () => {
+      sinConexion = false;
+      void leer();
+    };
+    conexion.onerror = () => {
+      sinConexion = true;
+      guardar((actual) => ({
+        lectura,
+        estado: { ...(actual?.lectura === lectura ? actual.estado : inicial), sinConexion },
+      }));
+      if (datos === null) void leer();
+    };
+    conexion.addEventListener(tipo, leer);
+    actualizar.current = () => { void leer(); };
+    return () => {
+      conexion.close();
+      controlador.abort();
+      actualizar.current = () => {};
+    };
+  }, [eventos, tipo, lectura]);
+
+  return { ...(resultado?.lectura === lectura ? resultado?.estado : inicial), actualizar };
+}
