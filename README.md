@@ -51,3 +51,4 @@ Los ambientes son `integration`, `laboratory` y `main`. Los avances se trabajan 
 - [Wiki del proyecto](https://github.com/festem200/davKata-ReservasVuelos/wiki)
 - [Uso de inteligencia artificial](docs/ia.md)
 - [Bitácora del proyecto](docs/bitacora.md)
+- [Sustentación interactiva](docs/sustentacion/Sustentacion-Reservas-vuelos.html). Abre el HTML en el navegador desde una copia del repositorio para reproducir las evidencias.

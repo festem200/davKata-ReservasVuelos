@@ -401,3 +401,7 @@ Pasaron TypeScript, 56 pruebas de Node, 38 de Chromium y el análisis de sintaxi
 Dos sesiones independientes observaron el bloqueo de 30F en el vuelo L101 del 31 de diciembre antes del reemplazo. El rollout terminó a las 07:55:23 UTC. HTTPS presentó respuestas 502 intermitentes. Ambas sesiones reconectaron por SSE sin recargar. Cuando el titular volvió a consultar el bloqueo, recibió HTTP 409 y el inventario mostraba el asiento disponible. La continuidad del bloqueo tras el reemplazo queda pendiente.
 
 Una vez estabilizado HTTPS, se comprobaron tres regresos elegibles de Cali a Bogotá para el 31 de diciembre. Con un bloqueo nuevo, la segunda sesión vio el cambio en vivo y no pudo consultar el bloqueo del titular. [T118](https://github.com/festem200/davKata-ReservasVuelos/issues/223)
+
+## 3 de diciembre de 2026 | Sustentación interactiva en el repositorio
+
+Incorporamos la sustentación interactiva y sus evidencias al repositorio para compartirlas desde la misma rama que el resto de la entrega. En Chromium se verificaron el reloj, la navegación desde Spec Kit a Planeación y la reproducción de los siete videos. El paso a producción usa la versión de parche `v0.1.1`. [Sustentación](sustentacion/Sustentacion-Reservas-vuelos.html)
