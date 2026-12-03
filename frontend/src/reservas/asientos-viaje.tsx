@@ -19,7 +19,7 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
   fijarAsignaciones: (actualizar: (actual: Asignacion[]) => Asignacion[]) => void;
 }) {
   const [tramo, fijarTramo] = useState(0);
-  const [pasajeroOrden, fijarPasajero] = useState(1);
+  const [pasajeroOrden, fijarPasajero] = useState(() => pasajeroPendiente(borrador.idaId) ?? 1);
   const [aviso, avisar] = useState<string>();
   const [enviando, fijarEnviando] = useState(false);
   const ida = useCabina(borrador.tramos[0]);
@@ -29,6 +29,7 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
   const lectura = tramo ? regreso : ida;
   const seleccionadas = asignaciones.filter((p) => p.vueloId === id);
   const activa = seleccionadas.find((p) => p.pasajeroOrden === pasajeroOrden);
+  const pasajeroActivo = borrador.pasajeros.find((p) => p.orden === pasajeroOrden);
   useEffect(() => {
     const noDisponible = asignaciones.find((plaza) => {
       const cabina = plaza.vueloId === borrador.idaId ? ida.datos : regreso.datos;
@@ -40,12 +41,28 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
     }
   }, [asignaciones, ida.datos, regreso.datos, borrador.idaId, enviando, fijarAsignaciones]);
 
+  function pasajeroPendiente(vueloId: string, despuesDe = 0) {
+    const asignados = new Set(asignaciones.filter((p) => p.vueloId === vueloId).map((p) => p.pasajeroOrden));
+    const pendientes = borrador.pasajeros.filter((p) => p.orden !== despuesDe && !asignados.has(p.orden));
+    return (pendientes.find((p) => p.orden > despuesDe) ?? pendientes[0])?.orden;
+  }
+
+  function cambiarTramo(indice: number) {
+    if (indice === tramo) return;
+    fijarTramo(indice);
+    fijarPasajero(pasajeroPendiente(borrador.tramos[indice].id) ?? 1);
+  }
+
   function elegir(asientoId: string) {
     avisar(undefined);
     fijarAsignaciones((actual) => {
       const restantes = actual.filter((p) => p.pasajeroOrden !== pasajeroOrden || p.vueloId !== id);
       return activa?.asientoId === asientoId ? restantes : [...restantes, { pasajeroOrden, vueloId: id, asientoId }];
     });
+    if (!activa) {
+      const siguiente = pasajeroPendiente(id, pasajeroOrden);
+      if (siguiente !== undefined) fijarPasajero(siguiente);
+    }
   }
 
   async function iniciar() {
@@ -94,14 +111,14 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
           (asignaciones.find((asiento) => asiento.vueloId === vuelo.id && asiento.pasajeroOrden === p.orden)?.asientoId ?? 'sin elegir')).join(' · ')}</p>
       </li>)}</ul>
       <div className="asiento-resumen" aria-live="polite">
-        <span>Asiento elegido</span>
+        <span>Asiento de {pasajeroActivo?.nombre} {pasajeroActivo?.apellidos}</span>
         <strong>{activa?.asientoId ?? 'Por elegir'}</strong>
       </div>
     </section>
     <section className="plano-cabina">
       {borrador.tramos.length > 1 && <div className="acciones-viaje tramos-cabina">
         {borrador.tramos.map(({ id }, i) => <button key={id} type="button" className="secundario"
-          aria-pressed={tramo === i} onClick={() => fijarTramo(i)}>{i === 0 ? 'Cabina de ida' : 'Cabina de regreso'}</button>)}
+          aria-pressed={tramo === i} onClick={() => cambiarTramo(i)}>{i === 0 ? 'Cabina de ida' : 'Cabina de regreso'}</button>)}
       </div>}
       <h2 className="texto-oculto">{tramo ? 'Cabina de regreso' : 'Cabina de ida'} · {id}</h2>
       {lectura.sinConexion && <p role="status">Reconectando con la cabina…</p>}

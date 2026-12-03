@@ -87,9 +87,11 @@ export function servicioConjuntos({ pool, ahora, admitir, publicar, actualizarPl
         const conceder = () => enTransaccion(pool, async (cliente) => {
           const viaje = await leerItinerario(cliente, id, sesion, ahora(), true);
           if (viaje.estado !== 'borrador') throw new ErrorPublico('BLOQUEO_NO_VIGENTE');
-          const { rows: [conteo] } = await cliente.query<{ cantidad: number }>(
-            'SELECT count(*)::int AS cantidad FROM pasajeros WHERE itinerario_id=$1', [id],
-          );
+          const { rows: [conteo] } = await cliente.query<{ cantidad: number; documentos: number }>(`
+            SELECT count(*)::int AS cantidad, count(DISTINCT documento_demo)::int AS documentos
+            FROM pasajeros WHERE itinerario_id=$1
+          `, [id]);
+          if (conteo.documentos !== conteo.cantidad) throw new ErrorPublico('DOCUMENTO_DUPLICADO');
           const tramos = new Set([viaje.idaId, viaje.regresoId].filter(Boolean));
           if (conteo.cantidad !== viaje.cantidadPasajeros || plazas.length !== tramos.size * conteo.cantidad ||
               plazas.some((p) => p.pasajeroOrden > conteo.cantidad || !tramos.has(p.vueloId)) ||
