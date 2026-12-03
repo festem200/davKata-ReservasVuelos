@@ -91,3 +91,43 @@ test('los controles del buscador se redistribuyen sin superponerse en ambos tipo
     await entorno.cerrar();
   }
 });
+
+test('la portada y la búsqueda usan transiciones que respetan el movimiento reducido', async ({ page }) => {
+  const entorno = await crearEscenario({ nacional: true });
+  try {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto(entorno.url);
+      const conMovimiento = reducedMotion === 'no-preference';
+      const portada = page.getByRole('region', { name: 'Vuela por Colombia', exact: true });
+      const formulario = portada.locator('form');
+      await expect(portada).toBeVisible();
+      const animada = (elemento) => elemento.evaluate((el) => getComputedStyle(el).animationName !== 'none');
+      expect(await animada(formulario)).toBe(conMovimiento);
+
+      const origen = page.getByRole('combobox', { name: 'Origen' });
+      await origen.fill('Bogota');
+      const sugerencias = page.getByRole('listbox', { name: 'Origen' });
+      await expect(sugerencias).toBeVisible();
+      expect(await animada(sugerencias)).toBe(conMovimiento);
+      await origen.press('Escape');
+      await expect(sugerencias).toBeHidden();
+      await expect(origen).toBeFocused();
+      await origen.press('ArrowDown');
+      await origen.press('Enter');
+      await escogerAeropuerto(page, 'Destino', 'Medellin', 'MDE');
+      await page.getByLabel('Salida', { exact: true }).fill('2026-12-15');
+      await page.getByRole('button', { name: 'Buscar vuelos' }).click();
+
+      const resultados = page.getByRole('region', { name: 'Vuelos de ida', exact: true });
+      await expect(resultados.getByRole('heading')).toBeFocused();
+      expect(await animada(resultados)).toBe(conMovimiento);
+      await expect(resultados.getByRole('button', { name: 'Elegir vuelo DEMO-BM-01' })).toBeVisible();
+      await resultados.getByRole('button', { name: 'Editar búsqueda' }).click();
+      await expect(portada.getByRole('heading')).toBeFocused();
+      await expect(page.getByLabel('Salida', { exact: true })).toHaveValue('2026-12-15');
+    }
+  } finally {
+    await entorno.cerrar();
+  }
+});

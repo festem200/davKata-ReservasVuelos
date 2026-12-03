@@ -305,3 +305,11 @@ La demo usa la configuración de Airbus A320 de 180 asientos, en 30 filas de sei
 Aplicamos el nombre DaviAir, un símbolo propio de avión y una paleta roja inspirada en Davivienda. El ingreso combina ilustración y formulario en escritorio y prioriza el formulario en móvil. La [imagen del ingreso](../frontend/src/imagenes/ingreso-daviair.jpg) se generó con ImageGen a partir de una escena editorial de un avión comercial blanco, cola carmesí, plataforma mojada y montañas andinas al amanecer.
 
 Comprobamos el acceso al panel, los 180 asientos del inventario y la selección de 30F con el salto de fila en la demo local. Pasaron TypeScript, 48 pruebas de Node y 22 de Chromium. [Cabina comercial](https://github.com/festem200/davKata-ReservasVuelos/issues/150) · [Identidad y acceso](https://github.com/festem200/davKata-ReservasVuelos/issues/152)
+
+## 2 de diciembre de 2026 | Portada DaviAir y transiciones del buscador
+
+La portada pública usa la paleta roja de DaviAir y gradientes en la imagen principal y en las tarjetas de destinos. La [imagen de portada](../frontend/src/imagenes/portada-daviair.jpg) se generó con ImageGen con una escena editorial de un avión blanco de cola carmesí en vuelo sobre los Andes colombianos al atardecer. La aplicación sirve una versión JPEG de 139 KiB.
+
+La prueba roja detectó que el buscador aparecía sin la transición solicitada. Agregamos transiciones CSS de opacidad y posición para el buscador, las sugerencias y los resultados. Con movimiento reducido las vistas aparecen de inmediato. Verificamos la selección con teclado, el cierre de sugerencias con Escape y el foco al abrir los resultados o volver al buscador.
+
+Pasaron TypeScript, 48 pruebas de Node y 23 de Chromium. Probamos ambos tipos de viaje entre 320 y 1920 píxeles y revisamos visualmente la portada local a 375 y 1440 píxeles. [T088 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/157)

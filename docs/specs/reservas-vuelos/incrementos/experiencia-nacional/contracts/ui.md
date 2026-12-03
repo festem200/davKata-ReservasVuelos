@@ -4,7 +4,7 @@
 
 | Paso | Contenido y avance |
 | --- | --- |
-| 1. Portada | Solo ida o ida y regreso, origen, destino dependiente, fecha(s), pasajeros y **Buscar vuelos**. Iconos con etiquetas. Después del buscador, destinos colombianos ilustrados y campaña de demostración. |
+| 1. Portada | Identidad DaviAir con una cabecera roja de fondo degradado y el formulario en una tarjeta clara. Solo ida o ida y regreso, origen, destino dependiente, fecha(s), pasajeros y **Buscar vuelos**. Después del buscador, destinos colombianos ilustrados y campaña de demostración. |
 | 2. Vuelo de ida | Encabezado con trayecto y fecha. Cada opción muestra salida, llegada, duración, valor total del tramo para los viajeros y estado. Seleccionar una opción elegible y continuar. |
 | 3. Vuelo de regreso | En ida y regreso, mostrar la ruta inversa y las salidas posteriores a la llegada de la ida. Indicar la selección de ida en el resumen. En solo ida el paso se omite. |
 | 4. Pasajeros | Un grupo de campos por viajero con las etiquetas **Nombre**, **Apellidos**, **Cédula**, **Correo** y **Teléfono**. Errores junto al campo y resumen parcial del viaje. |
@@ -17,6 +17,9 @@
 - Los selectores admiten búsqueda por ciudad, nombre e IATA. Mostrar etiquetas, foco, coincidencias,
   estado sin resultados y selección confirmada. Con teclado se puede navegar por las sugerencias,
   escoger una y cerrar la lista. El destino indica que primero necesita un origen cuando falta.
+- La portada, las sugerencias y el paso a los resultados usan transiciones breves de opacidad.
+  Con movimiento reducido activado, cada vista aparece directamente. El encabezado recibe el foco
+  cuando se muestran los resultados y también al volver a editar la búsqueda.
 - Mantener resumen y paso actual al avanzar. Al retroceder se conservan los datos válidos. Cambios
   de vuelo conservan solo asignaciones del itinerario que siguen aplicando y avisan sobre plazas
   invalidadas. El usuario vuelve al paso que puede corregir el problema.
