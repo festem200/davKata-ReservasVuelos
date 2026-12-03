@@ -10,6 +10,8 @@ import { abrirPostgres, enTransaccion } from '../src/infra/postgres.ts';
 import { migrar } from '../src/infra/migraciones.ts';
 import type { Reloj } from '../src/infra/reloj.ts';
 import { crearBaseAislada } from './base-aislada.ts';
+import { cargarCatalogoDemo } from '../src/vuelos/catalogo-demo.ts';
+import colombia from '../../docs/specs/reservas-vuelos/incrementos/experiencia-nacional/fixtures/colombia.json' with { type: 'json' };
 
 type Vuelo = {
   id: string;
@@ -28,10 +30,11 @@ type Opciones = {
   datos: Datos;
   ahora: Reloj;
   inactividadMaximaMs: number | null;
+  nacional?: boolean;
   alRegistrarInicioDePago?: (aviso: AvisoInicioPago) => void | Promise<void>;
 };
 
-export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs, alRegistrarInicioDePago }: Opciones) {
+export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs, alRegistrarInicioDePago, nacional }: Opciones) {
   const base = await crearBaseAislada();
   const pool = abrirPostgres(base.config);
   const frontend = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
@@ -46,6 +49,34 @@ export async function crearEntornoDePruebas({ datos, ahora, inactividadMaximaMs,
   try {
     await migrar(pool);
     await enTransaccion(pool, async (cliente) => {
+      if (nacional) {
+        await cargarCatalogoDemo(cliente);
+        for (const cabina of colombia.cabinas) {
+          const pasillos = cabina.gruposColumnas.slice(0, -1)
+            .map((_grupo, i) => cabina.gruposColumnas.slice(0, i + 1).flat().length);
+          await cliente.query('UPDATE configuraciones_cabina SET filas=$2, columnas=$3, pasillos=$4 WHERE id=$1',
+            [cabina.id, cabina.filas.map(({ numero }) => numero), cabina.gruposColumnas.flat(), pasillos]);
+        }
+        for (const vuelo of colombia.vuelos) {
+          const cabina = colombia.cabinas.find(({ id }) => id === vuelo.cabinaId);
+          if (!cabina) throw new Error('La cabina del fixture no existe.');
+          await cliente.query('INSERT INTO vuelos VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+            [vuelo.id, vuelo.origen, vuelo.destino, vuelo.salida, vuelo.llegada, vuelo.tarifaCOP, 'COP', vuelo.estado, cabina.id]);
+          const mapeo = cabina.filas.flatMap(({ numero, plazas }) => plazas.map((columna) => numero + columna));
+          await cliente.query('INSERT INTO asientos (vuelo_id, asiento_id) SELECT $1, unnest($2::text[])', [vuelo.id, mapeo]);
+          for (const [asiento, estado] of Object.entries(vuelo.plazasNoDisponibles)) {
+            const id = randomUUID();
+            const instante = new Date(ahora());
+            const ocupado = estado === 'ocupado';
+            await cliente.query(`
+              INSERT INTO bloqueos VALUES ($1,$2,$3,$4,$5,$5::timestamptz + interval '10 minutes',$5,NULL,$6,$7)
+            `, [id, vuelo.id, asiento, randomUUID(), instante, ocupado ? 'consumido' : 'activo', ocupado ? instante : null]);
+            if (ocupado) await cliente.query('INSERT INTO reservas VALUES ($1,$2,$3,$4,$5)',
+              ['FIXTURE-' + id, id, vuelo.id, asiento, instante]);
+          }
+        }
+        return;
+      }
       const codigos = [...new Set(datos.vuelos.flatMap(({ origen, destino }) => [origen, destino]))];
       for (const codigo of codigos) {
         await cliente.query('INSERT INTO aeropuertos VALUES ($1, $2)', [codigo, 'America/Bogota']);

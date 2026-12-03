@@ -14,6 +14,7 @@ import { servicioDePago } from './reservas/pago.ts';
 import { servicioDeBloqueos } from './reservas/servicio.ts';
 import type { AvisoInicioPago } from './reservas/servicio.ts';
 import { montarReservas } from './reservas/rutas.ts';
+import { servicioItinerario } from './reservas/itinerario.ts';
 import { servicioEstadoVuelo } from './vuelos/busqueda.ts';
 import { montarVuelos } from './vuelos/rutas.ts';
 
@@ -53,7 +54,8 @@ export function crearAplicacion({ pool, secreto, ahora = relojDelSistema, fronte
   montarActualizaciones(api, canal);
   montarVuelos(api, pool, ahora);
   const pago = servicioDePago(pool, ahora, canal.publicarAsiento, expiraciones.reprogramar);
-  montarReservas(api, sesion, iniciarPago, registrarActividad(pool, ahora, expiraciones.reprogramar), pago);
+  montarReservas(api, sesion, iniciarPago, registrarActividad(pool, ahora, expiraciones.reprogramar), pago,
+    servicioItinerario(pool, ahora));
   api.use(() => { throw new ErrorPublico('RECURSO_NO_ENCONTRADO'); });
   if (frontend) {
     app.use('/assets', express.static(frontend + '/assets', { immutable: true, maxAge: '1y', fallthrough: false }));

@@ -23,6 +23,25 @@ test('la demo carga tres horarios diarios en diciembre y conserva el inventario 
 
   try {
     await cargar('2026-12');
+    const { rows: cobertura } = await pool.query(`
+      SELECT origen, destino, (salida AT TIME ZONE 'America/Bogota')::date::text AS fecha,
+        count(DISTINCT salida)::int AS horarios, bool_and(moneda = 'COP' AND cupo >= 2) AS elegible
+      FROM vuelos v CROSS JOIN LATERAL (
+        SELECT count(*) AS cupo FROM asientos a WHERE a.vuelo_id = v.vuelo_id
+      ) inventario
+      WHERE salida >= '2026-12-01T05:00Z' AND salida < '2027-01-01T05:00Z'
+      GROUP BY origen, destino, fecha ORDER BY origen, destino, fecha
+    `);
+    const fechas = Array.from({ length: 31 }, (_, indice) =>
+      '2026-12-' + String(indice + 1).padStart(2, '0'));
+    for (const [origen, destino] of [
+      ['BOG', 'MDE'], ['MDE', 'BOG'], ['BOG', 'CTG'], ['CTG', 'BOG'], ['BOG', 'CLO'], ['MDE', 'CTG'],
+    ]) {
+      const diasDeRuta = cobertura.filter((fila) => fila.origen === origen && fila.destino === destino);
+      assert.deepEqual(diasDeRuta.map((fila) => fila.fecha), fechas, origen + ' a ' + destino);
+      assert.ok(diasDeRuta.every((fila) => fila.horarios >= 3 && fila.elegible), origen + ' a ' + destino);
+    }
+    const antes = await pool.query('SELECT vuelo_id FROM vuelos ORDER BY vuelo_id');
     const { rows: dias } = await pool.query(`
       SELECT (salida AT TIME ZONE 'America/Bogota')::date::text AS fecha,
         array_agg(to_char(salida AT TIME ZONE 'America/Bogota', 'HH24:MI') ORDER BY salida) AS horarios
@@ -50,7 +69,9 @@ test('la demo carga tres horarios diarios en diciembre y conserva el inventario 
     const { bloqueoId } = await iniciarPago(sesion, vueloId, '12A');
     const pago = servicioDePago(pool, ahora, () => {}, () => {});
     const boleto = await pago.confirmar(bloqueoId, sesion);
-    await cargar('2026-12');
+    await Promise.all([cargar('2026-12'), cargar('2026-12')]);
+    const despues = await pool.query('SELECT vuelo_id FROM vuelos ORDER BY vuelo_id');
+    assert.deepEqual(despues.rows, antes.rows);
 
     const { rows: [resultado] } = await pool.query(`
       SELECT count(*)::int AS total,

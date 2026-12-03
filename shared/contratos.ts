@@ -15,4 +15,27 @@ export type Vuelo = {
   zonaHorariaOrigen: string;
   tarifa: { monto: number; moneda: string };
   estado: EstadoVuelo;
+  elegible?: boolean;
+  duracionMinutos?: number;
+};
+export type Aeropuerto = { codigo: string; nombre: string; ciudadServida: string; municipio: string };
+export type SeleccionViaje = {
+  tipo: 'solo-ida' | 'ida-regreso';
+  idaId: string;
+  regresoId: string | null;
+  cantidadPasajeros: number;
+};
+export type PasajeroDemo = {
+  orden: number;
+  nombre: string;
+  apellidos: string;
+  documentoDemo: string;
+  correoDemo: string | null;
+  telefonoDemo: string | null;
+};
+export type Borrador = SeleccionViaje & {
+  id: string;
+  estado: 'borrador' | 'bloqueado' | 'vencido' | 'confirmado';
+  tramos: Vuelo[];
+  pasajeros: PasajeroDemo[];
 };

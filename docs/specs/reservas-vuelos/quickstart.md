@@ -49,7 +49,10 @@ node --test --test-name-pattern='HU-02.3' backend/test/reservas-api.test.mjs
 
 Con el contenedor PostgreSQL anterior, crea una base independiente para la demo. La carga usa el mes actual de Bogotá por defecto y acepta un mes explícito en formato `AAAA-MM`.
 
-Cada día del mes tiene tres vuelos de `BOG` a `MDE`, a las **08:30**, **12:00** y **17:15**, hora de Bogotá, con nueve asientos por vuelo. Diciembre de 2026 contiene 93 salidas de esa ruta. Volver a cargar el mismo mes conserva los vuelos, sus estados y las reservas existentes. La carga mantiene el vuelo de ejemplo de `BOG` a `CTG` para el día siguiente.
+La carga programa tres salidas diarias para cada uno de los seis trayectos colombianos de la
+demo. En diciembre de 2026 son 558 salidas simuladas. Bogotá a Medellín mantiene las **08:30**,
+**12:00** y **17:15**, hora de Bogotá. Volver a cargar conserva los códigos, estados, inventarios
+y reservas existentes, incluido el vuelo previo de ejemplo a Cartagena si ya estaba cargado.
 
 ```bash
 docker exec kata-reservas-pg createdb -U kata kata_reservas_demo

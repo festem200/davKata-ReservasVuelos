@@ -1,0 +1,77 @@
+{
+  "procedencia": {
+    "url": "https://www.datos.gov.co/d/gb6w-ynu4",
+    "entidad": "Aeronáutica Civil de Colombia",
+    "licencia": "CC BY-SA 4.0",
+    "fechaConsulta": "2026-12-02",
+    "seleccion": "Pares observados de tráfico nacional con ambos aeropuertos en Colombia. Los trayectos se usan como referencia histórica.",
+    "simulados": [
+      "fechas",
+      "horarios",
+      "tarifas",
+      "cabinas",
+      "cupos",
+      "pasajeros"
+    ]
+  },
+  "aeropuertos": [
+    {
+      "codigo": "BOG",
+      "nombre": "El Dorado",
+      "ciudadServida": "Bogotá",
+      "municipio": "Bogotá",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    },
+    {
+      "codigo": "MDE",
+      "nombre": "José María Córdova",
+      "ciudadServida": "Medellín",
+      "municipio": "Rionegro",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    },
+    {
+      "codigo": "CTG",
+      "nombre": "Rafael Núñez",
+      "ciudadServida": "Cartagena",
+      "municipio": "Cartagena",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    },
+    {
+      "codigo": "CLO",
+      "nombre": "Alfonso Bonilla Aragón",
+      "ciudadServida": "Cali",
+      "municipio": "Palmira",
+      "pais": "CO",
+      "zonaHoraria": "America/Bogota"
+    }
+  ],
+  "rutas": [
+    {
+      "origen": "BOG",
+      "destino": "MDE"
+    },
+    {
+      "origen": "MDE",
+      "destino": "BOG"
+    },
+    {
+      "origen": "BOG",
+      "destino": "CTG"
+    },
+    {
+      "origen": "CTG",
+      "destino": "BOG"
+    },
+    {
+      "origen": "BOG",
+      "destino": "CLO"
+    },
+    {
+      "origen": "MDE",
+      "destino": "CTG"
+    }
+  ]
+}

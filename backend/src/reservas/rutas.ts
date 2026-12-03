@@ -5,6 +5,8 @@ import type { registrarActividad } from './actividad.ts';
 import type { crearSesion } from '../http/sesion.ts';
 import type { servicioDePago } from './pago.ts';
 import type { servicioDeBloqueos } from './servicio.ts';
+import { validarSeleccion } from './itinerario.ts';
+import type { servicioItinerario } from './itinerario.ts';
 
 const exigirSinCuerpo: RequestHandler = (req, _res, next) => {
   if (Number(req.get('content-length') ?? '0') > 0 || req.get('transfer-encoding') !== undefined) {
@@ -19,8 +21,24 @@ export function montarReservas(
   iniciarPago: ReturnType<typeof servicioDeBloqueos>,
   editar: ReturnType<typeof registrarActividad>,
   pago: ReturnType<typeof servicioDePago>,
+  itinerarios: ReturnType<typeof servicioItinerario>,
 ) {
   const { exigirEscritura } = sesion;
+  const datosViaje = json({ limit: '64kb' });
+  api.post('/itinerarios', exigirEscritura, datosViaje, async (req, res) => {
+    res.status(201).json(await itinerarios.crear(res.locals.sesion, validarSeleccion(req.body)));
+  });
+  api.get('/itinerarios/:id', async (req, res) => {
+    const titular = sesion.leer(req);
+    if (!titular) throw new ErrorPublico('RECURSO_NO_ENCONTRADO');
+    res.json(await itinerarios.leer(idDeBloqueo(req.params.id), titular));
+  });
+  api.patch('/itinerarios/:id', exigirEscritura, datosViaje, async (req, res) => {
+    res.json(await itinerarios.actualizar(idDeBloqueo(req.params.id), res.locals.sesion, validarSeleccion(req.body)));
+  });
+  api.put('/itinerarios/:id/pasajeros', exigirEscritura, datosViaje, async (req, res) => {
+    res.json(await itinerarios.guardarPasajeros(idDeBloqueo(req.params.id), res.locals.sesion, req.body?.pasajeros));
+  });
   api.get('/bloqueos/:bloqueoId', async (req, res) => {
     const titular = sesion.leer(req);
     if (!titular) throw new ErrorPublico('RECURSO_NO_ENCONTRADO');

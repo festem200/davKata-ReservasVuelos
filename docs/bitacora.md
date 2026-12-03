@@ -256,3 +256,9 @@ Publicamos T055 a T085 como los issues #110 a #140 y verificamos las 31 tarjetas
 Comprobamos en la demo local tres salidas diarias de Bogotá a Medellín del 3 al 31 de diciembre. En Chromium elegimos un vuelo del 31 y abrimos su mapa. Las otras cinco rutas de referencia no alcanzaron tres salidas diarias en las fechas consultadas.
 
 FR-023 y SC-010 fijan un mínimo de tres horarios simulados, con cupo inicial para dos pasajeros, por día y por cada uno de los seis trayectos durante todo diciembre de 2026. Precisamos la prueba de recarga, el trabajo del cargador y la validación en navegador en T056, T063 y T084. La ampliación queda pendiente de implementar. [Especificación](specs/reservas-vuelos/spec.md#functional-requirements) · [Carga mensual en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/117)
+
+## 2 de diciembre de 2026 | Catálogo, calendario y borradores
+
+El rojo de migración encontró que faltaban las posiciones de asiento. El del calendario mostró que Medellín a Bogotá no tenía salidas. El del contrato detectó rutas de catálogo y borrador sin implementar. Las migraciones añadieron cabinas, pasajeros y borradores sin cambiar las claves existentes. La prueba conserva una reserva de una versión anterior y verifica el aislamiento entre compradores.
+
+La carga de diciembre generó 558 salidas de seis trayectos. Dos recargas en paralelo mantuvieron las claves, estados y reservas. En la base local de demo se insertaron 465 salidas nuevas. Pasaron 35 pruebas de Node y la comprobación de tipos. Quedan la portada y el cierre del recorrido de HU-01, la selección de cabina, el pago agrupado y el panel protegido. [Tareas del incremento](specs/reservas-vuelos/incrementos/experiencia-nacional/tasks.md)
