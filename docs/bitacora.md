@@ -409,3 +409,9 @@ Incorporamos la sustentación interactiva y sus evidencias al repositorio para c
 ## 3 de diciembre de 2026 | Alta del operador de DaviAir en producción
 
 El panel de Ocupación de producción respondió por HTTPS y rechazó la credencial de la demo local. Se preparó el flujo manual para crear `admin-daviair` con una credencial propia de producción. La primera prueba reprodujo la falta del modo de alta. Con `--solo-crear`, el primer registro se autentica y el segundo intento devuelve un error sin cambiar la credencial guardada. Pasaron TypeScript, 57 pruebas de Node y la validación de GitHub Actions. La creación y la prueba por HTTPS se ejecutan después de promover `v0.1.2`. [Procedimiento](despliegue-demo.md#cuenta-administrativa-de-demostración)
+
+## 3 de diciembre de 2026 | Video conjunto de ocupación para HU-04
+
+Grabamos una sola secuencia con dos sesiones del prototipo en una base local aislada. El cliente seleccionó 12A e inició el pago; el panel de administración del mismo vuelo cambió de 180 disponibles y 0 bloqueados a 179 disponibles y 1 bloqueado. Agregamos la toma conjunta a HU-04. En HU-02 reemplazamos las tres reproducciones separadas por el video funcional completo de KataVideo1 y conservamos el simulador didáctico de 201 y 409. El cierre ahora presenta la experiencia para un rol de líder técnico y la hora del tablero coincide con la diapositiva.
+
+La vista previa confirmó la reproducción de HU-02 y HU-04, las rutas locales de todos los medios, la navegación a las 12 escenas y la ausencia de errores de JavaScript. Pendiente: ninguno.
