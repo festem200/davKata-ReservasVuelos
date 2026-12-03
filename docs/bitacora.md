@@ -275,3 +275,7 @@ Pasaron la comprobación de tipos, 47 pruebas de Node, 20 de Chromium y 7 verifi
 La prueba roja reprodujo el cruce de Salida con Regreso y de Regreso con Pasajeros a 1024 píxeles. El buscador ahora usa el ancho de su propio formulario para conservar una o más filas. En ida y regreso agrupa las dos ciudades, las dos fechas y la acción de búsqueda sin comprimir los controles. Las sugerencias se mantienen dentro del ancho del campo. La cabina de seis columnas conserva el pasillo en 320 píxeles.
 
 Chromium verificó ambos tipos de viaje en ocho anchos de 320 a 1920 píxeles, sin controles superpuestos o fuera del formulario. La tarea T084 permaneció en curso hasta comprobar la corrección. [Guía de validación](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md)
+
+## 2 de diciembre de 2026 | Diagnóstico inicial de despliegue
+
+Revisamos el estado de integración, el stack, las migraciones y la configuración. Pasaron instalación, tipos y compilación del frontend. Confirmamos acceso administrativo a GitHub, acceso Owner al proyecto GCP y facturación habilitada. Quedan por acordar región, presupuesto, cuotas y arquitectura de comunicación entre frontend y API. [Diagnóstico](diagnostico-despliegue.md) · [Plan](https://github.com/festem200/davKata-ReservasVuelos/wiki/Plan-de-implementacion)
