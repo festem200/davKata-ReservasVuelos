@@ -95,14 +95,14 @@
 
 ### Pruebas primero
 
-- [ ] T038 [US4] Escribir en `backend/test/ocupacion-api.test.mjs` pruebas rojas para `GET /api/vuelos/consultables` y `GET /api/vuelos/{vueloId}/ocupacion`, con salida pasada, forma exacta del objeto y lectura consistente. Reusar HU-04.1 a HU-04.3 de `backend/test/reservas-api.test.mjs` para las tres transiciones.
-- [ ] T039 [P] [US4] Ejecutar HU-04.4 y agregar en `test/e2e/reservas.spec.mjs` los casos rojos de reconexión con un cambio durante el corte, cambio de vuelo y acceso directo a un vuelo que ya salió.
+- [X] T038 [US4] Escribir en `backend/test/ocupacion-api.test.mjs` pruebas rojas para `GET /api/vuelos/consultables` y `GET /api/vuelos/{vueloId}/ocupacion`, con salida pasada, forma exacta del objeto y lectura consistente. Reusar HU-04.1 a HU-04.3 de `backend/test/reservas-api.test.mjs` para las tres transiciones.
+- [X] T039 [P] [US4] Ejecutar HU-04.4 y agregar en `test/e2e/reservas.spec.mjs` los casos rojos de reconexión con un cambio durante el corte, cambio de vuelo y acceso directo a un vuelo que ya salió.
 
 ### Implementación y comprobación
 
-- [ ] T040 [US4] Implementar lista y agregación en `backend/src/vuelos/ocupacion.ts` y exponer las dos lecturas en `backend/src/vuelos/rutas.ts`. Reusar la elegibilidad, el reloj y la regla de estado de [data-model.md](data-model.md#transiciones-del-inventario) para `Asiento de vuelo.vueloId`, `Bloqueo.venceEn`, `Bloqueo.venceInactividadEn` y `Reserva.asientoId`.
-- [ ] T041 [US4] Implementar `/vuelos/:vueloId/ocupacion` en `frontend/src/vuelos/ocupacion.tsx` y `frontend/src/main.tsx`. Reusar el canal del vuelo y la sincronización al reconectar para sustituir los totales por los devueltos por el servidor.
-- [ ] T042 [US4] Pasar T038, T039 y HU-04.1 a HU-04.3, refactorizar y registrar la recuperación y los totales exactos en `docs/bitacora.md`.
+- [X] T040 [US4] Implementar lista y agregación en `backend/src/vuelos/ocupacion.ts` y exponer las dos lecturas en `backend/src/vuelos/rutas.ts`. Reusar la elegibilidad, el reloj y la regla de estado de [data-model.md](data-model.md#transiciones-del-inventario) para `Asiento de vuelo.vueloId`, `Bloqueo.venceEn`, `Bloqueo.venceInactividadEn` y `Reserva.asientoId`.
+- [X] T041 [US4] Implementar `/vuelos/:vueloId/ocupacion` en `frontend/src/vuelos/ocupacion.tsx` y `frontend/src/main.tsx`. Reusar el canal del vuelo y la sincronización al reconectar para sustituir los totales por los devueltos por el servidor.
+- [X] T042 [US4] Pasar T038, T039 y HU-04.1 a HU-04.3, refactorizar y registrar la recuperación y los totales exactos en `docs/bitacora.md`.
 
 ## Fase 7. Pulido y validación transversal
 

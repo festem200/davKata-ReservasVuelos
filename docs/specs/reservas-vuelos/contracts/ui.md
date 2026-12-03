@@ -15,7 +15,7 @@ Las vistas consumen el [contrato HTTP y SSE](http-sse.md). Los selectores de pru
 
 ## Panel de ocupación
 
-- `/vuelos/:vueloId/ocupacion` muestra los tres totales del vuelo activo y permite cambiar la selección. Usar `ocupacion-disponibles`, `ocupacion-bloqueados` y `ocupacion-ocupados` para las pruebas. La lista propia del panel muestra vuelos consultables. Un acceso directo a un vuelo cuya salida pasó informa el motivo y permite elegir otro. [Diseño del panel](../dashboard-hu-04.md)
+- `/ocupacion` abre el selector de vuelos. `/vuelos/:vueloId/ocupacion` muestra los tres totales del vuelo activo y permite cambiar la selección. Usar `ocupacion-disponibles`, `ocupacion-bloqueados` y `ocupacion-ocupados` para las pruebas. La lista propia del panel muestra vuelos consultables. Un acceso directo a un vuelo cuya salida pasó informa el motivo y permite elegir otro. [Diseño del panel](../dashboard-hu-04.md)
 
 ## Sincronización de las vistas
 

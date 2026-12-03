@@ -1,6 +1,6 @@
 import { expect, test as base } from '@playwright/test';
 import { confirmarPago, leerOcupacion, obtenerBloqueo } from '../support/api.mjs';
-import { crearEscenario, diezMinutos, fechaInicial, umbralInactividadDePrueba } from '../support/entorno.mjs';
+import { crearEscenario, diezMinutos, diferida, fechaInicial, umbralInactividadDePrueba } from '../support/entorno.mjs';
 
 const test = base.extend({
   inactividadMaximaMs: [null, { option: true }],
@@ -219,4 +219,56 @@ test('HU-01 rechaza una fecha pasada y revalida la salida al abrir un resultado'
   await resultado.click();
   await expect(pagina.getByRole('alert')).toContainText('Este vuelo ya salió');
   await expect(pagina.getByRole('link', { name: 'Elegir otro vuelo' })).toBeVisible();
+});
+
+test('HU-04 recupera un bloqueo ocurrido durante la desconexión SSE', async ({ escenario, sesiones }) => {
+  const pagina = sesiones.observador;
+  await abrirPagina(pagina, escenario, '/vuelos/V001/ocupacion');
+  await comprobarOcupacion(pagina, { disponibles: 3, bloqueados: 0, ocupados: 0 });
+  const comprobarSinRecargas = vigilarRecargas(pagina);
+  const permitirReconectar = diferida();
+  await pagina.route('**/api/vuelos/V001/eventos', async (ruta) => {
+    await permitirReconectar.promise;
+    await ruta.continue();
+  });
+  try {
+    await escenario.reiniciarAplicacion();
+    await expect(pagina.getByRole('status')).toContainText('Reconectando');
+    await obtenerBloqueo(escenario, 'A');
+    await comprobarOcupacion(pagina, { disponibles: 3, bloqueados: 0, ocupados: 0 });
+  } finally {
+    permitirReconectar.resolve();
+  }
+  await comprobarOcupacion(pagina, { disponibles: 2, bloqueados: 1, ocupados: 0 });
+  comprobarSinRecargas();
+});
+
+test('HU-04 cambia de vuelo sin aplicar los cambios del anterior', async ({ escenario, sesiones }) => {
+  const pagina = sesiones.observador;
+  await abrirPagina(pagina, escenario, '/ocupacion');
+  const selector = pagina.getByLabel('Vuelo', { exact: true });
+  await selector.selectOption('V001');
+  await expect(pagina).toHaveURL(/\/vuelos\/V001\/ocupacion$/);
+  await comprobarOcupacion(pagina, { disponibles: 3, bloqueados: 0, ocupados: 0 });
+  const comprobarSinRecargas = vigilarRecargas(pagina);
+  await selector.selectOption('V002');
+  await expect(pagina).toHaveURL(/\/vuelos\/V002\/ocupacion$/);
+  await comprobarOcupacion(pagina, { disponibles: 0, bloqueados: 0, ocupados: 0 });
+  await obtenerBloqueo(escenario, 'A');
+  await comprobarOcupacion(pagina, { disponibles: 0, bloqueados: 0, ocupados: 0 });
+  await pagina.goBack();
+  await comprobarOcupacion(pagina, { disponibles: 2, bloqueados: 1, ocupados: 0 });
+  comprobarSinRecargas();
+});
+
+test('HU-04 ofrece otro vuelo al abrir una salida pasada', async ({ escenario, sesiones }) => {
+  const pagina = sesiones.observador;
+  escenario.avanzar(Date.parse(escenario.datos.vuelos[0].salida) - fechaInicial + 1);
+  await abrirPagina(pagina, escenario, '/vuelos/V001/ocupacion');
+  await expect(pagina.getByRole('alert')).toContainText('Este vuelo ya salió');
+  const selector = pagina.getByLabel('Vuelo', { exact: true });
+  await expect(selector.locator('option[value="V001"]')).toHaveCount(0);
+  await selector.selectOption('V004');
+  await expect(pagina).toHaveURL(/\/vuelos\/V004\/ocupacion$/);
+  await comprobarOcupacion(pagina, { disponibles: 0, bloqueados: 0, ocupados: 0 });
 });
