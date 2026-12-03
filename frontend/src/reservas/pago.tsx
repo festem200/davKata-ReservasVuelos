@@ -121,7 +121,7 @@ export function FormularioTarjeta({ enviando, editar, confirmar }: {
             <input inputMode="numeric" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}"
               onChange={formatearVencimiento} required />
           </label>
-          <label><EtiquetaCampo icono="candado">Código de seguridad</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
+          <label><EtiquetaCampo icono="candado">Código de seguridad</EtiquetaCampo><input type="password" inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
           <button className="principal" type="submit"><Icono nombre="confirmar" />{enviando ? 'Confirmando…' : 'Confirmar reserva'}</button>
         </fieldset>
       </form>;

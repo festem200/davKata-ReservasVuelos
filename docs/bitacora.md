@@ -375,3 +375,9 @@ Pasaron TypeScript, la compilación, 49 pruebas de Node, 7 verificaciones del fi
 Antes de la promoción, la demo pública respondió con HTTP 400 al consultar Cali a Bogotá para el 17 de diciembre. El despliegue puede cargar el calendario del mes solicitado por `DEMO_CALENDAR_MONTH` después del rollout, usando el contenedor publicado y la conexión de la aplicación. La verificación de la promoción incluye consultar los regresos por HTTPS después de la carga. [Contrato de despliegue](despliegue-demo.md) · [Promoción a laboratorio](https://github.com/festem200/davKata-ReservasVuelos/pull/203)
 
 Incluimos el formato de vencimiento en la misma promoción. La prueba inicial reprodujo que digitar `09` dejaba el campo sin separador. En Chromium y WebKit verificamos el formato `MM/AA` en pago individual y agrupado, y en el recorrido agrupado comprobamos también el retroceso y la validación del mes. [T104](https://github.com/festem200/davKata-ReservasVuelos/issues/204)
+
+## 3 de diciembre de 2026 | Código de seguridad y final de la cabina
+
+El código de seguridad se enmascara al digitar en los pagos simulados. El campo conserva el teclado numérico y la validación de tres o cuatro dígitos. La prueba inicial encontró un campo de texto visible. [T105](https://github.com/festem200/davKata-ReservasVuelos/issues/207)
+
+La cabina de compra presenta las 30 filas en el desplazamiento de la página. En escritorio la lista de pasajeros de un grupo grande tiene un límite de altura, de modo que el panel no prolonga el espacio debajo de la cola. Verificamos con diez pasajeros, a 320 y 1440 píxeles, que se puede llegar a la última fila con el teclado y seleccionar 30F. También comprobamos la cabina del panel de Ocupación. Pasaron TypeScript, 29 pruebas de Chromium y las tres pruebas enfocadas en WebKit. [T106](https://github.com/festem200/davKata-ReservasVuelos/issues/208)

@@ -24,6 +24,8 @@
 - **Vencimiento** ofrece teclado numérico e inserta la barra tras digitar los dos números del
   mes. Admite pegar `0928` o `09/28` y editar con retroceso. Solo se puede enviar el formulario
   con un mes de 01 a 12 y un año de dos dígitos, tanto en pago individual como agrupado.
+- **Código de seguridad** oculta los dígitos al escribir, abre el teclado numérico y solo admite
+  tres o cuatro dígitos. Aplica a ambos recorridos de pago simulado.
 - Usar una familia de iconos de línea para las etiquetas de campos y los botones de acción. En la
   cabina, el selector de pasajero agrupa un avatar de perfil, el número y el nombre. El botón
   activo cambia de color y conserva `aria-pressed`. Los iconos son decorativos y el texto visible
@@ -47,9 +49,10 @@
   el campo de cada repetición, conservar lo digitado y permanecer en Pasajeros. Compartir
   correo o teléfono está permitido.
 - La cabina de la demo indica **Airbus A320**, **180 asientos** y **30 filas**. El mapa permite
-  recorrer todas las plazas. En la compra, las letras se mantienen visibles al desplazarse dentro
-  del fuselaje y se puede llegar a la última fila con el teclado. El mapa se muestra sin selector
-  de fila.
+  recorrer todas las plazas con el desplazamiento de la página. En la compra se puede llegar
+  a la última fila con el teclado. En escritorio, la lista de pasajeros de los grupos grandes
+  se desplaza en su panel y no alarga el lienzo debajo del avión. El mapa se muestra sin
+  selector de fila.
 - La interfaz muestra mensajes de carga, vacío, error y datos atrasados sin confundirlos con
   disponibilidad cero. Se puede navegar en teléfono sin desplazamiento horizontal de la página.
 - Mantener los selectores observables de la compra anterior mientras exista el flujo individual.
