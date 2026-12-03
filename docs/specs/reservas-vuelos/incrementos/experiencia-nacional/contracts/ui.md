@@ -21,6 +21,9 @@
   **Código de seguridad**. **Tipo de tarjeta** usa el selector nativo con la misma altura,
   borde y foco de los demás campos y con la flecha separada del borde y del texto. Aplica al
   pago individual y al pago agrupado en pantalla estrecha y amplia.
+- **Vencimiento** ofrece teclado numérico e inserta la barra tras digitar los dos números del
+  mes. Admite pegar `0928` o `09/28` y editar con retroceso. Solo se puede enviar el formulario
+  con un mes de 01 a 12 y un año de dos dígitos, tanto en pago individual como agrupado.
 - Usar una familia de iconos de línea para las etiquetas de campos y los botones de acción. En la
   cabina, el selector de pasajero agrupa un avatar de perfil, el número y el nombre. El botón
   activo cambia de color y conserva `aria-pressed`. Los iconos son decorativos y el texto visible

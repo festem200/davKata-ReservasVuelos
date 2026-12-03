@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import type { Bloqueo, Boleto as DatosBoleto, Plazos } from '../../../shared/contratos.ts';
 import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 import { Boleto } from './boleto.tsx';
@@ -83,6 +83,23 @@ function describir(error: unknown): Fallo {
   };
 }
 
+function formatearVencimiento(evento: ChangeEvent<HTMLInputElement>) {
+  const campo = evento.currentTarget;
+  const entrada = campo.value;
+  const antesDelCursor = entrada.slice(0, campo.selectionStart ?? entrada.length);
+  const digitos = entrada.replace(/\D/g, '').slice(0, 4);
+  const borrando = (evento.nativeEvent as InputEvent).inputType?.startsWith('delete');
+  const mostrarBarra = digitos.length > 2 || (digitos.length === 2 && !borrando);
+  const formato = mostrarBarra ? digitos.slice(0, 2) + '/' + digitos.slice(2) : digitos;
+  if (entrada === formato) return;
+
+  const digitosAntes = Math.min(digitos.length, antesDelCursor.replace(/\D/g, '').length);
+  const barraAntes = digitosAntes > 2 || (digitosAntes === 2 && (!borrando || antesDelCursor.includes('/')));
+  const cursor = digitosAntes + Number(mostrarBarra && barraAntes);
+  campo.value = formato;
+  campo.setSelectionRange(cursor, cursor);
+}
+
 export function FormularioTarjeta({ enviando, editar, confirmar }: {
   enviando: boolean; editar: () => void; confirmar: (evento: FormEvent<HTMLFormElement>) => void;
 }) {
@@ -100,7 +117,10 @@ export function FormularioTarjeta({ enviando, editar, confirmar }: {
           </label>
           <label><EtiquetaCampo icono="tarjeta">Número de tarjeta</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{13,19}" maxLength={19} required /></label>
           <label><EtiquetaCampo icono="persona">Nombre del titular</EtiquetaCampo><input maxLength={80} required /></label>
-          <label><EtiquetaCampo icono="calendario">Vencimiento</EtiquetaCampo><input placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxLength={5} required /></label>
+          <label><EtiquetaCampo icono="calendario">Vencimiento</EtiquetaCampo>
+            <input inputMode="numeric" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+              onChange={formatearVencimiento} required />
+          </label>
           <label><EtiquetaCampo icono="candado">Código de seguridad</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
           <button className="principal" type="submit"><Icono nombre="confirmar" />{enviando ? 'Confirmando…' : 'Confirmar reserva'}</button>
         </fieldset>

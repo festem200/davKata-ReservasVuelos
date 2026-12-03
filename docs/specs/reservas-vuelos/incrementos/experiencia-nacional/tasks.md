@@ -88,6 +88,7 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 - [X] T101 Mostrar el ingreso o el cierre de sesión en el botón rojo redondeado del encabezado, según el estado de la sesión. Retirar el cierre duplicado de Ocupación.
 - [X] T102 Completar las rutas inversas Cali a Bogotá y Cartagena a Medellín con tres horarios simulados diarios cada una. Recargar diciembre sin duplicar salidas ni alterar reservas y verificar que la selección Bogotá a Cali y regreso llega a Pasajeros.
 - [X] T103 Unificar la altura, el borde, la flecha y el foco de Tipo de tarjeta con el resto del formulario en pago individual y agrupado. Verificar en móvil y escritorio.
+- [X] T104 Dar formato MM/AA al vencimiento al digitar o pegar, insertar la barra al completar el mes y conservar la edición con retroceso y la validación del campo.
 
 ## Dependencias y trabajo en paralelo
 

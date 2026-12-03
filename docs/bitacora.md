@@ -373,3 +373,5 @@ Pasaron TypeScript, la compilación, 49 pruebas de Node, 7 verificaciones del fi
 ## 3 de diciembre de 2026 | Preparación de la promoción a laboratorio y producción
 
 Antes de la promoción, la demo pública respondió con HTTP 400 al consultar Cali a Bogotá para el 17 de diciembre. El despliegue puede cargar el calendario del mes solicitado por `DEMO_CALENDAR_MONTH` después del rollout, usando el contenedor publicado y la conexión de la aplicación. La verificación de la promoción incluye consultar los regresos por HTTPS después de la carga. [Contrato de despliegue](despliegue-demo.md) · [Promoción a laboratorio](https://github.com/festem200/davKata-ReservasVuelos/pull/203)
+
+Incluimos el formato de vencimiento en la misma promoción. La prueba inicial reprodujo que digitar `09` dejaba el campo sin separador. En Chromium y WebKit verificamos el formato `MM/AA` en pago individual y agrupado, y en el recorrido agrupado comprobamos también el retroceso y la validación del mes. [T104](https://github.com/festem200/davKata-ReservasVuelos/issues/204)
