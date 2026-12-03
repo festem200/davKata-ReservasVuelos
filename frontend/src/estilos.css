@@ -482,17 +482,6 @@ input, select {
 .ficha-cabina { display: grid; justify-items: center; line-height: 1.3; }
 .ficha-cabina strong { color: #251820; font-size: .95rem; }
 .ficha-cabina span { font-size: .74rem; }
-.cabina-salto {
-  display: grid;
-  grid-template-columns: auto minmax(0, 9rem);
-  justify-content: center;
-  align-items: center;
-  gap: .55rem;
-  padding: .45rem .2rem .7rem;
-  font-size: .8rem;
-  font-weight: 650;
-}
-.cabina-salto select { min-inline-size: 0; }
 .cabina-desplazable {
   max-block-size: min(52svh, 30rem);
   overflow: auto;
