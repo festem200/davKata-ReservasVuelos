@@ -246,3 +246,7 @@ Ampliamos las cuatro historias con el buscador de aeropuertos colombianos, selec
 Definimos el modelo lógico, los contratos de vistas y datos, y 31 tareas de TDD para el incremento. El backlog T055 a T085 queda junto a los artefactos nuevos y separado de las tareas de convergencia del incremento original. Los datos de prueba incluyen cuatro aeropuertos, seis trayectos, ocho salidas simuladas, dos cabinas y dos pasajeros ficticios. Pasaron siete comprobaciones de esos datos. La especificación contiene 22 requisitos, nueve criterios medibles y los 16 controles de calidad revisados. [Tareas](specs/reservas-vuelos/incrementos/experiencia-nacional/tasks.md) · [Validación](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md)
 
 El siguiente avance implementa las migraciones, el flujo de compra y la sesión administrativa, y ejecuta las pruebas del recorrido sobre la aplicación.
+
+## 2 de diciembre de 2026 | Publicación de tareas en GitHub Projects
+
+Publicamos T055 a T085 como los issues #110 a #140 y verificamos las 31 tarjetas abiertas en `Todo`. Cada issue enlaza a su tarea del incremento y, cuando aplica, a la historia de usuario correspondiente. [Tablero](https://github.com/users/festem200/projects/2/views/1) · [Tareas del incremento](specs/reservas-vuelos/incrementos/experiencia-nacional/tasks.md)
