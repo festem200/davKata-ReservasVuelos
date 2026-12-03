@@ -296,6 +296,8 @@ Los permisos para publicar imágenes y desplegar en GKE se promovieron hasta `ma
 
 La comprobación OIDC desde GitHub Actions pasó. Para la demostración sin dominio propio se preparó una IP global y un nombre temporal basado en `sslip.io`; el certificado y la conectividad HTTPS aún deben configurarse y verificarse. [Infraestructura](../infra/README.md)
 
+Se prepararon los manifiestos de una sola réplica, servicio con soporte SSE e ingreso HTTPS con certificado administrado para la demo. La imagen, las credenciales de la base y el certificado deben verificarse antes de desplegar. [Contrato de despliegue](despliegue-demo.md) · [Backend](https://github.com/festem200/davKata-ReservasVuelos/issues/160)
+
 ## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
 
 Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.

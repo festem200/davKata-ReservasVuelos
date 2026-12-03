@@ -1,0 +1,11 @@
+# Contrato inicial de despliegue de la demo
+
+La aplicación conserva un único origen HTTPS para interfaz, API y SSE. Una sola réplica procesa las solicitudes de reserva; la estrategia `Recreate` evita que dos réplicas tramiten pagos simultáneamente durante un despliegue. PostgreSQL permanece privado. El nombre temporal `136-81-86-56.sslip.io` depende de un servicio DNS externo y requiere un certificado administrado válido antes de anunciar la aplicación.
+
+## Criterios antes de publicar
+
+- La imagen debe corresponder al commit promovido de `laboratory` a `main` y pasar las pruebas del proyecto.
+- La sesión y el origen de las escrituras deben funcionar bajo HTTPS; el balanceador redirige HTTP a HTTPS y los secretos nunca se publican en Git o logs.
+- La base debe tener credenciales de aplicación, conexión cifrada y migraciones verificadas. La aplicación ejecuta las migraciones al iniciar; se debe revisar el procedimiento de reversión y concurrencia antes de habilitar el despliegue.
+- Verificar búsqueda, dos sesiones, reserva, panel y reconexión SSE a través del dominio temporal. No dar la URL por lista hasta que el certificado esté activo.
+- La demo termina el 3 de diciembre a las 12:00 p. m. hora de Bogotá. El retiro no está automatizado; seguir el issue [#163](https://github.com/festem200/davKata-ReservasVuelos/issues/163) y confirmar los datos que deben conservarse antes de eliminar recursos.
