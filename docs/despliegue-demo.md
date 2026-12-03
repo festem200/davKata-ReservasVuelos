@@ -1,6 +1,6 @@
 # Contrato inicial de despliegue de la demo
 
-La aplicación conserva un único origen HTTPS para interfaz, API y SSE. Una sola réplica procesa las solicitudes de reserva; la estrategia `Recreate` evita que dos réplicas tramiten pagos simultáneamente durante un despliegue. PostgreSQL permanece privado. El nombre temporal `136-81-86-56.sslip.io` depende de un servicio DNS externo y requiere un certificado administrado válido antes de anunciar la aplicación.
+La aplicación conserva un único origen HTTPS para interfaz, API y SSE. Una sola réplica procesa las solicitudes de reserva; la estrategia `Recreate` evita que dos réplicas tramiten pagos simultáneamente durante un despliegue. PostgreSQL permanece privado y el proxy de Cloud SQL cifra la conexión usando identidad de cargas, sin llaves persistentes. El nombre temporal `136-81-86-56.sslip.io` depende de un servicio DNS externo y requiere un certificado administrado válido antes de anunciar la aplicación.
 
 ## Criterios antes de publicar
 

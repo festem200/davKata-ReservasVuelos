@@ -1,3 +1,11 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: reservas-app
+  namespace: default
+  annotations:
+    iam.gke.io/gcp-service-account: reservas-demo-app@kata-e1-reserva-vuelo.iam.gserviceaccount.com
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -15,6 +23,7 @@ spec:
       labels:
         app: reservas
     spec:
+      serviceAccountName: reservas-app
       containers:
         - name: reservas
           image: southamerica-west1-docker.pkg.dev/kata-e1-reserva-vuelo/reservas-demo/app:pending
@@ -56,6 +65,22 @@ spec:
               path: /
               port: 3000
             periodSeconds: 30
+        - name: cloud-sql-proxy
+          image: us-docker.pkg.dev/cloudsql-proxy/cloud-sql-proxy:2.28.1
+          args:
+            - "--private-ip"
+            - "--port=5432"
+            - "--structured-logs"
+            - "kata-e1-reserva-vuelo:southamerica-west1:reservas-demo-postgres"
+          securityContext:
+            runAsNonRoot: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
 ---
 apiVersion: cloud.google.com/v1
 kind: BackendConfig

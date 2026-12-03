@@ -298,6 +298,8 @@ La comprobación OIDC desde GitHub Actions pasó. Para la demostración sin domi
 
 Se prepararon los manifiestos de una sola réplica, servicio con soporte SSE e ingreso HTTPS con certificado administrado para la demo. La imagen, las credenciales de la base y el certificado deben verificarse antes de desplegar. [Contrato de despliegue](despliegue-demo.md) · [Backend](https://github.com/festem200/davKata-ReservasVuelos/issues/160)
 
+Se preparó un proxy de Cloud SQL con identidad de cargas para cifrar la conexión privada de la aplicación, sin llaves de cuenta de servicio. La cuenta y permisos de la carga requieren promoción y aplicación; el secreto de la aplicación sigue pendiente. [Contrato de despliegue](despliegue-demo.md)
+
 ## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
 
 Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.
