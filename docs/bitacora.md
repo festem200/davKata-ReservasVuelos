@@ -281,3 +281,11 @@ Chromium verificó ambos tipos de viaje en ocho anchos de 320 a 1920 píxeles, s
 Revisamos el estado de integración, el stack, las migraciones y la configuración. Pasaron instalación, tipos y compilación del frontend. Confirmamos acceso administrativo a GitHub, acceso Owner al proyecto GCP y facturación habilitada. Quedan por acordar región, presupuesto, cuotas y arquitectura de comunicación entre frontend y API. [Diagnóstico](diagnostico-despliegue.md) · [Plan](https://github.com/festem200/davKata-ReservasVuelos/wiki/Plan-de-implementacion)
 
 El ambiente se utilizará durante una jornada. Santiago queda como candidata provisional sujeta a medición de latencia desde Colombia. Se añadió la necesidad de definir responsable, hora de retirada y conservación de evidencia antes de crear recursos. [Diagnóstico](diagnostico-despliegue.md#duración-y-retirada)
+
+## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
+
+Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.
+
+La selección por tramo usa una silueta cenital del avión. En escritorio, la leyenda está a la izquierda y el resumen de vuelo, pasajeros y asiento a la derecha del mapa. En móvil, los controles de pasajero se presentan antes de la cabina. El mapa directo y el panel reutilizan la silueta y dibujan las filas, el pasillo y las plazas configuradas en cada vuelo.
+
+La fase roja encontró la ausencia de orientación en ambos recorridos de selección. En Chromium verificamos la selección con teclado, los estados de plazas y el mapa a 320, 375, 768, 1024 y 1440 píxeles, sin desbordes. [Contrato de vistas](specs/reservas-vuelos/incrementos/experiencia-nacional/contracts/ui.md)
