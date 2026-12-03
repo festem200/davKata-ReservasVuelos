@@ -158,3 +158,13 @@ Alineamos el contrato de HU-02, la arquitectura y el plan de pruebas con los cua
 Ejecutamos `$speckit-plan` sobre la especificación activa. Documentamos una cola FIFO por asiento y transacciones de PostgreSQL, plazos verificables con reloj controlado, titularidad por sesión del navegador, fechas en UTC con zona del origen y sincronización SSE con lectura después de reconectar. Generamos la investigación, el modelo de datos, los contratos HTTP, SSE y de vistas, y la guía de inicio. [Plan de implementación](specs/reservas-vuelos/plan.md)
 
 Revisamos el diseño contra los seis principios de la constitución y asociamos los 12 requisitos a las pruebas. Las dos variantes de HU-02.3 fallaron en la lectura inicial con el `501` esperado y Playwright detectó nueve casos de navegador. Los primeros cambios de implementación deberán llevar esa lectura y el orden de prioridad a verde. Quedan para el despliegue la cuenta, región, dominio y promoción por ambiente. [Guía TDD](specs/reservas-vuelos/quickstart.md)
+
+## 2 de diciembre de 2026 | Desglose de implementación por historia
+
+Verificamos que `integration` incluía el plan del PR #49 y creamos `codex/reservas-tasks` desde el commit `2a86a4e`. Ejecutamos `$speckit-tasks` sobre la especificación activa. El resultado contiene 46 tareas en siete fases, con pruebas primero en cada historia, dependencias y diez oportunidades de trabajo en paralelo. Comprobamos el formato, la trazabilidad de los 12 requisitos y las citas de los 27 campos del modelo. El primer incremento es HU-02, con las dos variantes de HU-02.3 como punto de partida. [Tareas](specs/reservas-vuelos/tasks.md)
+
+## 2 de diciembre de 2026 | Planificación de las tareas en GitHub Projects
+
+Incorporamos T001 a T046 como issues del tablero, con un enlace desde cada issue a su tarea en la rama de trabajo. Agrupamos las tareas de cada historia bajo los issues de trabajo existentes. Añadimos el campo **Inicio estimado** y usamos **Entrega estimada** como fecha de fin. La programación simulada abarca del 2 al 18 de diciembre y toma como referencia las fechas vigentes de cada historia en el tablero. Usamos `festem200` como cuenta asignable de seguimiento y distribuimos el trabajo en el campo **Responsable simulado**. [Tablero](https://github.com/users/festem200/projects/2)
+
+Verificamos las 46 tarjetas con estado `Todo`, ambas fechas y sus asignaciones. El reparto simulado quedó en 25 tareas para Desarrollador 1, 16 para Desarrollador 2 y 5 para Liderazgo técnico. La entrega estimada de HU-02 se mantiene el 7 de diciembre según el tablero.
