@@ -4,6 +4,7 @@ import { useEstadoEnVivo } from '../actualizaciones/estado-en-vivo.ts';
 import { consultar, mensajeDeError, ProblemaApi, rutaVuelo } from '../api.ts';
 import { mapaInicial, reducirMapa } from './estado-mapa.ts';
 import { Cabina } from './cabina.tsx';
+import { Icono } from '../iconos.tsx';
 
 export function Mapa({ vueloId }: { vueloId: string }) {
   const ruta = rutaVuelo(vueloId);
@@ -41,7 +42,7 @@ export function Mapa({ vueloId }: { vueloId: string }) {
     <h1>Asientos del vuelo {vueloId}</h1>
     {lectura.sinConexion && <p role="status">Reconectando. El mapa está pendiente de actualizar.</p>}
     {lectura.error && <p role="alert">{lectura.error}</p>}
-    {lectura.codigo === 'VUELO_YA_SALIO' && <a className="enlace-accion" href="/">Elegir otro vuelo</a>}
+    {lectura.codigo === 'VUELO_YA_SALIO' && <a className="enlace-accion" href="/"><Icono nombre="buscar" />Elegir otro vuelo</a>}
     {!lectura.datos && !lectura.error && <p role="status">Consultando disponibilidad…</p>}
     {lectura.datos && <Cabina datos={{
       ...lectura.datos,
@@ -52,7 +53,7 @@ export function Mapa({ vueloId }: { vueloId: string }) {
     {lectura.datos && lectura.datos.plazas.length > 0 &&
       <button className="principal" type="button" onClick={iniciarPago}
         disabled={!mapa.seleccion || enviando || Boolean(lectura.error)}>
-        {enviando ? 'Bloqueando asiento…' : 'Iniciar pago'}
+        <Icono nombre="tarjeta" />{enviando ? 'Bloqueando asiento…' : 'Iniciar pago'}
       </button>}
     {aviso && <p role="alert">{aviso}</p>}
   </section>;

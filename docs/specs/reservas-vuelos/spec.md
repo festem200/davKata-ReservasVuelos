@@ -44,6 +44,7 @@ El cliente selecciona provisionalmente un asiento disponible en el mapa interact
 
 - Tras registrar a los pasajeros, la persona abre la cabina del vuelo de ida y, cuando corresponda, la del regreso. La vista identifica el vuelo y muestra filas, columnas, pasillos y una leyenda para disponible, selección provisional, bloqueado y ocupado. El estado se distingue por texto o símbolo además del color.
 - Cada pasajero tiene una plaza por tramo. Dos pasajeros no pueden elegir la misma plaza del mismo vuelo. El resumen identifica pasajero, tramo y asiento. Si un cambio en vivo invalida una selección, se identifica esa plaza y se conservan las demás elecciones válidas.
+- Cada pasajero se presenta con un icono de perfil, su número y nombre visibles. La opción activa se distingue visualmente y comunica su estado a tecnologías de asistencia.
 - **Iniciar pago** exige todas las asignaciones válidas y concede los bloqueos del viaje en conjunto. Si una plaza ya no está disponible, el intento deja cero bloqueos nuevos e identifica el conflicto. Se aplica la prioridad de llegada también cuando compiten una solicitud individual y otra de varias plazas.
 
 ### HU-03 Confirmar una reserva
@@ -66,6 +67,8 @@ El cliente con un bloqueo vigente para un vuelo cuya salida aún no ha pasado in
 - Después de elegir vuelos y antes de los asientos, se piden por pasajero nombre, apellidos, cédula, correo y teléfono de demostración. Los nombres y apellidos no pueden quedar en blanco, la cédula se ingresa con dígitos, el correo tiene formato de dirección y el teléfono admite dígitos con prefijo internacional opcional. La vista indica qué campo falta o debe corregirse. Al volver a un paso anterior se conservan los datos y las elecciones compatibles.
 - El resumen de pago identifica los pasajeros, vuelos, plazas, importes de los tramos, cargos de asiento si los hay y total simulado en COP. Los datos de tarjeta son ficticios y quedan en el formulario. La reserva conserva los datos de pasajeros asociados a la confirmación.
 - La confirmación del viaje asigna todas las plazas en conjunto. Si algún bloqueo venció, la sesión no es titular o un tramo dejó de ser elegible, el intento genera cero reservas y cero boletos. Al finalizar, la persona ve el código de confirmación y el boleto con los tramos y asientos de cada pasajero. Se conserva la reanudación del pago desde pestañas de la sesión titular con los plazos originales.
+- Los códigos que se muestran en la confirmación de viaje y en los boletos tienen seis dígitos. Cada referencia es única, se mantiene al volver a consultar la confirmación y está disponible para reservas anteriores.
+- La confirmación agradece la compra, resume el origen, destino y las horas de cada tramo, y presenta un comprobante de pago simulado con el importe de cada pasajero y el total confirmado. Una animación breve del avión apoya la lectura de la ruta y se omite con movimiento reducido.
 
 ### HU-01 Buscar vuelos
 
@@ -98,6 +101,8 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 **Prueba independiente.** Ingresar con una sesión administrativa y abrir un vuelo con cabina y totales conocidos. Desde otra sesión, bloquear, liberar y ocupar una plaza. Verificar que cambien la plaza exacta y los totales sin recargar.
 
 - La persona puede elegir un vuelo en el panel y ver sus tres totales. [Especificación del panel](dashboard-hu-04.md)
+- El selector del panel admite escritura y muestra sugerencias por número de vuelo, ruta y fecha. Cada opción separa el número de la fecha para distinguir las salidas de distintos días. Se puede elegir por teclado o puntero.
+- Los filtros de fecha, ciudad de origen y ciudad de destino se pueden combinar para acotar las sugerencias. El panel mantiene abierto el vuelo actual hasta que se selecciona otro.
 - El panel permite elegir y consultar vuelos cuya fecha y hora de salida aún no hayan pasado. Si se intenta abrir un vuelo que ya salió, solicita elegir otro.
 - Al bloquear un asiento, disminuye en uno el total de disponibles y aumenta en uno el de bloqueados.
 - Al liberarse un asiento por vencimiento o inactividad, disminuye en uno el total de bloqueados y aumenta en uno el de disponibles.
@@ -107,6 +112,10 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 - Una visita anónima, una sesión de comprador o una sesión administrativa vencida no accede al panel, su detalle ni sus datos en tiempo real. Con credenciales válidas se puede ingresar, elegir un vuelo y cerrar sesión. La protección también aplica a enlaces directos.
 - La cabina presenta filas, columnas, pasillos, códigos de plaza y una leyenda de disponibilidad. La vista es de solo lectura, los totales coinciden con el mapa y ambos se obtienen del mismo estado del vuelo. El panel no muestra datos de pasajeros ni de pago.
 - Si se pierde la conexión, el panel señala que muestra el último estado recibido. Al reconectar recupera el mapa y los totales vigentes. Si cambia el vuelo, las respuestas y los eventos del anterior no alteran la nueva vista.
+
+### Etiquetas y acciones de los formularios
+
+- Los campos de búsqueda, pasajeros, pago e ingreso administrativo, y el selector de vuelo del panel, muestran un icono alusivo junto a su etiqueta visible. Los botones de acción combinan icono y texto. Los iconos complementan las etiquetas y se mantienen fuera del nombre accesible del control.
 
 ### Casos límite
 

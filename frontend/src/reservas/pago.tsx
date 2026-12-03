@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import type { Bloqueo, Boleto as DatosBoleto, Plazos } from '../../../shared/contratos.ts';
 import { consultar, mensajeDeError, ProblemaApi } from '../api.ts';
 import { Boleto } from './boleto.tsx';
+import { EtiquetaCampo, Icono } from '../iconos.tsx';
 
 const formatoPlazo = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'medium' });
 type Fallo = { mensaje: string; codigo?: string; vueloId?: string };
@@ -88,16 +89,17 @@ export function FormularioTarjeta({ enviando, editar, confirmar }: {
 }) {
   return <form aria-describedby="instruccion-pago" autoComplete="off" onChange={editar} onSubmit={confirmar}>
         <fieldset className="formulario" disabled={enviando}>
-          <label>Tipo de tarjeta<select required defaultValue="">
+          <label><EtiquetaCampo id="etiqueta-tipo-tarjeta" icono="tarjeta">Tipo de tarjeta</EtiquetaCampo>
+          <select aria-labelledby="etiqueta-tipo-tarjeta" required defaultValue="">
             <option value="" disabled>Elige un tipo</option>
             <option value="credito">Crédito</option>
             <option value="debito">Débito</option>
           </select></label>
-          <label>Número ficticio<input inputMode="numeric" pattern="[0-9]{13,19}" maxLength={19} required /></label>
-          <label>Nombre ficticio<input maxLength={80} required /></label>
-          <label>Vencimiento ficticio<input placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxLength={5} required /></label>
-          <label>Código ficticio<input inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
-          <button className="principal" type="submit">{enviando ? 'Confirmando…' : 'Confirmar reserva'}</button>
+          <label><EtiquetaCampo icono="tarjeta">Número ficticio</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{13,19}" maxLength={19} required /></label>
+          <label><EtiquetaCampo icono="persona">Nombre ficticio</EtiquetaCampo><input maxLength={80} required /></label>
+          <label><EtiquetaCampo icono="calendario">Vencimiento ficticio</EtiquetaCampo><input placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxLength={5} required /></label>
+          <label><EtiquetaCampo icono="candado">Código ficticio</EtiquetaCampo><input inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4} required /></label>
+          <button className="principal" type="submit"><Icono nombre="confirmar" />{enviando ? 'Confirmando…' : 'Confirmar reserva'}</button>
         </fieldset>
       </form>;
 }

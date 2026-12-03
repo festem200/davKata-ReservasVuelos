@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { consultar, mensajeDeError } from '../api.ts';
 import { MarcaDaviAir } from '../marca.tsx';
+import { EtiquetaCampo, Icono } from '../iconos.tsx';
 
 export function paginaIngreso(destino: string) {
   return '/admin/ingreso?destino=' + encodeURIComponent(destino);
@@ -38,12 +39,12 @@ export function IngresoAdmin() {
         <h1 id="titulo-ingreso">Ingreso administrativo</h1>
         <p className="ingreso-ayuda">Ingresa para consultar la ocupación y los asientos.</p>
         <form onSubmit={(e) => void entrar(e)} className="formulario" aria-busy={enviando}>
-          <label>Usuario<input name="usuario" autoComplete="username" maxLength={64} required /></label>
-          <label>Contraseña<input name="credencial" type="password" autoComplete="current-password" maxLength={256} required /></label>
+          <label><EtiquetaCampo icono="persona">Usuario</EtiquetaCampo><input name="usuario" autoComplete="username" maxLength={64} required /></label>
+          <label><EtiquetaCampo icono="candado">Contraseña</EtiquetaCampo><input name="credencial" type="password" autoComplete="current-password" maxLength={256} required /></label>
           {error && <p role="alert">{error}</p>}
-          <button className="principal" disabled={enviando} type="submit">{enviando ? 'Ingresando…' : 'Ingresar'}</button>
+          <button className="principal" disabled={enviando} type="submit"><Icono nombre="ingresar" />{enviando ? 'Ingresando…' : 'Ingresar'}</button>
         </form>
-        <a className="enlace-accion ingreso-volver" href="/">Volver a reservas</a>
+        <a className="enlace-accion ingreso-volver" href="/"><Icono nombre="volver" />Volver a reservas</a>
       </div>
     </div>
     <section className="ingreso-lateral" aria-labelledby="titulo-operacion">

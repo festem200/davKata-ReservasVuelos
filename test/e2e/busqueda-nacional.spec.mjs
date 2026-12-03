@@ -13,6 +13,7 @@ test('el buscador nacional admite teclado, teléfono, cambio de origen y una bú
     await page.setViewportSize({ width: 375, height: 780 });
     await page.goto(entorno.url);
     await expect(page.getByText('Campaña de demostración')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Buscar vuelos', exact: true }).locator('svg[aria-hidden="true"]')).toBeVisible();
     const origen = page.getByRole('combobox', { name: 'Origen' });
     await origen.fill('Bogota');
     await origen.press('ArrowDown');
