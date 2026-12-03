@@ -194,7 +194,9 @@ for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '555
     await tipoTarjeta.selectOption({ label: tipo });
     await otraPestana.getByLabel('Número de tarjeta', { exact: true }).fill(numero);
     await otraPestana.getByLabel('Nombre del titular', { exact: true }).fill('Pasajera de prueba');
-    await otraPestana.getByLabel('Vencimiento', { exact: true }).fill('12/30');
+    const caducidad = otraPestana.getByLabel('Vencimiento', { exact: true });
+    await caducidad.fill('1230');
+    await expect(caducidad).toHaveValue('12/30');
     await otraPestana.getByLabel('Código de seguridad', { exact: true }).fill('987');
     await otraPestana.getByRole('button', { name: 'Confirmar reserva' }).click();
     await expect(otraPestana.getByRole('heading', { name: 'Boleto de reserva' })).toBeVisible();
