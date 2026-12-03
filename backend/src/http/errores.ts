@@ -12,7 +12,7 @@ const errores = {
 } as const;
 
 type Codigo = keyof typeof errores;
-type Campos = { campos?: string[]; asientoId?: string; estado?: 'bloqueado' | 'ocupado' };
+type Campos = { campos?: string[]; vueloId?: string; asientoId?: string; estado?: 'bloqueado' | 'ocupado' };
 
 export class ErrorPublico extends Error {
   readonly estado: number;
@@ -46,14 +46,14 @@ export const responderError: ErrorRequestHandler = (error, _req, res, next) => {
 };
 
 export function identificador(valor: unknown, campo: string) {
-  if (typeof valor !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(valor)) {
+  if (typeof valor !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(valor)) {
     throw new ErrorPublico('ENTRADA_INVALIDA', { campos: [campo] });
   }
   return valor;
 }
 
 export function idDeBloqueo(valor: unknown) {
-  if (typeof valor !== "string" || !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(valor)) {
+  if (typeof valor !== 'string' || !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(valor)) {
     throw new ErrorPublico('ENTRADA_INVALIDA', { campos: ['bloqueoId'] });
   }
   return valor;

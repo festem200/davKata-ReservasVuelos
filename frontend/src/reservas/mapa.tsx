@@ -10,7 +10,6 @@ export function Mapa({ vueloId }: { vueloId: string }) {
   const [mapa, despachar] = useReducer(reducirMapa, mapaInicial);
   const [enviando, enviar] = useState(false);
   const [aviso, avisar] = useState('');
-  const [bloqueo, guardarBloqueo] = useState<Bloqueo | null>(null);
 
   useEffect(() => {
     if (lectura.datos) despachar({ tipo: 'inventario-recibido', asientos: lectura.datos });
@@ -23,8 +22,7 @@ export function Mapa({ vueloId }: { vueloId: string }) {
     avisar('');
     try {
       const bloqueo = await consultar<Bloqueo>(ruta + '/asientos/' + encodeURIComponent(asientoId) + '/bloqueos', { method: 'POST' });
-      despachar({ tipo: 'disponibilidad-actualizada', asientoId, estado: bloqueo.estado });
-      guardarBloqueo(bloqueo);
+      window.location.assign('/pago/' + encodeURIComponent(bloqueo.bloqueoId));
     } catch (error) {
       if (error instanceof ProblemaApi && error.datos.codigo === 'ASIENTO_NO_DISPONIBLE' && error.datos.estado) {
         despachar({ tipo: 'pago-rechazado', asientoId, estado: error.datos.estado, codigo: error.datos.codigo });
@@ -63,8 +61,6 @@ export function Mapa({ vueloId }: { vueloId: string }) {
         disabled={!mapa.seleccion || enviando || Boolean(lectura.error)}>
         {enviando ? 'Bloqueando asiento…' : 'Iniciar pago'}
       </button>}
-    {bloqueo && mapa.disponibilidad[bloqueo.asientoId] === 'bloqueado' &&
-      <p role="status">Asiento {bloqueo.asientoId} bloqueado.</p>}
     {aviso && <p role="alert">{aviso}</p>}
   </section>;
 

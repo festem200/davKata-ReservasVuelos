@@ -158,3 +158,45 @@ test('HU-04.4 la ocupación refleja bloqueo, liberación y confirmación en vivo
   await comprobarOcupacion(pagina, { disponibles: 2, bloqueados: 0, ocupados: 1 });
   comprobarSinRecargas();
 });
+
+for (const [tipo, numero] of [['Crédito', '4111111111111111'], ['Débito', '5555555555554444']]) {
+  test(`HU-03 confirma con tarjeta de ${tipo.toLowerCase()} y muestra el boleto sin exponer datos`, async ({ escenario, sesiones }) => {
+    const { comprador, observador } = sesiones;
+    await abrirPagina(comprador, escenario, '/vuelos/V001');
+    await asiento12A(comprador).click();
+    await comprador.getByRole('button', { name: 'Iniciar pago', exact: true }).click();
+    await expect(comprador).toHaveURL(/\/pago\/[\da-f-]+$/);
+    const url = comprador.url();
+    await expect(comprador.getByRole('heading', { name: 'Pago simulado' })).toBeVisible();
+    const vencimiento = await comprador.getByTestId('vence-en').getAttribute('datetime');
+    await comprador.reload();
+    await expect(comprador.getByTestId('vence-en')).toHaveAttribute('datetime', vencimiento);
+    const otraPestana = await comprador.context().newPage();
+    await otraPestana.goto(url);
+    await expect(otraPestana.getByTestId('vence-en')).toHaveAttribute('datetime', vencimiento);
+    await observador.goto(url);
+    await expect(observador.getByRole('alert')).toContainText('No se pudo abrir');
+    await expect(observador.getByRole('button', { name: 'Confirmar reserva' })).toHaveCount(0);
+
+    const solicitudes = [];
+    otraPestana.on('request', (solicitud) => solicitudes.push(solicitud));
+    await otraPestana.getByLabel('Tipo de tarjeta').selectOption({ label: tipo });
+    await otraPestana.getByLabel('Número ficticio').fill(numero);
+    await otraPestana.getByLabel('Nombre ficticio').fill('Pasajera de prueba');
+    await otraPestana.getByLabel('Vencimiento ficticio').fill('12/30');
+    await otraPestana.getByLabel('Código ficticio').fill('987');
+    await otraPestana.getByRole('button', { name: 'Confirmar reserva' }).click();
+    await expect(otraPestana.getByRole('heading', { name: 'Boleto de reserva' })).toBeVisible();
+    const codigo = await otraPestana.getByTestId('codigo-reserva').textContent();
+    expect(codigo).toBeTruthy();
+    expect(await escenario.leerReservasConfirmadas('V001', '12A')).toEqual([{ codigoReserva: codigo }]);
+    const escrituras = solicitudes.filter((solicitud) => solicitud.method() === 'POST');
+    const actividades = escrituras.filter((solicitud) => solicitud.url().endsWith('/actividad'));
+    const confirmaciones = escrituras.filter((solicitud) => solicitud.url().endsWith('/confirmacion'));
+    expect(actividades.length).toBeGreaterThan(0);
+    expect(actividades.every((solicitud) => solicitud.postData() === null)).toBe(true);
+    expect(confirmaciones.map((solicitud) => solicitud.postDataJSON())).toEqual([{ pagoFicticio: true }]);
+    expect(solicitudes.every((solicitud) => new URL(solicitud.url()).origin === escenario.url)).toBe(true);
+    expect(escrituras.length).toBe(actividades.length + confirmaciones.length);
+  });
+}

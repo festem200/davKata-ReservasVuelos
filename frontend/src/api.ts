@@ -2,6 +2,7 @@ type ErrorApi = {
   codigo?: string;
   mensaje?: string;
   asientoId?: string;
+  vueloId?: string;
   estado?: 'bloqueado' | 'ocupado';
 };
 

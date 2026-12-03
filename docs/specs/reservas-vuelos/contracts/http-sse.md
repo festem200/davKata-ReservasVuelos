@@ -35,7 +35,7 @@ El servidor asigna la cookie de sesión al abrir el flujo web. Una llamada de es
 | `403 SESION_REQUERIDA` | Una escritura de inicio de pago llega sin sesión válida o el origen se rechaza. | Volver al flujo de reserva para establecer una sesión. |
 | `404 RECURSO_NO_ENCONTRADO` | El recurso no existe o la sesión no es titular del bloqueo solicitado. | Si el bloqueo no se puede abrir, regresar al mapa. La respuesta conserva el mismo formato para ambos casos. |
 | `409 ASIENTO_NO_DISPONIBLE` | Compite por un asiento bloqueado u ocupado. Incluye `asientoId` y el `estado` vigente, tal como exige la suite. | Actualizar el mapa y pedir elegir otro asiento. |
-| `409 BLOQUEO_NO_VIGENTE` | El titular intenta continuar, editar o confirmar un bloqueo vencido, liberado o consumido. | Mostrar que el bloqueo terminó y volver al mapa. |
+| `409 BLOQUEO_NO_VIGENTE` | El titular intenta continuar, editar o confirmar un bloqueo vencido, liberado o consumido. Incluye `vueloId` del bloqueo del titular para volver al mapa. | Mostrar que el bloqueo terminó y volver al mapa. |
 | `409 VUELO_YA_SALIO` | La salida pasó al consultar, elegir, iniciar pago o confirmar. | Mostrar el motivo y pedir elegir otro vuelo. |
 | `500 ERROR_INTERNO` | Falla inesperada. | Mostrar un mensaje genérico de la aplicación. |
 
