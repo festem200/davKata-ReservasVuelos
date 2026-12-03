@@ -1,4 +1,4 @@
-import { Fragment, useId, useRef } from 'react';
+import { Fragment } from 'react';
 import type { CSSProperties } from 'react';
 import type { DatosCabina, PlazaCabina } from '../../../shared/contratos.ts';
 
@@ -29,8 +29,6 @@ export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, desha
   const plazasSinPosicion = datos.plazas.filter(({ fila, columna }) => fila === null || columna === null);
   const cabinaExtensa = datos.filas.length > 12;
   const desplazarFilas = cabinaExtensa && desplazamiento === 'interno';
-  const identificadorFilas = useId();
-  const regionFilas = useRef<HTMLDivElement>(null);
   const posiciones = new Map(datos.plazas.map((a) => [a.fila + '/' + a.columna, a]));
   const columnas = datos.columnas.flatMap((columna, i) =>
     datos.pasillos.includes(i + 1) ? [columna, 'pasillo-' + i] : [columna]);
@@ -38,15 +36,6 @@ export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, desha
     '--cabina-columnas': '1.4rem ' + columnas.map((c) =>
       c.startsWith('pasillo') ? '.7rem' : 'minmax(var(--ancho-minimo-plaza, 2.2rem), 1fr)').join(' '),
   } as CSSProperties;
-
-  function irAFila(fila: string) {
-    const region = regionFilas.current;
-    const posicion = document.getElementById(identificadorFilas + '-fila-' + fila);
-    if (!region || !posicion) return;
-    const encabezado = region.querySelector('.cabina-columna-fija')?.getBoundingClientRect().height ?? 0;
-    const referencia = posicion.getBoundingClientRect().top - region.getBoundingClientRect().top;
-    region.scrollTo({ top: region.scrollTop + referencia - encabezado - 12 });
-  }
 
   function mostrarPlaza(plaza: PlazaCabina) {
     const seleccionado = seleccionados.includes(plaza.asientoId);
@@ -78,16 +67,7 @@ export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, desha
           </div>}
         </div>
         <div className="cabina-cuerpo">
-          {desplazarFilas && <label className="cabina-salto">
-            Ir a la fila
-            <span className="campo-desplegable">
-              <select defaultValue="" aria-controls={identificadorFilas} onChange={(evento) => irAFila(evento.currentTarget.value)}>
-                <option value="" disabled>Elige una fila</option>
-                {datos.filas.map((fila) => <option key={fila} value={fila}>{fila}</option>)}
-              </select>
-            </span>
-          </label>}
-          <div ref={regionFilas} id={identificadorFilas} className={desplazarFilas ? 'cabina-desplazable' : undefined}
+          <div className={desplazarFilas ? 'cabina-desplazable' : undefined}
             role={cabinaExtensa ? 'region' : undefined}
             aria-label={cabinaExtensa ? 'Filas de la cabina' : undefined}
             tabIndex={desplazarFilas ? 0 : undefined}>
@@ -96,7 +76,7 @@ export function Cabina({ datos, seleccionados = [], activo, alSeleccionar, desha
               {columnas.map((columna) => <b className="columna-cabina cabina-columna-fija" key={columna}
                 aria-hidden="true">{columna.startsWith('pasillo') ? '' : columna}</b>)}
               {datos.filas.map((fila) => <Fragment key={fila}>
-                <b id={identificadorFilas + '-fila-' + fila} className="columna-cabina" aria-hidden="true">{fila}</b>
+                <b className="columna-cabina" aria-hidden="true">{fila}</b>
                 {columnas.map((columna) => {
                   if (columna.startsWith('pasillo')) return <div key={columna} className="cabina-pasillo" aria-hidden="true" />;
                   const plaza = posiciones.get(fila + '/' + columna);

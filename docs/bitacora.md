@@ -333,3 +333,9 @@ La prueba inicial registró el desplazamiento interior del mapa y la falta de ma
 Al elegir un asiento, queda activo el siguiente pasajero sin plaza en ese tramo. En el regreso se activa el primer pendiente del regreso. El selector de pasajeros sigue disponible para revisar o cambiar una asignación. La prueba de teclado comprobó que el foco se conserva en la plaza al avanzar.
 
 La fase roja confirmó que el borrador aceptaba cédulas repetidas y permitía bloquear plazas. Ahora el formulario conserva lo digitado y señala el número repetido. Se admite compartir correo o teléfono. Si un borrador anterior ya tenía cédulas repetidas, debe corregirse antes de bloquear asientos. Pasaron TypeScript, 49 pruebas de Node y 24 de Chromium. [T090 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/168)
+
+## 3 de diciembre de 2026 | Selector de fila de la cabina de compra
+
+Retiramos **Ir a la fila** de la cabina de compra y la lógica de salto asociada. Se puede recorrer el mapa con desplazamiento y teclado. Las letras de las columnas permanecen visibles al recorrer las filas.
+
+La prueba inicial encontró el selector dentro del mapa de compra. La versión corregida permitió llegar hasta 30F y elegir la plaza con el teclado a 320 y 1440 píxeles, sin desbordamiento horizontal. Pasaron TypeScript y 24 pruebas de Chromium. [T091 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/177)
