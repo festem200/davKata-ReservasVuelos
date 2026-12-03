@@ -1,0 +1,12 @@
+name: Regresión de integración
+
+on:
+  pull_request:
+    branches: [integration]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    uses: ./.github/workflows/validar-aplicacion.yml

@@ -4,7 +4,8 @@ import type { Asignacion, Boleto, ConfirmacionViaje } from '../../../shared/cont
 import { ErrorPublico } from '../http/errores.ts';
 import { enTransaccion } from '../infra/postgres.ts';
 import type { Reloj } from '../infra/reloj.ts';
-import { exigirSalidaElegible } from '../vuelos/elegibilidad.ts';
+import { exigirVueloReservable, leerVueloParaReserva } from '../vuelos/elegibilidad.ts';
+import type { VueloReservable } from '../vuelos/elegibilidad.ts';
 import { bloqueoPublico, leerBloqueoTitular, tomarAsiento } from './servicio.ts';
 import type { BloqueoPersistido, PublicarAsiento } from './servicio.ts';
 import { vencido } from './vencimiento.ts';
@@ -12,31 +13,32 @@ import { comprobarVuelos, exigirGrupoVigente, leerGrupo, resumenGrupo } from './
 import { tomarMiembros } from './expiracion-conjunto.ts';
 import { leerItinerario } from './itinerario.ts';
 
-function comprobarBloqueo(bloqueo: BloqueoPersistido, salida: Date, instante: number) {
-  exigirSalidaElegible(salida, instante);
+function comprobarBloqueo(bloqueo: BloqueoPersistido, vuelo: VueloReservable, instante: number) {
+  exigirVueloReservable(vuelo, instante);
   if (bloqueo.estado !== 'activo' || vencido(bloqueo, instante)) throw new ErrorPublico('BLOQUEO_NO_VIGENTE', { vueloId: bloqueo.vuelo_id });
 }
 
 export function servicioDePago(pool: Pool, ahora: Reloj, publicar: PublicarAsiento, actualizarPlazos: () => void) {
   return {
     async continuar(bloqueoId: string, sesion: string) {
-      const { rows } = await pool.query<BloqueoPersistido & { salida: Date }>(`
-        SELECT b.*, v.salida FROM bloqueos b JOIN vuelos v USING (vuelo_id)
+      const { rows } = await pool.query<BloqueoPersistido & { salida: Date; estado_vuelo: string }>(`
+        SELECT b.*, v.salida, v.estado AS estado_vuelo FROM bloqueos b JOIN vuelos v USING (vuelo_id)
         WHERE b.bloqueo_id=$1 AND b.sesion_titular_id=$2 AND b.conjunto_id IS NULL
       `, [bloqueoId, sesion]);
       const bloqueo = rows[0];
       if (!bloqueo) throw new ErrorPublico('RECURSO_NO_ENCONTRADO');
-      comprobarBloqueo(bloqueo, bloqueo.salida, ahora());
+      comprobarBloqueo(bloqueo, { salida: bloqueo.salida, estado: bloqueo.estado_vuelo }, ahora());
       return bloqueoPublico(bloqueo);
     },
     async confirmar(bloqueoId: string, sesion: string): Promise<Boleto> {
       const boleto = await enTransaccion(pool, async (cliente) => {
         const objetivo = await leerBloqueoTitular(cliente, bloqueoId, sesion);
         const { vuelo_id: vueloId, asiento_id: asientoId } = objetivo;
-        const { salida } = await tomarAsiento(cliente, vueloId, asientoId);
+        await tomarAsiento(cliente, vueloId, asientoId);
+        const vuelo = await leerVueloParaReserva(cliente, vueloId);
         const actual = await leerBloqueoTitular(cliente, bloqueoId, sesion);
         const instante = ahora();
-        comprobarBloqueo(actual, salida, instante);
+        comprobarBloqueo(actual, vuelo, instante);
         const codigoReserva = 'RV-' + randomUUID().toUpperCase();
         const confirmadaEn = new Date(instante);
         const { rows: [{ referencia }] } = await cliente.query<{ referencia: string }>(`

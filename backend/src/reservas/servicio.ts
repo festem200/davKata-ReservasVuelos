@@ -4,7 +4,7 @@ import type { Asiento, Bloqueo } from '../../../shared/contratos.ts';
 import { ErrorPublico } from '../http/errores.ts';
 import { enTransaccion } from '../infra/postgres.ts';
 import type { Reloj } from '../infra/reloj.ts';
-import { exigirSalidaElegible } from '../vuelos/elegibilidad.ts';
+import { exigirVueloReservable, leerVueloParaReserva } from '../vuelos/elegibilidad.ts';
 import { crearAdmision } from './cola.ts';
 
 export const diezMinutos = 600_000;
@@ -22,12 +22,11 @@ export type BloqueoPersistido = {
 };
 
 export async function tomarAsiento(cliente: PoolClient, vueloId: string, asientoId: string) {
-  const { rows } = await cliente.query<{ salida: Date }>(`
-    SELECT v.salida FROM asientos a JOIN vuelos v USING (vuelo_id)
+  const { rowCount } = await cliente.query(`
+    SELECT 1 FROM asientos a
     WHERE a.vuelo_id = $1 AND a.asiento_id = $2 FOR UPDATE OF a
   `, [vueloId, asientoId]);
-  if (!rows[0]) throw new ErrorPublico('RECURSO_NO_ENCONTRADO');
-  return rows[0];
+  if (!rowCount) throw new ErrorPublico('RECURSO_NO_ENCONTRADO');
 }
 
 export function plazos(bloqueo: Pick<BloqueoPersistido, 'vence_en' | 'vence_inactividad_en'>) {
@@ -103,9 +102,10 @@ export function servicioDeBloqueos({
     const plaza = { sesion, vueloId, asientoId };
     return admitir(plaza, async () => {
       const conceder = () => enTransaccion(pool, async (cliente) => {
-        const vuelo = await tomarAsiento(cliente, vueloId, asientoId);
+        await tomarAsiento(cliente, vueloId, asientoId);
+        const vuelo = await leerVueloParaReserva(cliente, vueloId);
         const instante = ahora();
-        exigirSalidaElegible(vuelo.salida, instante);
+        exigirVueloReservable(vuelo, instante);
         return concederPlaza(cliente, plaza, instante, inactividadMaximaMs);
       });
       const bloqueo = await conceder().catch(async (error: unknown) => {

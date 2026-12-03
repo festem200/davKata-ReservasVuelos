@@ -20,5 +20,9 @@ export function reducirMapa(mapa: EstadoMapa, accion: Accion): EstadoMapa {
     : { ...mapa.disponibilidad, [accion.asientoId]: accion.estado };
   const seleccion = mapa.seleccion !== null && disponibilidad[mapa.seleccion] === 'disponible'
     ? mapa.seleccion : null;
-  return { seleccion, disponibilidad, aviso: accion.tipo === 'pago-rechazado' ? accion.codigo : mapa.aviso };
+  const estadoPerdido = mapa.seleccion && !seleccion ? disponibilidad[mapa.seleccion] : undefined;
+  const aviso = accion.tipo === 'pago-rechazado' ? accion.codigo
+    : estadoPerdido === 'ocupado' ? 'La plaza ya está ocupada. Elige otro asiento.'
+      : estadoPerdido === 'bloqueado' ? 'La plaza quedó bloqueada. Elige otro asiento.' : mapa.aviso;
+  return { seleccion, disponibilidad, aviso };
 }

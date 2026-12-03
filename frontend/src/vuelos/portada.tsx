@@ -27,6 +27,7 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
   const [ida, fijarIda] = useState<Vuelo | undefined>(tramoInicial === 'regreso' ? editar?.tramos[0] : undefined);
   const [error, fijarError] = useState<string>();
   const [campos, fijarCampos] = useState<string[]>([]);
+  const [avisoCampo, fijarAvisoCampo] = useState<string>();
   const [enviando, fijarEnviando] = useState(false);
   const tituloPaso = useRef<HTMLHeadingElement>(null);
   const volverAlBuscador = useRef(false);
@@ -58,6 +59,19 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
       volverAlBuscador.current = false;
     }
   }, [paso]);
+
+  useEffect(() => {
+    if (paso === 'buscar' || !disponibilidad.campos?.length) return;
+    fijarCampos(disponibilidad.campos.map((campo) => {
+      if (campo === 'fecha') return esRegreso ? 'regreso' : 'salida';
+      if (esRegreso && campo === 'origen') return 'destino';
+      if (esRegreso && campo === 'destino') return 'origen';
+      return campo;
+    }));
+    fijarAvisoCampo(disponibilidad.codigo === 'FECHA_PASADA' ? 'Elige una fecha de hoy o posterior.' : 'Revisa la fecha elegida.');
+    volverAlBuscador.current = true;
+    fijarPaso('buscar');
+  }, [paso, esRegreso, disponibilidad.campos, disponibilidad.codigo]);
 
   function buscar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -92,9 +106,16 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
       if (alActualizar) alActualizar(borrador);
       else window.location.assign('/viaje/' + borrador.id);
     } catch (problema) {
-      fijarError(mensajeDeError(problema));
+      const rechazados = problema instanceof ProblemaApi ? problema.datos.campos ?? [] : [];
+      fijarError(rechazados.includes('idaId') ? 'El vuelo de ida ya no está disponible. Elige otro vuelo de ida.'
+        : rechazados.includes('regresoId') ? 'El vuelo de regreso ya no está disponible. Elige otro vuelo de regreso.'
+          : rechazados.includes('cantidadPasajeros') ? 'No hay cupo para todos los pasajeros. Elige otro vuelo.'
+            : mensajeDeError(problema));
       fijarEnviando(false);
-      if (regresoCompatible && problema instanceof ProblemaApi && problema.datos.campos?.includes('regresoId')) {
+      if (esRegreso && rechazados.includes('idaId')) {
+        fijarIda(undefined);
+        fijarPaso('ida');
+      } else if (regresoCompatible && rechazados.includes('regresoId')) {
         fijarIda(vuelo);
         fijarPaso('regreso');
       }
@@ -169,8 +190,16 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
           <SelectorAeropuerto key={origen} campo="destino" etiqueta="Destino" opciones={opciones} codigo={destino}
             deshabilitado={!origen} alElegir={(codigo) => { fijarDestino(codigo); fijarCampos([]); }}
             error={campos.includes('destino') ? 'Elige un destino habilitado.' : undefined} />
-          <label className="campo-salida"><EtiquetaCampo icono="calendario">Salida</EtiquetaCampo><input type="date" value={salida} required onChange={(e) => fijarSalida(e.target.value)} /></label>
-          {tipo === 'ida-regreso' && <label className="campo-regreso"><EtiquetaCampo icono="calendario">Regreso</EtiquetaCampo><input type="date" min={salida} value={regreso} required onChange={(e) => fijarRegreso(e.target.value)} /></label>}
+          <label className="campo-salida"><EtiquetaCampo id="filtro-salida" icono="calendario">Salida</EtiquetaCampo>
+            <input type="date" value={salida} required aria-labelledby="filtro-salida" aria-invalid={campos.includes('salida') || undefined}
+              aria-describedby={campos.includes('salida') ? 'error-salida' : undefined}
+              onChange={(e) => { fijarSalida(e.target.value); fijarCampos((actual) => actual.filter((campo) => campo !== 'salida')); }} />
+            {campos.includes('salida') && <small id="error-salida" className="error-campo">{avisoCampo}</small>}</label>
+          {tipo === 'ida-regreso' && <label className="campo-regreso"><EtiquetaCampo id="filtro-regreso" icono="calendario">Regreso</EtiquetaCampo>
+            <input type="date" min={salida} value={regreso} required aria-labelledby="filtro-regreso" aria-invalid={campos.includes('regreso') || undefined}
+              aria-describedby={campos.includes('regreso') ? 'error-regreso' : undefined}
+              onChange={(e) => { fijarRegreso(e.target.value); fijarCampos((actual) => actual.filter((campo) => campo !== 'regreso')); }} />
+            {campos.includes('regreso') && <small id="error-regreso" className="error-campo">{avisoCampo}</small>}</label>}
           <label className="campo-pasajeros"><EtiquetaCampo icono="personas">Pasajeros</EtiquetaCampo><input type="number" min="1" max="100" value={pasajeros || ''} required onChange={(e) => fijarPasajeros(Number(e.target.value))} /></label>
           <button className="principal" type="submit"><Icono nombre="buscar" />Buscar vuelos</button>
         </div>

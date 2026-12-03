@@ -89,7 +89,11 @@ test('la demo carga tres horarios diarios en diciembre y conserva el inventario 
     const { bloqueoId } = await iniciarPago(sesion, vueloId, '12A');
     const pago = servicioDePago(pool, ahora, () => {}, () => {});
     const boleto = await pago.confirmar(bloqueoId, sesion);
+    await pool.query("UPDATE rutas_nacionales SET fuente=fuente - 'periodoHistorico' WHERE origen='BOG' AND destino='CLO'");
     await Promise.all([cargar('2026-12'), cargar('2026-12')]);
+    const { rows: [rutaActualizada] } = await pool.query(
+      "SELECT fuente->'periodoHistorico' AS periodo FROM rutas_nacionales WHERE origen='BOG' AND destino='CLO'");
+    assert.deepEqual(rutaActualizada.periodo, { desde: '2024-01', hasta: '2024-12' });
     const despues = await pool.query('SELECT vuelo_id FROM vuelos ORDER BY vuelo_id');
     assert.deepEqual(despues.rows, antes.rows);
 

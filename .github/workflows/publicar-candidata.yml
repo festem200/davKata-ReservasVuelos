@@ -1,0 +1,63 @@
+name: Publicar versiones de integración y laboratorio
+
+on:
+  push:
+    branches: [integration, laboratory]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: reservas-version-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    uses: ./.github/workflows/validar-aplicacion.yml
+
+  publicar:
+    needs: validar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Asignar versión del ambiente
+        run: |
+          version=$(node .github/scripts/version-publicacion.mjs "$GITHUB_REF_NAME")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Exportar imagen OCI de laboratorio
+        if: github.ref_name == 'laboratory'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y skopeo
+          mkdir candidata
+          docker buildx create --driver docker-container --use
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+            --output type=oci,dest=candidata/app.oci .
+          digest="sha256:$(skopeo inspect --raw oci-archive:candidata/app.oci | sha256sum | cut -d ' ' -f 1)"
+          printf '%s\n' "$digest" > candidata/digest
+          echo "DIGEST=$digest" >> "$GITHUB_ENV"
+          jq -n --arg digest "$digest" --arg version "$VERSION" --arg commit "$GITHUB_SHA" \
+            '{digest:$digest,version:$version,commit:$commit}' > candidata/publicacion.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.ref_name == 'laboratory'
+        with:
+          name: candidata-${{ github.sha }}-${{ github.run_attempt }}
+          path: candidata/
+          if-no-files-found: error
+          compression-level: 0
+      - name: Registrar etiqueta y evidencia
+        run: |
+          evidencia="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          bash .github/scripts/etiquetar-publicacion.sh "$VERSION" \
+            "$GITHUB_REF_NAME $GITHUB_SHA | Pruebas $evidencia ${DIGEST:+| Digest $DIGEST}"
