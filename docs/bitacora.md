@@ -134,3 +134,9 @@ Publicamos la versión 1.0.0 de la constitución con los principios de SDD, TDD,
 ## 2 de diciembre de 2026 | Enmienda de arquitectura, calidad y versionamiento
 
 Ampliamos la constitución a la versión 1.1.0. Detallamos las responsabilidades de React y del monolito modular de Express, la validación en ambos límites y el uso de estados HTTP semánticos con mensajes amigables. Fijamos `spec.md` como fuente de verdad y el deber de detener la implementación ante contradicciones o fallas lógicas. Definimos prelanzamientos `alpha` para `integration`, candidatos `rc` para `laboratory` y un incremento SemVer estable para cada publicación en `main`. Verificamos los estados contra RFC 9110, la secuencia de versiones y las referencias del documento. Queda pendiente configurar el flujo efectivo de promoción por ambiente. [Constitución](../.specify/memory/constitution.md)
+
+## 2 de diciembre de 2026 | Integración de Spec Kit con Codex
+
+Elegimos Codex como única integración de Spec Kit. El contrato del cambio es que `specify integration status` devuelva `OK` con `codex` como única integración y que Codex detecte las nueve skills en `.agents/skills/`, incluida `$speckit-specify`. Deben conservarse la constitución, las especificaciones y el código de la aplicación.
+
+Ejecutamos `specify integration switch codex`. Spec Kit reemplazó las skills de Copilot por las de Codex y actualizó las referencias de sus scripts y plantillas al prefijo `$`. El diagnóstico devolvió `OK` y el servidor de Codex detectó las nueve skills. Verificamos el catálogo de flujos, la sintaxis Bash, el formato `$speckit-plan` y la integridad de la constitución, las especificaciones y el código de la aplicación.
