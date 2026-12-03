@@ -79,16 +79,69 @@ input, select {
 .cabecera nav { margin-left: auto; }
 
 .portada-vuelos {
-  background: radial-gradient(ellipse at 82% 0%, #f1bfc3, transparent 64%), #fbefee;
-  border: 1px solid #e8cfd2;
-  border-radius: 1.35rem;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  background: #79112f;
+  border: 1px solid #7d1733;
+  border-radius: clamp(1.2rem, 3vw, 2rem);
   padding: clamp(1.15rem, 4vw, 3rem);
 }
-.portada-vuelos h1 { max-width: 16ch; font-size: clamp(2.2rem, 6vw, 4.3rem); margin-bottom: 1.35rem; }
-.filtros-nacionales { container: buscador / inline-size; background: white; border: 1px solid #e7cdcf; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); }
-.tipo-viaje { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; border: none; padding: 0; margin: 0 0 1rem; }
+.portada-vuelos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(100deg, #420b25d9 0%, #59122c96 39%, #59122c00 74%),
+    url('./imagenes/portada-daviair.jpg') center bottom / cover no-repeat;
+  pointer-events: none;
+}
+.encabezado-portada {
+  display: flex;
+  align-items: center;
+  min-block-size: clamp(9rem, 21vw, 15rem);
+  padding-block-end: 1rem;
+}
+.portada-vuelos h1 {
+  max-width: 9ch;
+  margin: 0;
+  text-wrap: balance;
+  color: #fff;
+  font-size: clamp(2.4rem, 6.4vw, 5.15rem);
+  line-height: .98;
+}
+.portada-vuelos h1 span { color: #ffcbd4; }
+.portada-edicion { background: #fbefee; border-color: var(--borde); }
+.portada-edicion::before { content: none; }
+.portada-edicion .encabezado-portada { min-block-size: 0; }
+.portada-edicion h1 { max-width: none; color: inherit; font-size: clamp(1.85rem, 4vw, 2.7rem); }
+@media (max-width: 38rem) {
+  .portada-vuelos::before {
+    background: linear-gradient(0deg, #79112f, #79112f00 40%) top / 100% 18rem no-repeat,
+      linear-gradient(90deg, #420b25e8 0%, #59122c85 61%, #59122c36 100%) top / 100% 18rem no-repeat,
+      url('./imagenes/portada-daviair.jpg') 82% top / auto 18rem no-repeat;
+  }
+}
+.filtros-nacionales {
+  container: buscador / inline-size;
+  background: #fffcfc;
+  border: 1px solid #f0d6dc;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.4rem #43091d32;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.tipo-viaje { display: flex; flex-wrap: wrap; gap: .45rem .65rem; border: none; padding: 0; margin: 0 0 1rem; }
 .tipo-viaje legend { font-weight: 700; }
-.tipo-viaje label { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; }
+.tipo-viaje label {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .65rem;
+  border-radius: 2rem;
+}
+.tipo-viaje label:has(input:checked) { background: #f9e2e7; color: #871330; }
 .tipo-viaje input { width: 1.05rem; min-height: 1.05rem; accent-color: var(--marca); }
 .campos-busqueda { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; align-items: start; }
 .campos-busqueda > *, .campos-busqueda input { min-inline-size: 0; }
@@ -103,13 +156,17 @@ input, select {
 .sugerencias > li[aria-selected="true"], .sugerencias > li[role="option"]:hover { background: #fce7e9; }
 .sugerencias small, .vuelo-nacional small { display: block; }
 .sugerencias small { overflow-wrap: anywhere; }
-.destinos-portada { margin-top: 2rem; }
+.destinos-portada { margin-top: clamp(1.4rem, 3vw, 2.35rem); }
+.destinos-portada h2 { margin-block: 0 1rem; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.025em; }
 .tarjetas-destino { display: grid; gap: 1rem; }
-.tarjetas-destino article { overflow: hidden; background: white; border: 1px solid #e8cfd2; border-radius: .85rem; }
-.tarjetas-destino h3 { margin: .8rem 1rem; }
-.foto-destino { aspect-ratio: 2.35; background: #f2dddf center / cover no-repeat; }
-.foto-destino.cartagena { background-image: url('./imagenes/cartagena.jpg'); }
-.foto-destino.medellin { background-image: url('./imagenes/medellin.jpg'); }
+.tarjetas-destino article { position: relative; isolation: isolate; overflow: hidden; background: #7a1832; border-radius: 1.1rem; }
+.tarjetas-destino h3 { position: absolute; inset: auto 1rem 1rem; margin: 0; color: #fff; font-size: clamp(1.3rem, 3vw, 2rem); }
+.foto-destino { aspect-ratio: 2.12; min-block-size: 10rem; position: relative; }
+.foto-destino::before, .foto-destino::after { content: ""; position: absolute; inset: 0; }
+.foto-destino::before { background: var(--foto-destino) center / cover no-repeat; }
+.foto-destino::after { background: linear-gradient(0deg, #270915e8, #27091516 58%, transparent); }
+.foto-destino.cartagena { --foto-destino: url('./imagenes/cartagena.jpg'); }
+.foto-destino.medellin { --foto-destino: url('./imagenes/medellin.jpg'); }
 .campana-demo { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 1rem; color: #fff; background: #7e1030; border-radius: .75rem; padding: .9rem 1.1rem; }
 .campana-demo strong { font-size: 1.3rem; }
 .secundario { background: white; border: 1px solid var(--borde); border-radius: .45rem; padding: .5rem .8rem; color: #8f1c37; font-weight: 650; }
@@ -422,4 +479,41 @@ input, select {
 .cabina-motores::after { inset-inline-end: 10%; }
 @container (max-width: 20rem) {
   .cabina-motores { display: none; }
+}
+
+@keyframes entrada-portada {
+  from { opacity: .58; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes abrir-sugerencias {
+  from { opacity: .3; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada-vuelos .encabezado-portada,
+  .portada-vuelos .filtros-nacionales,
+  .resultados.nacionales {
+    animation: entrada-portada 280ms cubic-bezier(.2, .7, .3, 1) backwards;
+  }
+  .portada-vuelos .filtros-nacionales { animation-delay: 50ms; }
+  .portada-vuelos .sugerencias:not([hidden]) {
+    animation: abrir-sugerencias 150ms ease-out backwards;
+  }
+  .portada-vuelos .principal,
+  .resultados.nacionales .principal {
+    transition: background-color 160ms ease-out, box-shadow 160ms ease-out;
+  }
+  .portada-vuelos input,
+  .portada-vuelos .tipo-viaje label {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .portada-vuelos .principal:hover:not(:disabled),
+  .resultados.nacionales .principal:hover:not(:disabled) {
+    background: #941129;
+    box-shadow: 0 .35rem .8rem #79152e3d;
+  }
+  .foto-destino::before { transition: transform 380ms cubic-bezier(.2, .7, .3, 1); }
+  .tarjetas-destino article:hover .foto-destino::before { transform: scale(1.045); }
 }

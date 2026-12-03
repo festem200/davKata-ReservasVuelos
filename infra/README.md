@@ -8,6 +8,6 @@ El flujo de promoción será `feature → integration → laboratory → main`. 
 
 El flujo de GitHub Actions valida Terraform y comprueba la rama de origen de cada PR. Para que el control sea obligatorio se debe exigir el check `Comprobar origen de promoción` en las reglas de protección de las ramas; sin esa protección, el check por sí solo no impide un merge. Este flujo no usa credenciales ni aplica cambios.
 
-La [configuración separada de identidad](bootstrap/README.md) define la federación para producción sin llaves; todavía no ha sido aplicada ni concede permisos de despliegue.
+La [configuración separada de identidad](bootstrap/README.md) define la federación para producción sin llaves. La configuración principal prepara lectura del registro para los nodos, escritura del registro y acceso de desarrollo a Kubernetes para la identidad federada. Estos permisos no autorizan aplicar Terraform ni leer secretos de la aplicación.
 
 El clúster y la base tienen protección de eliminación activada. Para retirarlos al terminar la demo primero se debe acordar qué datos y evidencia conservar, y después desactivar explícitamente esas protecciones y revisar el plan de destrucción. Cloud NAT proporciona salida a los nodos privados y genera cargos. Se necesitan además credenciales de base de datos, manifiestos de la aplicación y validación del acceso a la API antes del despliegue. No colocar contraseñas en variables de Terraform ni en el estado.

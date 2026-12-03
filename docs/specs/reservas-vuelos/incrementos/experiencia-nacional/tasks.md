@@ -72,6 +72,7 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 
 - [X] T086 Cargar la [configuración comercial documentada](research.md#capacidad-de-la-demo-comercial) en `backend/db/migrations/` y `backend/src/demo.ts`. Comprobar 30 filas, 180 plazas y un pasillo en la demo, y preservar las reservas y bloqueos al actualizar vuelos anteriores. Mostrar el modelo y verificar la selección de la fila 30 en `test/e2e/cabina-reservas.spec.mjs`.
 - [X] T087 Aplicar la identidad DaviAir al encabezado, la búsqueda, la selección y el panel en `frontend/src/`. Adaptar el ingreso en `frontend/src/admin/ingreso.tsx` y verificar distribución móvil y de escritorio, credenciales y acceso al panel en `test/e2e/ocupacion-admin.spec.mjs`.
+- [X] T088 Reforzar la identidad DaviAir de la portada y aplicar transiciones breves al buscador, sugerencias y resultados en `frontend/src/vuelos/portada.tsx` y `frontend/src/estilos.css`. Comprobar movimiento reducido, foco al cambiar de paso y distribución adaptable en `test/e2e/busqueda-nacional.spec.mjs`.
 
 ## Dependencias y trabajo en paralelo
 
