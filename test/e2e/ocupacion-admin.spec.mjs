@@ -114,7 +114,7 @@ test('Ocupación filtra por número, muestra la fecha aparte y conserva el vuelo
     const vuelo = await entorno.conClienteDePruebas(async (cliente) => {
       const { rows: [nuevo] } = await cliente.query(`
         INSERT INTO vuelos (vuelo_id, origen, destino, salida, llegada, monto_tarifa, moneda, estado, configuracion_cabina_id)
-        SELECT 'L111-' || to_char(salida AT TIME ZONE 'America/Bogota', 'YYYYMMDD'), origen, destino,
+        SELECT 'L111-' || to_char(salida AT TIME ZONE 'America/Bogota', 'YYYYMMDD'), origen, 'CLO',
           salida, llegada, monto_tarifa, moneda, estado, configuracion_cabina_id
         FROM vuelos WHERE vuelo_id='DEMO-BM-01' RETURNING vuelo_id
       `);
@@ -128,15 +128,15 @@ test('Ocupación filtra por número, muestra la fecha aparte y conserva el vuelo
     await expect(page.getByRole('img', { name: '12A disponible' })).toBeVisible();
     await page.getByRole('combobox', { name: 'Origen', exact: true }).fill('Bogota');
     await page.getByRole('option', { name: /Bogotá.*BOG/ }).click();
-    await page.getByRole('combobox', { name: 'Destino', exact: true }).fill('Medellin');
-    await page.getByRole('option', { name: /Medellín.*MDE/ }).click();
+    await page.getByRole('combobox', { name: 'Destino', exact: true }).fill('Cali');
+    await page.getByRole('option', { name: /Cali.*CLO/ }).click();
     const fecha = page.getByLabel('Fecha', { exact: true });
     await fecha.fill('2026-12-16');
     await buscador.fill('L111');
     await expect(page.getByText('Sin coincidencias.')).toBeVisible();
     await fecha.fill('2026-12-15');
     await buscador.fill('L111');
-    const sugerencia = page.getByRole('option', { name: /L111.*BOG.*MDE/ });
+    const sugerencia = page.getByRole('option', { name: /L111.*BOG.*CLO/ });
     await expect(sugerencia).toBeVisible();
     await expect(sugerencia).not.toContainText(vuelo);
     await expect(page.getByRole('img', { name: '12A disponible' })).toBeVisible();

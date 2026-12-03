@@ -8,7 +8,7 @@ sustituye por el contrato administrativo protegido. Todos los cambios se sirven 
 
 | Operación | Contrato |
 | --- | --- |
-| `GET /api/aeropuertos?q=` | Opciones nacionales habilitadas como origen con código, nombre, ciudad servida y municipio. Consulta vacía explora el catálogo. |
+| `GET /api/aeropuertos?q=&alcance=` | Opciones nacionales habilitadas como origen con código, nombre, ciudad servida y municipio. Con `alcance=todos`, también incluye aeropuertos habilitados únicamente como destino para las etiquetas del panel y del itinerario. Consulta vacía explora el catálogo. |
 | `GET /api/aeropuertos/:codigo/destinos?q=` | Mismo formato, con destinos habilitados desde ese origen. La respuesta vacía tiene lista vacía. |
 | `GET /api/vuelos?origen=&destino=&fecha=&pasajeros=` | Resultados del trayecto y fecha con salida, llegada, duración, tarifa COP, estado e indicación de si puede elegirse para el grupo. Campo pasajeros opcional para clientes existentes, valor por omisión 1. |
 | `GET /api/vuelos/:vueloId/cabina` | Modelo cuando está registrado, distribución de cabina y plazas con fila, columna, código y estado. Usa el mismo inventario que la vista individual. Sin datos privados. |

@@ -50,7 +50,7 @@ export function Ocupacion() {
 
   useEffect(() => {
     const cancelar = new AbortController();
-    void consultar<Aeropuerto[]>('/api/aeropuertos', { signal: cancelar.signal }).then((ciudades) => {
+    void consultar<Aeropuerto[]>('/api/aeropuertos?alcance=todos', { signal: cancelar.signal }).then((ciudades) => {
       if (!cancelar.signal.aborted) fijarCatalogo(ciudades);
     }, () => {});
     return () => cancelar.abort();

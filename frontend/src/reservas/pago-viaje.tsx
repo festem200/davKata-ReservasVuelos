@@ -32,7 +32,7 @@ export function PagoViaje({ id }: { id: string }) {
       else fijarPago(await consultar(ruta + '/pago', opciones));
     }
     void leer().catch((problema: unknown) => { if (!cancelar.signal.aborted) fijarError(mensajeDeError(problema)); });
-    void consultar<Aeropuerto[]>('/api/aeropuertos', opciones).then((catalogo) => {
+    void consultar<Aeropuerto[]>('/api/aeropuertos?alcance=todos', opciones).then((catalogo) => {
       if (!cancelar.signal.aborted) fijarAeropuertos(catalogo);
     }, () => {});
     return () => cancelar.abort();
