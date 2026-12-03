@@ -68,6 +68,11 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 - [X] T084 Ejecutar la validación completa de `docs/specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md`. Cargar el calendario mensual, verificar SC-010 y seleccionar un vuelo del 31 de diciembre. Comprobar salidas pasadas, redistribución del buscador en ocho anchos sin cruces entre controles, cabina a 320 píxeles, cliente y administrador, compra individual y agrupada, y migración sobre reservas previas.
 - [X] T085 Documentar en `README.md` y `docs/bitacora.md` la carga comprobada, el arranque del administrador de demo, los comandos de prueba y la evidencia de cada historia. Publicar mediante PR a `integration`.
 
+## Ajuste de la cabina comercial
+
+- [X] T086 Cargar la [configuración comercial documentada](research.md#capacidad-de-la-demo-comercial) en `backend/db/migrations/` y `backend/src/demo.ts`. Comprobar 30 filas, 180 plazas y un pasillo en la demo, y preservar las reservas y bloqueos al actualizar vuelos anteriores. Mostrar el modelo y verificar la selección de la fila 30 en `test/e2e/cabina-reservas.spec.mjs`.
+- [X] T087 Aplicar la identidad DaviAir al encabezado, la búsqueda, la selección y el panel en `frontend/src/`. Adaptar el ingreso en `frontend/src/admin/ingreso.tsx` y verificar distribución móvil y de escritorio, credenciales y acceso al panel en `test/e2e/ocupacion-admin.spec.mjs`.
+
 ## Dependencias y trabajo en paralelo
 
 - T055 y T056 pueden abrir el rojo en paralelo. T057 y T059 son migraciones ordenadas. T060 habilita

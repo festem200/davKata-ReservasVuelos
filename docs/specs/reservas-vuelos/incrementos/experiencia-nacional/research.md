@@ -11,6 +11,18 @@ tiempo de ejecución del portal externo. Se descartó consultar horarios de aero
 
 ## Cabina y concurrencia
 
+### Capacidad de la demo comercial
+
+Avianca documenta un A320 de 180 plazas para operar rutas en Colombia. LATAM indica una capacidad
+aproximada de 180 pasajeros en su A320 de Medellín a Bogotá. Airbus publica una configuración
+de alta densidad con 180 plazas y seis por fila. La demo adopta ese modelo con 30 filas, columnas
+A a F y pasillo central. Se usa una sola clase de asientos en la demostración.
+[Avianca](https://www.avianca.com/es/sobre-nosotros/noticias-corporativas/2022/julio-1) ·
+[LATAM](https://www.latamairlines.com/co/es/destinos/vuelos-desde-medellin-a-bogota) ·
+[Airbus, sección 2-4-1](https://www.airbus.com/sites/default/files/2023-05/Airbus-techdata-AC-A320_0523.pdf#page=64)
+
+### Representación e inventario
+
 Asociar una configuración 2D e inmutable a los vuelos de prueba y conservar el inventario como
 fuente de disponibilidad. La biblioteca visual del comprador se reutiliza en modo consulta en el
 panel. Los pasillos y huecos son espacios visuales y quedan fuera del inventario.

@@ -297,3 +297,11 @@ Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cé
 La selección por tramo usa una silueta cenital del avión. En escritorio, la leyenda está a la izquierda y el resumen de vuelo, pasajeros y asiento a la derecha del mapa. En móvil, los controles de pasajero se presentan antes de la cabina. El mapa directo y el panel reutilizan la silueta y dibujan las filas, el pasillo y las plazas configuradas en cada vuelo.
 
 La fase roja encontró la ausencia de orientación en ambos recorridos de selección. En Chromium verificamos la selección con teclado, los estados de plazas y el mapa a 320, 375, 768, 1024 y 1440 píxeles, sin desbordes. [Contrato de vistas](specs/reservas-vuelos/incrementos/experiencia-nacional/contracts/ui.md)
+
+## 2 de diciembre de 2026 | Airbus A320 y acceso de DaviAir
+
+La demo usa la configuración de Airbus A320 de 180 asientos, en 30 filas de seis con un pasillo central. Contrastamos la capacidad con Airbus, Avianca y la ficha de la ruta Medellín a Bogotá de LATAM. La carga local amplió las 561 salidas registradas y una recarga posterior creó cero vuelos y cero ampliaciones. Las pruebas preservaron una reserva y un bloqueo anteriores. [Fuentes y decisión](specs/reservas-vuelos/incrementos/experiencia-nacional/research.md#capacidad-de-la-demo-comercial)
+
+Aplicamos el nombre DaviAir, un símbolo propio de avión y una paleta roja inspirada en Davivienda. El ingreso combina ilustración y formulario en escritorio y prioriza el formulario en móvil. La [imagen del ingreso](../frontend/src/imagenes/ingreso-daviair.jpg) se generó con ImageGen a partir de una escena editorial de un avión comercial blanco, cola carmesí, plataforma mojada y montañas andinas al amanecer.
+
+Comprobamos el acceso al panel, los 180 asientos del inventario y la selección de 30F con el salto de fila en la demo local. Pasaron TypeScript, 48 pruebas de Node y 22 de Chromium. [Cabina comercial](https://github.com/festem200/davKata-ReservasVuelos/issues/150) · [Identidad y acceso](https://github.com/festem200/davKata-ReservasVuelos/issues/152)

@@ -13,12 +13,12 @@ export async function leerCabina(pool: Pool, vueloId: string, instante: number):
 }> {
   const { rows } = await pool.query<{
     salida: Date; asientoId: string | null; estado: EstadoAsiento;
-    configuracionId: string | null; filas: number[] | null; columnas: string[] | null; pasillos: number[] | null;
+    configuracionId: string | null; modelo: string | null; filas: number[] | null; columnas: string[] | null; pasillos: number[] | null;
     fila: number | null; columna: string | null;
     origen: string; destino: string;
   }>(`
     SELECT v.salida, v.origen, v.destino, a.asiento_id AS "asientoId", a.fila, a.columna, c.id AS "configuracionId",
-      c.filas, c.columnas, c.pasillos, CASE
+      c.modelo, c.filas, c.columnas, c.pasillos, CASE
       WHEN r.codigo_reserva IS NOT NULL THEN 'ocupado'
       WHEN b.bloqueo_id IS NOT NULL THEN 'bloqueado'
       ELSE 'disponible'
@@ -41,6 +41,6 @@ export async function leerCabina(pool: Pool, vueloId: string, instante: number):
   const columnas = [...new Set([...(configuracion.columnas ?? []), ...plazas.flatMap(({ columna }) => columna === null ? [] : [columna])])];
   const { origen, destino, salida } = configuracion;
   return { vuelo: { id: vueloId, origen, destino, salida: salida.toISOString() },
-    configuracionId: configuracion.configuracionId, plazas, filas: filas.sort((a, b) => a - b),
+    configuracionId: configuracion.configuracionId, modelo: configuracion.modelo, plazas, filas: filas.sort((a, b) => a - b),
     columnas, pasillos: configuracion.pasillos ?? [] };
 }

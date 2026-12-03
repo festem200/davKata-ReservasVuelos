@@ -51,8 +51,9 @@ Con el contenedor PostgreSQL anterior, crea una base independiente para la demo.
 
 La carga programa tres salidas diarias para cada uno de los seis trayectos colombianos de la
 demo. En diciembre de 2026 son 558 salidas simuladas. Bogotá a Medellín mantiene las **08:30**,
-**12:00** y **17:15**, hora de Bogotá. Volver a cargar conserva los códigos, estados, inventarios
-y reservas existentes, incluido el vuelo previo de ejemplo a Cartagena si ya estaba cargado.
+**12:00** y **17:15**, hora de Bogotá. La cabina Airbus A320 tiene 180 plazas en 30 filas,
+con tres asientos a cada lado del pasillo. La actualización de cabinas anteriores conserva códigos,
+estados, reservas y bloqueos. Las recargas posteriores conservan el conteo de plazas.
 
 ```bash
 docker exec kata-reservas-pg createdb -U kata kata_reservas_demo

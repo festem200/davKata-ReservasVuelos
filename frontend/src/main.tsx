@@ -6,6 +6,7 @@ import { PagoViaje } from './reservas/pago-viaje.tsx';
 import { Busqueda } from './vuelos/busqueda.tsx';
 import { Ocupacion } from './vuelos/ocupacion.tsx';
 import { IngresoAdmin } from './admin/ingreso.tsx';
+import { MarcaDaviAir } from './marca.tsx';
 import './estilos.css';
 
 const mapa = /^\/vuelos\/([A-Za-z0-9_-]+)\/?$/.exec(window.location.pathname);
@@ -27,9 +28,9 @@ createRoot(document.getElementById('root')!).render(
   <>
     <a href="#contenido" className="saltar">Saltar al contenido</a>
     <header className="cabecera"><div className="contenedor">
-      <a href="/">Reservas de vuelos</a>
-      <nav aria-label="Navegación principal"><a href="/admin/ocupacion" aria-current={esOcupacion ? 'page' : undefined}>Ocupación</a></nav>
+      <a href="/" aria-label="DaviAir"><MarcaDaviAir /></a>
+      <nav aria-label="Navegación principal"><a href="/admin/ocupacion" aria-current={esOcupacion || esIngreso ? 'page' : undefined}>Ocupación</a></nav>
     </div></header>
-    <main className="contenedor" id="contenido" tabIndex={-1}>{vista}</main>
+    <main className={esIngreso ? 'contenedor contenido-ingreso' : 'contenedor'} id="contenido" tabIndex={-1}>{vista}</main>
   </>,
 );

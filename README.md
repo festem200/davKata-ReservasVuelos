@@ -1,4 +1,4 @@
-# Sistema de Reservas de Vuelos en Tiempo Real
+# DaviAir
 
 Prototipo de reservas nacionales de Colombia. Permite comprar un viaje de solo ida o ida y regreso con pasajeros y pago ficticios. Cada persona elige un asiento por tramo. Al iniciar el pago se bloquea el grupo completo de plazas. El administrador inicia sesión para consultar la cabina y la ocupación en vivo.
 
@@ -25,7 +25,7 @@ npm start
 ```
 
 La demo abre en `http://127.0.0.1:3000`. La carga de diciembre programa 558 vuelos simulados
-en seis rutas colombianas. Para el panel, configura una credencial local en
+en seis rutas colombianas, con una cabina Airbus A320 de 180 asientos por vuelo. Para el panel, configura una credencial local en
 `DEMO_ADMIN_PASSWORD` y ejecuta `npm run demo:admin -- operador-demo` con la misma
 `DATABASE_URL`. Ingresa en `/admin/ingreso` con la cuenta creada. La sesión administrativa dura
 una hora y el cierre termina sus suscripciones de ocupación.
