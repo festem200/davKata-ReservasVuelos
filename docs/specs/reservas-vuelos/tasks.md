@@ -1,0 +1,141 @@
+# Tareas de implementación de reservas de vuelos
+
+**Documentos de entrada** [Plan](plan.md) · [Especificación](spec.md) · [Investigación](research.md) · [Modelo de datos](data-model.md) · [HTTP y SSE](contracts/http-sse.md) · [Vistas](contracts/ui.md) · [Guía TDD](quickstart.md)
+
+## Formato y forma de trabajo
+
+- `[P]` identifica trabajo en archivos distintos que puede comenzar con sus prerrequisitos completos. `[US1]` a `[US4]` identifican la historia dentro de su fase.
+- Seguir el ciclo rojo, verde y refactorización. Reutilizar las pruebas existentes y ampliarlas para los criterios aún sin cobertura. Registrar el fallo esperado antes de implementar el comportamiento correspondiente.
+- Los archivos de código en las tareas indican dónde se implementará cada cambio. Las rutas son relativas a la raíz del repositorio. `spec.md` delimita el comportamiento. [Constitución y flujo](../../../.specify/memory/constitution.md)
+
+## Fase 1. Preparación del proyecto
+
+- [ ] T001 Reproducir las dos variantes de HU-02.3 con el comando focalizado de `docs/specs/reservas-vuelos/quickstart.md` y confirmar que `backend/test/reservas-api.test.mjs` se detiene en la lectura del mapa con `501`.
+- [ ] T002 Fijar Express 5, `pg`, React, React DOM, TypeScript, Vite y sus tipos compatibles con Node.js 24 en `package.json` y `package-lock.json`. Configurar ESM y comprobación de tipos en `backend/tsconfig.json`, `frontend/tsconfig.json` y `frontend/vite.config.ts` conservando los comandos de pruebas actuales.
+
+## Fase 2. Fundamentos compartidos
+
+- [ ] T003 Escribir en `backend/test/persistencia.test.mjs` comprobaciones de migración para claves, referencias, tipos, estados y unicidad del inventario y las reservas. Usar una conexión directa a PostgreSQL aislado para comprobar el estado inicial sin esquema antes de T005 a T007.
+- [ ] T004 [P] Escribir en `backend/test/sesion.test.mjs` pruebas rojas de emisión y verificación de la cookie firmada, conservación de identidad y rechazo de credenciales inválidas, según [el contrato](contracts/http-sse.md#bloqueo-continuación-y-confirmación).
+- [ ] T005 Preparar la conexión y el uso de un solo cliente por transacción en `backend/src/infra/postgres.ts`. Agregar la ejecución de migraciones ordenadas en `backend/src/infra/migraciones.ts`, con liberación del cliente al terminar.
+- [ ] T006 Crear el inventario compartido en `backend/db/migrations/001_inventario.sql` según [data-model.md](data-model.md#entidades-y-relaciones) para `Aeropuerto.codigo`, `Aeropuerto.zonaHoraria`, `Vuelo.vueloId`, `Vuelo.origen`, `Vuelo.destino`, `Vuelo.salida`, `Vuelo.llegada`, `Vuelo.montoTarifa`, `Vuelo.moneda`, `Vuelo.estado`, `Asiento de vuelo.vueloId` y `Asiento de vuelo.asientoId`.
+- [ ] T007 Crear las tablas de bloqueo y reserva y sus restricciones en `backend/db/migrations/002_bloqueos_reservas.sql` según [data-model.md](data-model.md#entidades-y-relaciones) para `Bloqueo.bloqueoId`, `Bloqueo.vueloId`, `Bloqueo.asientoId`, `Bloqueo.sesionTitularId`, `Bloqueo.concedidoEn`, `Bloqueo.venceEn`, `Bloqueo.ultimaEdicionEn`, `Bloqueo.venceInactividadEn`, `Bloqueo.estado`, `Bloqueo.finalizadoEn`, `Reserva.codigoReserva`, `Reserva.bloqueoId`, `Reserva.vueloId`, `Reserva.asientoId` y `Reserva.confirmadaEn`. Pasar T003.
+- [ ] T008 [P] Implementar la cookie de sesión del navegador y el control de origen de las escrituras en `backend/src/http/sesion.ts`, según [el contrato HTTP](contracts/http-sse.md#bloqueo-continuación-y-confirmación). Pasar T004. Esta tarea puede avanzar con las migraciones una vez completa T004.
+- [ ] T009 Componer la aplicación Express con el reloj inyectable en `backend/src/app.ts` y `backend/src/infra/reloj.ts`. Centralizar validación y manejo de errores públicos en `backend/src/http/errores.ts` con los códigos y campos acordados en [el contrato](contracts/http-sse.md#respuestas-de-error).
+- [ ] T010 Conectar `crearEntornoDePruebas` a la aplicación, el reloj, la cookie y PostgreSQL mediante `TEST_DATABASE_URL` en `backend/test/adaptador.ts`. Sembrar datos por escenario y liberar recursos al finalizar según [el contrato del adaptador](test-entorno.md). Incorporar los controles de cada historia al desarrollar su servicio.
+- [ ] T011 [P] Preparar la entrada del navegador en `frontend/index.html` y `frontend/src/main.tsx`, según el [plan](plan.md#project-structure). Completar las rutas de cada vista en la fase correspondiente.
+
+## Fase 3. US1 · HU-02 Seleccionar y bloquear un asiento (P1, MVP)
+
+**Objetivo.** Mostrar el inventario, seleccionar de forma provisional y conceder, reflejar y liberar el bloqueo con el orden y los plazos definidos en FR-003, FR-004, FR-005 y FR-006.
+
+**Prueba independiente.** Usar `V001` y `12A` con dos sesiones. Invertir el orden de llegada y comprobar un ganador por intento. Probar la liberación a los 10 minutos y el plazo de inactividad, con y sin una edición.
+
+### Pruebas primero
+
+- [ ] T012 [US1] Ejecutar en rojo los casos existentes de `GET /api/vuelos/{vueloId}/asientos` y `POST /api/vuelos/{vueloId}/asientos/{asientoId}/bloqueos` en `backend/test/reservas-api.test.mjs`. Registrar el fallo de lectura inicial y, al corregir esa lectura, el fallo pendiente de las dos variantes HU-02.3.
+- [ ] T013 [P] [US1] Escribir pruebas de contrato para `POST /api/bloqueos/{bloqueoId}/actividad` en `backend/test/bloqueos-actividad.test.mjs`. Cubrir edición titular, reinicio de inactividad, límite absoluto, bloqueo vencido, temporizador atrasado y recuperación de plazos al reiniciar. Verificar el rojo antes de T018 y T019.
+- [ ] T014 [P] [US1] Ejecutar las pruebas del reductor y los casos HU-02.1, HU-02.2, HU-02.4 y HU-02.5 en `frontend/test/estado-mapa.test.mjs` y `test/e2e/reservas.spec.mjs`. Verificar el contrato del SSE de vuelo junto con los casos existentes en `backend/test/reservas-api.test.mjs` después de T012, sin editar ese archivo en paralelo.
+
+### Implementación y comprobación
+
+- [ ] T015 [US1] Hacer pasar primero la lectura del mapa implementando `GET /api/vuelos/{vueloId}/asientos` en `backend/src/vuelos/rutas.ts`, con la lectura consistente en `backend/src/vuelos/inventario.ts` y la elegibilidad temporal compartida en `backend/src/vuelos/elegibilidad.ts`.
+- [ ] T016 [US1] Implementar la cola FIFO por vuelo y asiento en `backend/src/reservas/cola.ts`. Registrar el turno antes de la espera y permitir que `alRegistrarInicioDePago` observe la segunda solicitud mientras la primera está pausada, antes de abrir la transacción.
+- [ ] T017 [US1] Conceder el bloqueo en la transacción de `backend/src/reservas/servicio.ts` y exponer el `POST` en `backend/src/reservas/rutas.ts`. Reconciliar el bloqueo previo, leer el reloj tras adquirir la fila y conservar `201`, `409 ASIENTO_NO_DISPONIBLE` y el vencimiento desde la concesión acordados en [HU-02](contrato-hu-02.md). Modelar la concesión según [data-model.md](data-model.md#fechas-y-vigencia) para `Bloqueo.concedidoEn`, `Bloqueo.venceEn` y `Bloqueo.sesionTitularId`.
+- [ ] T018 [US1] Implementar la liberación por identificador y el programador que recarga plazos al iniciar en `backend/src/reservas/vencimiento.ts` y `backend/src/reservas/expiraciones.ts`. Conectar `procesarVencimientos()` en `backend/test/adaptador.ts` según [data-model.md](data-model.md#transiciones-del-inventario) para `Bloqueo.venceEn`, `Bloqueo.venceInactividadEn`, `Bloqueo.estado` y `Bloqueo.finalizadoEn`.
+- [ ] T019 [US1] Implementar el registro de ediciones en `backend/src/reservas/actividad.ts` y la ruta de actividad en `backend/src/reservas/rutas.ts`. Verificar titularidad y vigencia sin recibir valores del formulario según [data-model.md](data-model.md#fechas-y-vigencia) para `Bloqueo.ultimaEdicionEn` y `Bloqueo.venceInactividadEn`. Pasar T013.
+- [ ] T020 [US1] Publicar `asiento.actualizado` después de confirmar cada transición y exponer el canal del vuelo en `backend/src/actualizaciones/canal.ts` y `backend/src/actualizaciones/rutas.ts`, según [el contrato SSE](contracts/http-sse.md#eventos-y-reconexión).
+- [ ] T021 [P] [US1] Implementar el reductor puro y sus transiciones en `frontend/src/reservas/estado-mapa.ts`. Pasar `frontend/test/estado-mapa.test.mjs` después del rojo de T014. El reductor se puede desarrollar con los datos de prueba sin esperar rutas nuevas del servidor.
+- [ ] T022 [US1] Implementar la sincronización HTTP y SSE en `frontend/src/actualizaciones/estado-en-vivo.ts`, con lectura al abrir o reconectar, consulta pendiente y descarte al cambiar de alcance.
+- [ ] T023 [US1] Conectar la vista `/vuelos/:vueloId` en `frontend/src/reservas/mapa.tsx` y `frontend/src/main.tsx` con la lectura, selección provisional, inicio de pago, recuperación de estado y mensajes de conflicto del [contrato de vistas](contracts/ui.md#búsqueda-y-mapa).
+- [ ] T024 [US1] Cerrar el MVP ejecutando los casos HU-02 de `backend/test/reservas-api.test.mjs`, `backend/test/vencimiento.test.mjs`, `frontend/test/estado-mapa.test.mjs` y `test/e2e/reservas.spec.mjs`. Verificar los dos órdenes, los plazos y el mapa sin recarga. Refactorizar con los casos en verde y registrar el resultado en `docs/bitacora.md`.
+
+## Fase 4. US2 · HU-03 Confirmar una reserva (P2)
+
+**Objetivo.** Permitir retomar el pago en la sesión titular y confirmar una sola reserva con tarjeta ficticia (FR-007, FR-008, FR-009 y FR-012).
+
+**Prueba independiente.** Preparar un bloqueo vigente y abrir el pago desde dos pestañas de la misma sesión. Probar una sesión ajena y confirmar con datos ficticios. Repetir con la salida pasada, el plazo cumplido y dos confirmaciones simultáneas.
+
+### Pruebas primero
+
+- [ ] T025 [US2] Escribir en `backend/test/confirmacion.test.mjs` pruebas rojas de los contratos `GET /api/bloqueos/{bloqueoId}` y `POST /api/bloqueos/{bloqueoId}/confirmacion` para titular, otra sesión, salida pasada y verificación después de vencer. Reusar los casos HU-03.1 y HU-03.3 de `backend/test/reservas-api.test.mjs` para código y unicidad.
+- [ ] T026 [P] [US2] Ampliar en `test/e2e/reservas.spec.mjs` los casos rojos de pago ficticio de crédito y débito, recarga y pestañas, boleto en la aplicación y datos que se envían. Reusar HU-03.2 para observar el asiento ocupado en la otra sesión.
+
+### Implementación y comprobación
+
+- [ ] T027 [US2] Implementar la lectura de titular y la confirmación atómica en `backend/src/reservas/pago.ts`, verificando salida y vigencia con el reloj tomado tras bloquear la fila. Crear la reserva y consumir el bloqueo en la misma transacción según [data-model.md](data-model.md#transiciones-del-inventario) para `Bloqueo.sesionTitularId`, `Bloqueo.estado`, `Bloqueo.finalizadoEn`, `Reserva.codigoReserva`, `Reserva.bloqueoId` y `Reserva.confirmadaEn`. Publicar ocupación después del commit.
+- [ ] T028 [US2] Exponer las operaciones de continuación y confirmación en `backend/src/reservas/rutas.ts`. Aplicar la respuesta privada de titularidad, la forma de `pagoFicticio`, el retorno de `codigoReserva` y los rechazos previstos en [el contrato HTTP](contracts/http-sse.md#bloqueo-continuación-y-confirmación). Pasar T025.
+- [ ] T029 [US2] Implementar `frontend/src/reservas/pago.tsx` y la vista de boleto en `frontend/src/reservas/boleto.tsx`. Mantener los valores de tarjeta en la vista, coordinar los avisos de edición y enviar solo el indicador de pago ficticio.
+- [ ] T030 [US2] Enlazar `/pago/:bloqueoId` desde el mapa en `frontend/src/main.tsx` y `frontend/src/reservas/mapa.tsx`. Rehidratar el bloqueo con su plazo original y aplicar las orientaciones de salida, vencimiento y sesión ajena del [contrato de vistas](contracts/ui.md#pago-simulado-y-boleto).
+- [ ] T031 [US2] Ejecutar T025 y T026 en verde, refactorizar y verificar una reserva por asiento, aviso al observador y cero envíos externos en `backend/test/confirmacion.test.mjs` y `test/e2e/reservas.spec.mjs`. Registrar el resultado en `docs/bitacora.md`.
+
+## Fase 5. US3 · HU-01 Buscar vuelos (P3)
+
+**Objetivo.** Buscar por origen, destino y fecha local del origen y reflejar el estado del resultado sin recarga (FR-001, FR-002 y la parte de búsqueda de FR-011).
+
+**Prueba independiente.** Sembrar vuelos con resultados coincidentes y no coincidentes. Probar el día actual del origen, una fecha pasada y una salida que pase con la lista abierta. Cambiar los estados de un vuelo consultable.
+
+### Pruebas primero
+
+- [ ] T032 [US3] Escribir en `backend/test/vuelos-api.test.mjs` pruebas rojas para `GET /api/vuelos` y `GET /api/vuelos/eventos`, con filtros, zona de origen, salidas de hoy y `vuelo.actualizado`. Reusar HU-01.1 en `backend/test/reservas-api.test.mjs` para preservar los campos de horario y tarifa.
+- [ ] T033 [P] [US3] Ejecutar HU-01.2 y agregar a `test/e2e/reservas.spec.mjs` los casos rojos de fecha pasada y selección de un resultado cuya salida pasó después de mostrarse.
+
+### Implementación y comprobación
+
+- [ ] T034 [US3] Implementar la consulta y el calendario de búsqueda en `backend/src/vuelos/busqueda.ts` y `backend/src/vuelos/rutas.ts`, reusando la elegibilidad compartida. Apoyarse en [data-model.md](data-model.md#fechas-y-vigencia) para `Aeropuerto.zonaHoraria`, `Vuelo.origen`, `Vuelo.destino`, `Vuelo.salida`, `Vuelo.llegada`, `Vuelo.montoTarifa`, `Vuelo.moneda` y `Vuelo.estado`.
+- [ ] T035 [US3] Agregar el canal general de vuelos a `backend/src/actualizaciones/rutas.ts` y conectar `cambiarEstadoVuelo` en `backend/test/adaptador.ts` por la misma vía de persistencia y emisión, con las rutas literales antes de las parametrizadas según [el contrato SSE](contracts/http-sse.md#eventos-y-reconexión).
+- [ ] T036 [US3] Implementar el formulario y la lista en `frontend/src/vuelos/busqueda.tsx` y conectar `/` en `frontend/src/main.tsx`. Aplicar fecha de origen, aviso por salida pasada y actualización SSE con filtros vigentes.
+- [ ] T037 [US3] Ejecutar T032, T033 y HU-01.1 en verde, refactorizar y registrar los resultados de filtros, fechas y actualización de `retrasado`, `cancelado` y `agotado` en `docs/bitacora.md`.
+
+## Fase 6. US4 · HU-04 Consultar la ocupación del vuelo (P4)
+
+**Objetivo.** Mostrar los tres totales del vuelo consultable y actualizarlos al conectarse, reconectarse o cambiar de vuelo (FR-010 y la parte del panel de FR-011).
+
+**Prueba independiente.** Partir de un vuelo con totales conocidos, bloquear, liberar y reservar un asiento. Cortar la conexión, cambiar el inventario e iniciar otra conexión. Abrir también el enlace de un vuelo que ya salió.
+
+### Pruebas primero
+
+- [ ] T038 [US4] Escribir en `backend/test/ocupacion-api.test.mjs` pruebas rojas para `GET /api/vuelos/consultables` y `GET /api/vuelos/{vueloId}/ocupacion`, con salida pasada, forma exacta del objeto y lectura consistente. Reusar HU-04.1 a HU-04.3 de `backend/test/reservas-api.test.mjs` para las tres transiciones.
+- [ ] T039 [P] [US4] Ejecutar HU-04.4 y agregar en `test/e2e/reservas.spec.mjs` los casos rojos de reconexión con un cambio durante el corte, cambio de vuelo y acceso directo a un vuelo que ya salió.
+
+### Implementación y comprobación
+
+- [ ] T040 [US4] Implementar lista y agregación en `backend/src/vuelos/ocupacion.ts` y exponer las dos lecturas en `backend/src/vuelos/rutas.ts`. Reusar la elegibilidad, el reloj y la regla de estado de [data-model.md](data-model.md#transiciones-del-inventario) para `Asiento de vuelo.vueloId`, `Bloqueo.venceEn`, `Bloqueo.venceInactividadEn` y `Reserva.asientoId`.
+- [ ] T041 [US4] Implementar `/vuelos/:vueloId/ocupacion` en `frontend/src/vuelos/ocupacion.tsx` y `frontend/src/main.tsx`. Reusar el canal del vuelo y la sincronización al reconectar para sustituir los totales por los devueltos por el servidor.
+- [ ] T042 [US4] Pasar T038, T039 y HU-04.1 a HU-04.3, refactorizar y registrar la recuperación y los totales exactos en `docs/bitacora.md`.
+
+## Fase 7. Pulido y validación transversal
+
+- [ ] T043 Incorporar el arranque y la compilación de la demo descritos en `docs/specs/reservas-vuelos/quickstart.md` mediante `package.json`, `backend/src/servidor.ts` y `frontend/vite.config.ts`. Servir la interfaz compilada, la API y SSE bajo el mismo origen.
+- [ ] T044 [P] Revisar en `backend/src/http/errores.ts` y `frontend/src/reservas/pago.tsx` los códigos públicos, los textos aptos para el usuario y el alcance de los datos ficticios. Verificar la cobertura correspondiente en `backend/test/confirmacion.test.mjs` y `test/e2e/reservas.spec.mjs`.
+- [ ] T045 Ejecutar comprobación de tipos, `npm test`, `npm run test:e2e` y el recorrido local completo de `docs/specs/reservas-vuelos/quickstart.md`. Actualizar los comandos comprobados en `README.md` y registrar la evidencia en `docs/bitacora.md`.
+- [ ] T046 Preparar la verificación de demo para el ambiente que se habilite en `docs/aws.md` y `docs/iac.md`. Asociar commit, versión SemVer, digest y evidencia TDD. Verificar sesión, reconexión y persistencia durante el reemplazo de la tarea cuando existan los prerequisitos de despliegue.
+
+## Dependencias y orden de ejecución
+
+```text
+Preparación → Fundamentos → US1 → US2
+                          └→ US3
+                    US1 + US2 + US3 → US4 → Validación transversal
+```
+
+- **US1** necesita los fundamentos de base, sesión y adaptador. Su recorrido de prueba usa un vuelo sembrado y no depende de la búsqueda ni del pago completo.
+- **US2** usa la sesión, los plazos y el bloqueo de US1. El caso individual parte de un bloqueo vigente preparado.
+- **US3** puede validar el filtrado después de los fundamentos con sus propios datos. Para integrar la apertura del mapa y los eventos reusa los componentes de US1. Al editar `backend/src/vuelos/rutas.ts`, `backend/src/actualizaciones/rutas.ts`, `frontend/src/main.tsx` o `test/e2e/reservas.spec.mjs`, coordinar el orden con las tareas que usan esos archivos.
+- **US4** reusa los cambios de US1 y US2 y la elegibilidad de US3. Puede probar sus totales en un vuelo sembrado y verifica el recorrido completo una vez integradas las transiciones.
+
+### Trabajo en paralelo por historia
+
+| Historia | Ejemplo de paralelismo | Punto de integración |
+| --- | --- | --- |
+| US1 | T013 y las pruebas de reductor y navegador de T014 editan archivos separados tras T012. T021 puede avanzar con los datos del reductor. | Integrar el mapa en T023 después del endpoint, SSE y sincronización de vistas. |
+| US2 | T025 y T026 escriben las pruebas del servidor y de Chromium en archivos distintos. | T030 conecta el recorrido después de T028 y T029. |
+| US3 | T032 y T033 preparan en paralelo los contratos del servidor y las pruebas de búsqueda en Chromium. | T036 integra la consulta y el canal general después de T034 y T035. |
+| US4 | T038 y T039 preparan las lecturas de API y el escenario de reconexión por separado. | T041 usa las lecturas de T040 y T042 verifica los tres estados. |
+
+## Estrategia de implementación
+
+1. Completar la preparación y los fundamentos. Usar HU-02.3 como primer caso funcional. Pasar la lectura que actualmente devuelve `501` y luego las dos variantes de orden.
+2. Completar US1 como MVP y verificarlo con dos sesiones. Mantener el ciclo rojo, verde y refactorización para cada comportamiento antes de pasar al siguiente.
+3. Incorporar US2, US3 y US4 como incrementos verificables. Validar cada historia de forma aislada y repetir las pruebas afectadas cuando se integren las vistas y los eventos.
+4. Cerrar la demo con la guía de inicio, la evidencia de la suite completa y la trazabilidad prevista para el ambiente de despliegue.
