@@ -125,7 +125,7 @@ export function AsientosViaje({ borrador, atras, avanzar, asignaciones, fijarAsi
       <h2 className="texto-oculto">{tramo ? 'Cabina de regreso' : 'Cabina de ida'} · {id}</h2>
       {lectura.sinConexion && <p role="status">Reconectando con la cabina…</p>}
       {lectura.error && <p role="alert">{lectura.error}</p>}
-      {lectura.datos && <Cabina datos={lectura.datos} conLeyenda={false} seleccionados={seleccionadas.map((p) => p.asientoId)}
+      {lectura.datos && <Cabina datos={lectura.datos} conLeyenda={false} desplazamiento="pagina" seleccionados={seleccionadas.map((p) => p.asientoId)}
         activo={activa?.asientoId} deshabilitada={enviando || Boolean(lectura.error)}
         alSeleccionar={(p) => elegir(p.asientoId)} />}
       {aviso && <p role="alert">{aviso}</p>}
