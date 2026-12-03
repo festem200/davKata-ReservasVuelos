@@ -9,6 +9,12 @@ resource "google_project_iam_member" "gke_nodes" {
   member  = "serviceAccount:${google_service_account.gke_nodes.email}"
 }
 
+resource "google_project_iam_member" "github_deployer" {
+  project = var.project_id
+  role    = "roles/container.developer"
+  member  = "serviceAccount:reservas-github-prod@${var.project_id}.iam.gserviceaccount.com"
+}
+
 resource "google_container_cluster" "reservas" {
   name                = "reservas-demo"
   location            = var.region
