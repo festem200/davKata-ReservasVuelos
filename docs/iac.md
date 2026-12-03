@@ -30,3 +30,9 @@ Los resultados del despliegue y las pruebas de seguridad, carga y recuperación 
 - Definir la cuenta, región, dominio y el primer ambiente con infraestructura real en AWS.
 - Acordar cómo arranca la infraestructura inicial que habilita el acceso por OIDC, el estado remoto y ECR.
 - Definir quién autoriza el despliegue de un digest por ambiente y cómo se promueve a `laboratory` y `main`. El flujo actual de trabajo de la aplicación es `feature` → `integration` por pull request.
+
+## Registro de la candidata
+
+La versión de `integration` es `v0.1.0-alpha.1` y corresponde al commit `c3fcb54375f8d1722e49ee1cc21d49e4f76082a8`. El manifiesto local del contenedor `linux/amd64` tiene el digest `sha256:60c74abbe1ccbfe0febf10f1a965a175b88688668fe1017b8f50d21365263a11`. El PR #105 registra la suite de 31 pruebas de Node y 15 de Chromium. El ensayo con contenedores sucesivos comprobó sesión, persistencia y recuperación SSE. [Evidencia de la demo](aws.md#evidencia-de-la-candidata-de-integración)
+
+Cuando se habilite el ambiente, registrar la ubicación de ECR y el digest devuelto por el registro junto con el commit y la versión. Usar el digest al definir la imagen de ECS. Añadir al checklist la revisión de tarea, el resultado de las comprobaciones HTTPS, SSE y RDS, y la revisión anterior disponible para reversión. [Checklist de salida](https://github.com/festem200/davKata-ReservasVuelos/issues/15)

@@ -89,9 +89,9 @@ Validar el flujo con un vuelo de prueba en dos sesiones independientes (HU-02).
 
 - [x] Especificar la lectura del mapa, el inicio de pago y el evento de disponibilidad del primer incremento.
 - [x] Escribir la prueba de prioridad por llegada en ambos órdenes y verificar la fase roja.
-- [ ] Preparar el modelo de un vuelo de prueba y sus asientos, con el estado y el vencimiento de cada bloqueo, e implementar el inicio de pago para hacer pasar la prueba.
-- [ ] Conectar el mapa a los cambios en tiempo real y comprobar que ambas sesiones ven el bloqueo y la liberación sin recargar.
-- [ ] Incorporar la liberación por inactividad según FR-006, con el contador de 3 minutos y el límite absoluto de 10 minutos.
+- [x] Preparar el modelo de un vuelo de prueba y sus asientos, con el estado y el vencimiento de cada bloqueo, e implementar el inicio de pago para hacer pasar la prueba.
+- [x] Conectar el mapa a los cambios en tiempo real y comprobar que ambas sesiones ven el bloqueo y la liberación sin recargar.
+- [x] Incorporar la liberación por inactividad según FR-006, con el contador de 3 minutos y el límite absoluto de 10 minutos.
 
 ## Desarrollo guiado por pruebas
 
@@ -133,9 +133,9 @@ La salida a AWS requiere definir la cuenta, la región, el dominio y el primer a
 - [x] Redactar el contrato preliminar del mapa, el inicio de pago y la liberación de asientos.
 - [x] Documentar el frontend, la arquitectura base y el ciclo de TDD.
 - [x] Documentar los contratos de diseño y la guía de validación local de los incrementos.
-- [ ] Implementar el mapa, el bloqueo al iniciar el pago y la liberación por vencimiento o inactividad. Probar con dos sesiones que intentan iniciar el pago del mismo asiento (HU-02).
-- [ ] Implementar la confirmación con pago ficticio. Verificar el código de reserva y comprobar que no se crean reservas duplicadas para el mismo asiento (HU-03).
-- [ ] Implementar la búsqueda y comprobar los cambios de estado del vuelo con la lista abierta (HU-01).
-- [ ] Implementar la vista de ocupación y comprobar los tres cambios de estado con dos sesiones abiertas (HU-04).
-- [ ] Verificar la instalación y ejecución local, completar la documentación obligatoria y revisar la lista de entrega de la sección 7 del enunciado.
+- [x] Implementar el mapa, el bloqueo al iniciar el pago y la liberación por vencimiento o inactividad. Probar con dos sesiones que intentan iniciar el pago del mismo asiento (HU-02).
+- [x] Implementar la confirmación con pago ficticio. Verificar el código de reserva y comprobar que no se crean reservas duplicadas para el mismo asiento (HU-03).
+- [x] Implementar la búsqueda y comprobar los cambios de estado del vuelo con la lista abierta (HU-01).
+- [x] Implementar la vista de ocupación y comprobar los tres cambios de estado con dos sesiones abiertas (HU-04).
+- [x] Verificar la instalación y ejecución local, completar la documentación obligatoria y revisar la lista de entrega de la sección 7 del enunciado.
 - [ ] Publicar la demo completa en AWS y comprobar con dos sesiones el bloqueo, la actualización SSE y la reconexión durante un reemplazo de la tarea. [Diseño y verificación del despliegue](../../aws.md#verificación-en-aws)
