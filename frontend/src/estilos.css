@@ -70,12 +70,54 @@ input, select {
 .ruta-vuelo span { color: #68535b; }
 .enlace-accion { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 @media (min-width: 58rem) { .filtros { grid-template-columns: 1fr 1fr 1.25fr auto; } }
-.selector { max-width: 32rem; }
 .selector label { display: block; margin-bottom: .35rem; font-weight: 650; }
-.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
-.indicador { padding: 1rem 1.25rem; }
-.indicador dt { font-weight: 650; }
-.indicador dd { margin: 0; font-size: clamp(2rem, 6vw, 3rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.campo-desplegable { display: grid; position: relative; min-inline-size: 0; }
+.campo-desplegable select { appearance: none; padding-inline-end: 2.5rem; }
+.campo-desplegable::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: .95rem;
+  inset-block-start: 50%;
+  inline-size: .45rem;
+  block-size: .45rem;
+  border: solid currentColor;
+  border-width: 0 .105rem .105rem 0;
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .campo-desplegable select { appearance: auto; }
+  .campo-desplegable::after { display: none; }
+}
+.ocupacion-distribucion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "informacion" "cabina";
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.ocupacion-informacion { grid-area: informacion; display: grid; gap: .85rem; min-inline-size: 0; max-width: 32rem; }
+.ocupacion-informacion .panel { max-width: none; padding: clamp(.9rem, 2.4vw, 1.4rem); }
+.ocupacion-detalle h2 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.65rem); overflow-wrap: anywhere; }
+.ocupacion-trayecto { margin: .3rem 0; color: #871330; font-weight: 750; }
+.ocupacion-horario { margin-block: .75rem; font-size: .9rem; }
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.25rem), 1fr)); gap: .5rem; }
+.indicador { padding: .65rem; border-radius: .65rem; background: #faf1f2; }
+.indicador dt { font-size: .85rem; font-weight: 650; }
+.indicador dd { margin: 0; font-size: clamp(1.6rem, 5vw, 2.35rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.ocupacion-detalle .leyenda-cabina { margin-block-end: 0; }
+.ocupacion-mapa { grid-area: cabina; min-inline-size: 0; }
+.ocupacion-mapa .cabina-fuselaje { overflow: visible; margin-block-end: 0; }
+.ocupacion-mapa .cabina-avion { padding-inline: clamp(.125rem, calc(30cqi - 5.4rem), 5.5rem); }
+@media (min-width: 56rem) {
+  .ocupacion-distribucion:has(.ocupacion-mapa) {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-areas: "cabina informacion";
+  }
+}
+@media (min-width: 56rem) and (min-height: 42rem) {
+  .ocupacion-informacion { position: sticky; inset-block-start: 1rem; }
+}
 .cabecera nav { margin-left: auto; }
 
 .portada-vuelos {
@@ -356,7 +398,8 @@ input, select {
   .cabina-cuadricula { --ancho-minimo-plaza: 1.7rem; gap: .16rem; }
 }
 
-.encabezado-panel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .6rem 1rem; }
+.encabezado-panel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1rem; margin-block-end: 1.4rem; }
+.encabezado-panel h1 { margin: 0; }
 .etiqueta-campo { display: inline-flex; align-items: center; gap: .35rem; }
 .icono-campo { width: 1rem; height: 1rem; color: #9c2440; flex: 0 0 auto; }
 
