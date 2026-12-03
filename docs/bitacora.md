@@ -184,3 +184,7 @@ Exportamos los tres archivos con draw.io y revisamos visualmente sus PNG. Valida
 ## 2 de diciembre de 2026 | Preparación de la implementación
 
 Las dos variantes de HU-02.3 fallaron en la lectura del mapa con `501`, como exige la fase roja de T001. Fijamos las dependencias de Express, PostgreSQL, React, TypeScript y Vite, añadimos la configuración ESM y comprobamos `npm run typecheck` y la detección de las nueve pruebas de Chromium. T001 y T002 quedan verificadas. El siguiente incremento conecta la persistencia, la sesión y el adaptador de pruebas. [Tareas](specs/reservas-vuelos/tasks.md)
+
+## 2 de diciembre de 2026 | Persistencia, sesión y entorno de pruebas
+
+Verificamos el rojo de persistencia y sesión. PostgreSQL 18.7 pasó las restricciones de referencias, estados y unicidad, y la aplicación concurrente de migraciones. La sesión firmada conservó la identidad del navegador y rechazó escrituras sin credencial válida o con otro origen. Express sirvió el HTML compilado y el adaptador sembró un esquema aislado por escenario. Queda pendiente la lectura funcional del mapa y el inicio de pago. [Tareas T003 a T011](specs/reservas-vuelos/tasks.md)

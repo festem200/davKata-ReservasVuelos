@@ -1,0 +1,96 @@
+import { randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
+import { crearAplicacion } from '../src/app.ts';
+import { cookieSesion } from '../src/http/sesion.ts';
+import { abrirPostgres, enTransaccion } from '../src/infra/postgres.ts';
+import { migrar } from '../src/infra/migraciones.ts';
+import type { Reloj } from '../src/infra/reloj.ts';
+import { crearBaseAislada } from './base-aislada.ts';
+
+type Vuelo = {
+  id: string;
+  origen: string;
+  destino: string;
+  salida: string;
+  llegada: string;
+  tarifa: { monto: number; moneda: string };
+  estado: string;
+};
+type Datos = {
+  vuelos: Vuelo[];
+  asientos: { vueloId: string; asientoId: string }[];
+};
+type Opciones = {
+  datos: Datos;
+  ahora: Reloj;
+};
+
+export async function crearEntornoDePruebas({ datos, ahora }: Opciones) {
+  const base = await crearBaseAislada();
+  const pool = abrirPostgres(base.config);
+  const frontend = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
+  const { app, sesion } = crearAplicacion({ secreto: randomUUID(), ahora, frontend });
+  const sesiones = { A: randomUUID(), B: randomUUID() };
+  try {
+    await migrar(pool);
+    await enTransaccion(pool, async (cliente) => {
+      const codigos = [...new Set(datos.vuelos.flatMap(({ origen, destino }) => [origen, destino]))];
+      for (const codigo of codigos) {
+        await cliente.query('INSERT INTO aeropuertos VALUES ($1, $2)', [codigo, 'America/Bogota']);
+      }
+      for (const vuelo of datos.vuelos) {
+        await cliente.query('INSERT INTO vuelos VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [
+          vuelo.id, vuelo.origen, vuelo.destino, vuelo.salida, vuelo.llegada, vuelo.tarifa.monto, vuelo.tarifa.moneda, vuelo.estado,
+        ]);
+      }
+      for (const asiento of datos.asientos) {
+        await cliente.query('INSERT INTO asientos VALUES ($1,$2)', [asiento.vueloId, asiento.asientoId]);
+      }
+    });
+    const server = app.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const direccion = server.address();
+    if (!direccion || typeof direccion === 'string') throw new Error('El servidor de pruebas no obtuvo puerto TCP.');
+    return {
+      url: 'http://127.0.0.1:' + direccion.port,
+      cabecerasSesion(nombre: keyof typeof sesiones) {
+        return { cookie: cookieSesion + '=' + sesion.firmar(sesiones[nombre]) };
+      },
+      opcionesNavegador(nombre: keyof typeof sesiones) {
+        return { storageState: {
+          origins: [],
+          cookies: [{
+            name: cookieSesion,
+            value: sesion.firmar(sesiones[nombre]),
+            domain: '127.0.0.1',
+            path: '/',
+            expires: -1,
+            httpOnly: true,
+            secure: false,
+            sameSite: 'Lax' as const,
+          }],
+        } };
+      },
+      async leerBloqueosActivos(vueloId: string, asientoId: string) {
+        const { rows } = await pool.query('SELECT bloqueo_id AS "bloqueoId" FROM bloqueos WHERE vuelo_id=$1 AND asiento_id=$2 AND estado=\'activo\'', [vueloId, asientoId]);
+        return rows;
+      },
+      async leerReservasConfirmadas(vueloId: string, asientoId: string) {
+        const { rows } = await pool.query('SELECT codigo_reserva AS "codigoReserva" FROM reservas WHERE vuelo_id=$1 AND asiento_id=$2', [vueloId, asientoId]);
+        return rows;
+      },
+      async cerrar() {
+        const cerrado = new Promise<void>((resolve) => server.close(() => resolve()));
+        server.closeAllConnections();
+        await cerrado;
+        await pool.end();
+        await base.cerrar();
+      },
+    };
+  } catch (error) {
+    await pool.end();
+    await base.cerrar();
+    throw error;
+  }
+}
