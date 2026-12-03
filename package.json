@@ -1,0 +1,35 @@
+{
+  "name": "dav-kata-reservas-vuelos",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test backend/test/*.test.mjs frontend/test/*.test.mjs",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p backend/tsconfig.json && tsc -p frontend/tsconfig.json",
+    "build": "vite build --config frontend/vite.config.ts",
+    "pretest:e2e": "npm run build",
+    "start": "node backend/src/servidor.ts",
+    "demo:seed": "node backend/src/demo.ts",
+    "demo:admin": "node backend/src/admin/provisionar.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

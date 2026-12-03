@@ -1,0 +1,39 @@
+name: Validar infraestructura y promoción
+
+on:
+  pull_request:
+    branches: [integration, laboratory, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  promotion:
+    name: Comprobar origen de promoción
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar ramas
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          case "$BASE:$HEAD" in
+            integration:feature|laboratory:integration|main:laboratory) ;;
+            *) echo "Promoción no permitida: $HEAD → $BASE"; exit 1 ;;
+          esac
+
+  terraform:
+    name: Formato y validación de Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.14.5
+      - run: terraform -chdir=infra fmt -check -recursive
+      - run: terraform -chdir=infra init -backend=false -input=false -lockfile=readonly
+      - run: terraform -chdir=infra validate
+      - run: terraform -chdir=infra/bootstrap init -backend=false -input=false -lockfile=readonly
+      - run: terraform -chdir=infra/bootstrap validate

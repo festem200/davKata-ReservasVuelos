@@ -1,0 +1,50 @@
+# Contrato de vistas de la experiencia nacional
+
+## Recorrido de compra
+
+| Paso | Contenido y avance |
+| --- | --- |
+| 1. Portada | Solo ida o ida y regreso, origen, destino dependiente, fecha(s), pasajeros y **Buscar vuelos**. Iconos con etiquetas. Después del buscador, destinos colombianos ilustrados y campaña de demostración. |
+| 2. Vuelo de ida | Encabezado con trayecto y fecha. Cada opción muestra salida, llegada, duración, valor total del tramo para los viajeros y estado. Seleccionar una opción elegible y continuar. |
+| 3. Vuelo de regreso | En ida y regreso, mostrar la ruta inversa y las salidas posteriores a la llegada de la ida. Indicar la selección de ida en el resumen. En solo ida el paso se omite. |
+| 4. Pasajeros | Un grupo de campos por viajero con las etiquetas **Nombre**, **Apellidos**, **Cédula**, **Correo** y **Teléfono**. Errores junto al campo y resumen parcial del viaje. |
+| 5–6. Cabina de ida y regreso | En escritorio, la leyenda queda a la izquierda, la silueta cenital del avión al centro y el resumen a la derecha. El mapa distingue el frente y la parte trasera y muestra las filas, los pasillos y las plazas del inventario del vuelo. En móvil se elige el pasajero antes de llegar al mapa y la cabina conserva la relación entre filas y columnas. El resumen identifica la ruta, el vuelo, la fecha y el asiento de cada pasajero por tramo. |
+| 7. Pago simulado | Al pulsar **Iniciar pago** se solicita un bloqueo de conjunto. Con la concesión se abre el formulario ficticio con plazo y resumen en COP. Ante conflicto, se indica la plaza en la cabina correspondiente. |
+| 8. Confirmación | Mostrar código del viaje, pasajeros y boletos por viajero con los tramos y plazas elegidos. Validar también al recargar. |
+
+## Interacciones y estados
+
+- Los selectores admiten búsqueda por ciudad, nombre e IATA. Mostrar etiquetas, foco, coincidencias,
+  estado sin resultados y selección confirmada. Con teclado se puede navegar por las sugerencias,
+  escoger una y cerrar la lista. El destino indica que primero necesita un origen cuando falta.
+- Mantener resumen y paso actual al avanzar. Al retroceder se conservan los datos válidos. Cambios
+  de vuelo conservan solo asignaciones del itinerario que siguen aplicando y avisan sobre plazas
+  invalidadas. El usuario vuelve al paso que puede corregir el problema.
+- Las celdas accesibles informan código, estado y, solo en la vista de compra, su selección
+  provisional. Bloqueado u ocupado no se ofrece para elegir. El mapa de cabina es un componente
+  reutilizable de consulta o selección. Los pasillos no son celdas elegibles.
+- La cabina de la demo indica **Airbus A320**, **180 asientos** y **30 filas**. El mapa permite
+  recorrer las plazas dentro del fuselaje y saltar con **Ir a la fila**, con las letras visibles
+  al desplazarse.
+- La interfaz muestra mensajes de carga, vacío, error y datos atrasados sin confundirlos con
+  disponibilidad cero. Se puede navegar en teléfono sin desplazamiento horizontal de la página.
+- Mantener los selectores observables de la compra anterior mientras exista el flujo individual.
+  Las pruebas del flujo nuevo hacen referencia al código de vuelo, la plaza y el pasajero.
+
+## Panel administrativo
+
+- `/admin/ingreso` recibe credenciales de una cuenta habilitada y muestra un error genérico ante
+  credenciales inválidas. `/admin/ocupacion` lista vuelos elegibles y
+  `/admin/vuelos/:vueloId/ocupacion` muestra la cabina y sus totales.
+- DaviAir usa un símbolo propio de avión y una paleta roja para las acciones principales.
+  El ingreso administrativo presenta la ilustración a la izquierda y el formulario a la derecha
+  en escritorio. En móvil, el formulario aparece primero y los campos conservan sus etiquetas visibles.
+- Los enlaces públicos antiguos del panel llevan al ingreso o al equivalente administrativo
+  después de autorizar. La selección y el mapa de compra siguen públicos.
+- La vista distingue carga, error, pérdida de conexión y pérdida de autorización. Si vence la
+  sesión o se cierra, interrumpe la lectura, cierra la conexión y solicita ingresar.
+- Mostrar cabina y totales del vuelo activo. Al cambiar de vuelo, desechar mensajes y lecturas del
+  anterior. La reconexión reemplaza la instantánea completa. El mapa es de consulta y solo
+  presenta código y estado de plazas, sin datos de compradores.
+
+[Especificación del incremento](../spec.md) · [Contrato HTTP y SSE](http-sse.md)

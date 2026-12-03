@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="diagrama-arquitectura" name="Arquitectura de la aplicación">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1410" pageHeight="696" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header-rule" value="" style="rounded=0;fillColor=#006C68;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="42" y="32" width="44" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="header-meta" value="DAVKATA · RESERVAS DE VUELOS" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#006C68;align=left;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="24" width="1110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Arquitectura de la aplicación" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=38;fontColor=#142538;align=left;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="55" width="1326" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="React, un monolito modular en Express y PostgreSQL para el estado confirmado." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#526578;align=left;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="43" y="108" width="1324" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="status" value="DISEÑO PARA REVISIÓN" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#526578;align=right;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1157" y="25" width="211" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#F5F8FC;strokeColor=#CFDAE4;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="168" width="232" height="368" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-title" value="Navegador" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#142538;align=left;fontStyle=1;" vertex="1" parent="browser">
+          <mxGeometry x="18" y="14" width="196" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="react" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#CFDAE4;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="browser">
+          <mxGeometry x="18" y="78" width="196" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="react-title" value="React · TypeScript" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="react">
+          <mxGeometry x="15" y="10" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="react-body" value="Búsqueda, mapa, pago ficticio y panel de ocupación." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="react">
+          <mxGeometry x="15" y="38" width="166" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#EDF5FB;strokeColor=#BFD6EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="browser">
+          <mxGeometry x="18" y="225" width="196" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="local-title" value="Selección local" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="local">
+          <mxGeometry x="15" y="10" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="local-body" value="Elegir un asiento marca la vista. El bloqueo se solicita al iniciar pago." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="local">
+          <mxGeometry x="15" y="38" width="166" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#F6F8FC;strokeColor=#B2C4D4;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="425" y="168" width="614" height="368" as="geometry" />
+        </mxCell>
+        <mxCell id="api-title" value="Monolito modular · Node.js" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#142538;align=left;fontStyle=1;" vertex="1" parent="api">
+          <mxGeometry x="24" y="14" width="354" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="instance" value="UNA INSTANCIA" style="rounded=1;arcSize=18;absoluteArcSize=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#EDF5FB;fontColor=#175487;fontFamily=Helvetica;fontSize=12;fontStyle=1;" vertex="1" parent="api">
+          <mxGeometry x="453" y="16" width="137" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="express" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#CFDAE4;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="api">
+          <mxGeometry x="24" y="70" width="566" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="express-title" value="Express · mismo origen" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="express">
+          <mxGeometry x="15" y="10" width="536" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="express-body" value="Sirve React compilado, /api y los canales SSE." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="express">
+          <mxGeometry x="15" y="38" width="536" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelos" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#FFFFFF;strokeColor=#CFDAE4;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="api">
+          <mxGeometry x="24" y="181" width="156" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelos-title" value="Vuelos" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="vuelos">
+          <mxGeometry x="15" y="10" width="126" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="vuelos-body" value="Búsqueda, mapa inicial y lectura de ocupación." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="vuelos">
+          <mxGeometry x="15" y="38" width="126" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#EDF5FB;strokeColor=#BFD6EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="api">
+          <mxGeometry x="217" y="181" width="170" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-title" value="Reservas" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="reservas">
+          <mxGeometry x="15" y="10" width="140" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-body" value="FIFO por asiento, bloqueo, vencimiento y confirmación." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="15" y="38" width="140" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="actualizaciones" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#E8F6F3;strokeColor=#A9D8D2;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="api">
+          <mxGeometry x="423" y="181" width="167" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="actualizaciones-title" value="Actualizaciones" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#006C68;align=left;fontStyle=1;" vertex="1" parent="actualizaciones">
+          <mxGeometry x="15" y="10" width="137" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="actualizaciones-body" value="Difunde el cambio confirmado tras el commit." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="actualizaciones">
+          <mxGeometry x="15" y="38" width="137" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="database" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#F3EDFA;strokeColor=#D6C5EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1189" y="315" width="179" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="database-icon" value="" style="shape=cylinder3;boundedLbl=1;size=11;strokeWidth=1.5;fillColor=#FFFFFF;strokeColor=#5C398E;" vertex="1" parent="database">
+          <mxGeometry x="66" y="16" width="47" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="database-title" value="PostgreSQL" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="database">
+          <mxGeometry x="8" y="64" width="163" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="database-body" value="Inventario, bloqueos&lt;br&gt; y reservas" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=center;fontStyle=0;" vertex="1" parent="database">
+          <mxGeometry x="8" y="94" width="163" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="http" parent="1" source="react" target="express" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#175487;dashed=0;dashPattern=6 4;startArrow=none;endArrow=blockThin;startFill=1;endFill=1;exitX=0.999;exitY=0.22;entryX=0;entryY=0.49;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="http-label" value="HTTP · / y /api" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#175487;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="244" width="165" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="express-vuelos" parent="1" source="express" target="vuelos" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#526578;dashed=0;dashPattern=6 4;startArrow=none;endArrow=blockThin;startFill=1;endFill=1;exitX=0.138;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="express-reservas" parent="1" source="express" target="reservas" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#526578;dashed=0;dashPattern=6 4;startArrow=none;endArrow=blockThin;startFill=1;endFill=1;exitX=0.491;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="express-eventos" parent="1" source="express" target="actualizaciones" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#526578;dashed=0;dashPattern=6 4;startArrow=none;endArrow=blockThin;startFill=1;endFill=1;exitX=0.852;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="confirmada" parent="1" source="reservas" target="actualizaciones" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#006C68;dashed=0;dashPattern=6 4;startArrow=none;endArrow=blockThin;startFill=1;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" parent="1" source="api" target="database" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#5C398E;dashed=0;dashPattern=6 4;startArrow=none;endArrow=blockThin;startFill=1;endFill=1;exitX=1;exitY=0.595;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-label" value="Lecturas y escrituras" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#5C398E;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="363" width="144" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sse" parent="1" source="actualizaciones" target="react" edge="1" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.6;strokeColor=#006C68;dashed=0;dashPattern=6 4;startArrow=none;endArrow=blockThin;startFill=1;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.74;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="931" y="503" />
+              <mxPoint x="340" y="503" />
+              <mxPoint x="340" y="336" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sse-label" value="SSE · cambios de vuelo y asiento" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#006C68;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="443" y="477" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="order" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#EDF5FB;strokeColor=#BFD6EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="568" width="424" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="order-title" value="Orden de llegada" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#175487;align=left;fontStyle=1;" vertex="1" parent="order">
+          <mxGeometry x="15" y="10" width="394" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="order-body" value="La API ordena por vuelo y asiento. PostgreSQL toma la fila y aplica la transición en una transacción." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="order">
+          <mxGeometry x="15" y="38" width="394" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="duration" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#F3EDFA;strokeColor=#D6C5EA;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="492" y="568" width="424" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="duration-title" value="Vigencia del bloqueo" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#5C398E;align=left;fontStyle=1;" vertex="1" parent="duration">
+          <mxGeometry x="15" y="10" width="394" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="duration-body" value="El primero de dos plazos vence el bloqueo. Son 10 min desde la concesión o 3 min desde la última edición." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="duration">
+          <mxGeometry x="15" y="38" width="394" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="resync" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;html=1;fillColor=#E8F6F3;strokeColor=#A9D8D2;strokeWidth=1.25;dashed=0;dashPattern=5 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="942" y="568" width="426" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="resync-title" value="Reconexión" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fontColor=#006C68;align=left;fontStyle=1;" vertex="1" parent="resync">
+          <mxGeometry x="15" y="10" width="396" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="resync-body" value="Al abrir o reconectar SSE, la vista consulta por HTTP el estado vigente." style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;spacing=0;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#34495D;align=left;fontStyle=0;" vertex="1" parent="resync">
+          <mxGeometry x="15" y="38" width="396" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
