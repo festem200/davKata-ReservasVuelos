@@ -369,3 +369,7 @@ La consulta de Cali a Bogotá respondía con un error de destino porque faltaba 
 WebKit mostraba el selector de tarjeta a 23 píxeles de alto. Ahora comparte el borde y el foco de los campos del formulario y la flecha del selector de Ocupación. En WebKit, el selector y el campo de número de tarjeta midieron 44 píxeles a 375 y 1440 píxeles de ancho. Validamos crédito y débito. [T103](https://github.com/festem200/davKata-ReservasVuelos/issues/201)
 
 Pasaron TypeScript, la compilación, 49 pruebas de Node, 7 verificaciones del fixture, 29 pruebas de Chromium y 5 de WebKit. La base de demo de cada ambiente debe cargar el calendario actualizado para ofrecer los dos regresos nuevos. [Guía de validación](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md)
+
+## 3 de diciembre de 2026 | Preparación de la promoción a laboratorio y producción
+
+Antes de la promoción, la demo pública respondió con HTTP 400 al consultar Cali a Bogotá para el 17 de diciembre. El despliegue puede cargar el calendario del mes solicitado por `DEMO_CALENDAR_MONTH` después del rollout, usando el contenedor publicado y la conexión de la aplicación. La verificación de la promoción incluye consultar los regresos por HTTPS después de la carga. [Contrato de despliegue](despliegue-demo.md) · [Promoción a laboratorio](https://github.com/festem200/davKata-ReservasVuelos/pull/203)
