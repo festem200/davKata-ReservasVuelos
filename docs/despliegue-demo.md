@@ -27,3 +27,9 @@ Producción identifica el commit fuente de la promoción, verifica que su árbol
 de `main` y descarga el candidato de una ejecución exitosa de laboratory. Lo importa al registro
 sin cambiar el digest y despliega con una referencia `@sha256:`. La etiqueta estable registra
 la evidencia de la candidatura, las pruebas y el digest tras la verificación del despliegue.
+
+## Cuenta administrativa de demostración
+
+El flujo manual **Crear cuenta administrativa de DaviAir en producción** se ejecuta desde `main`. Usa la identidad de GKE del despliegue y ejecuta el provisionador en el contenedor de aplicación en servicio. La cuenta se llama `admin-daviair` y el provisionador crea una fila nueva. Si el usuario ya existe, la ejecución falla y conserva la credencial anterior.
+
+La contraseña se configura como secreto de ambiente `DAVIAIR_PRD_DEMO_PASSWORD` y se transmite por la entrada estándar de `kubectl exec`. PostgreSQL almacena el hash. Retira el secreto temporal cuando termine la ejecución. La verificación por HTTPS incluye abrir el panel de Ocupación con la cuenta y cerrar la sesión.
