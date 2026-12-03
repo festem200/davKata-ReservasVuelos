@@ -284,6 +284,12 @@ El ambiente se utilizará durante una jornada. Santiago queda como candidata pro
 
 Se preparó un primer incremento de Terraform para la red privada y el registro de imágenes. Quedan pendientes el estado remoto, la revisión del plan, GKE, PostgreSQL y la federación de identidad para Actions. La promoción seguirá `feature → integration → laboratory → main`, con producción después de integrar `laboratory` en `main`. [Infraestructura](../infra/README.md)
 
+Se agregó la definición de GKE Autopilot con nodos privados, Cloud NAT y PostgreSQL privado, protegidos contra eliminación accidental donde aplica. Las credenciales y el estado remoto se resuelven antes de aplicar; la configuración por sí sola no despliega la aplicación. [Infraestructura](../infra/README.md)
+
+Se preparó un bucket privado y versionado en Santiago para el estado remoto de Terraform de producción. Falta configurar la identidad federada y revisar el plan de infraestructura antes de aplicarlo.
+
+La configuración de bootstrap define federación OIDC restringida al repositorio y al ambiente `main`, sin llaves persistentes. Aún no se ha aplicado ni se han concedido permisos de despliegue a la cuenta. Terraform valida tanto la infraestructura como la identidad por separado. [Identidad](../infra/bootstrap/README.md)
+
 ## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
 
 Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.

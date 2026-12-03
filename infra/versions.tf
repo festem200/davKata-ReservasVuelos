@@ -1,6 +1,11 @@
 terraform {
   required_version = ">= 1.14.0, < 2.0.0"
 
+  backend "gcs" {
+    bucket = "kata-e1-reserva-vuelo-tfstate-662158291646"
+    prefix = "production"
+  }
+
   required_providers {
     google = {
       source  = "hashicorp/google"
