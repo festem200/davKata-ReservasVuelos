@@ -250,3 +250,9 @@ El siguiente avance implementa las migraciones, el flujo de compra y la sesión 
 ## 2 de diciembre de 2026 | Publicación de tareas en GitHub Projects
 
 Publicamos T055 a T085 como los issues #110 a #140 y verificamos las 31 tarjetas abiertas en `Todo`. Cada issue enlaza a su tarea del incremento y, cuando aplica, a la historia de usuario correspondiente. [Tablero](https://github.com/users/festem200/projects/2/views/1) · [Tareas del incremento](specs/reservas-vuelos/incrementos/experiencia-nacional/tasks.md)
+
+## 2 de diciembre de 2026 | Calendario de vuelos para la sustentación
+
+Comprobamos en la demo local tres salidas diarias de Bogotá a Medellín del 3 al 31 de diciembre. En Chromium elegimos un vuelo del 31 y abrimos su mapa. Las otras cinco rutas de referencia no alcanzaron tres salidas diarias en las fechas consultadas.
+
+FR-023 y SC-010 fijan un mínimo de tres horarios simulados, con cupo inicial para dos pasajeros, por día y por cada uno de los seis trayectos durante todo diciembre de 2026. Precisamos la prueba de recarga, el trabajo del cargador y la validación en navegador en T056, T063 y T084. La ampliación queda pendiente de implementar. [Especificación](specs/reservas-vuelos/spec.md#functional-requirements) · [Carga mensual en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/117)

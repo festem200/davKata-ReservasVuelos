@@ -86,6 +86,7 @@ El usuario puede buscar vuelos nacionales por origen, destino, fechas y número 
 - Al elegir el origen, el destino muestra los trayectos habilitados desde él. Al cambiar el origen se conserva un destino compatible y se limpia uno incompatible. Antes de buscar se exige seleccionar dos aeropuertos distintos y una fecha válida. Si la ruta es válida y no tiene salidas ese día, el formulario conserva los filtros y permite cambiar la fecha.
 - En solo ida se elige una salida y se pasa a pasajeros. En ida y regreso, tras elegir la ida se elige el trayecto inverso en la fecha solicitada, con salida posterior a la llegada de la ida. Cada tramo debe poder atender el número de pasajeros. Si falta un tramo o pierde elegibilidad, se muestra qué elección cambiar antes de avanzar.
 - El conjunto de demostración ofrece varios orígenes y destinos colombianos. Usa referencias históricas públicas para lugares y rutas e identifica como simulados los horarios, las tarifas y los cupos. Repetir la carga conserva las salidas, los estados y las reservas existentes sin duplicados.
+- En el ambiente de demostración, la persona puede buscar cualquiera de los seis trayectos de referencia en una fecha de diciembre de 2026. Si todavía no han partido las primeras salidas de esa fecha y se usa el inventario inicial, encuentra al menos tres vuelos distintos y puede elegir uno.
 - La portada muestra el buscador y, debajo, destinos nacionales ilustrados y una campaña de ejemplo como Black Friday. La campaña se identifica como simulada. Si se incluyen noticias, muestran fuente y fecha. La búsqueda sigue disponible si falla una imagen.
 
 ### HU-04 Consultar la ocupación del vuelo
@@ -145,6 +146,7 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 - **FR-020 · HU-03.** Presentar antes del pago los tramos, pasajeros, asignaciones y el total simulado en COP, con los cargos desglosados. Tras la confirmación, mostrar el código y los boletos vinculados a los pasajeros y sus tramos. Repetir una confirmación no crea reservas ni boletos adicionales.
 - **FR-021 · HU-04.** Exigir una sesión administrativa vigente para la portada del panel, los enlaces directos, los datos y las actualizaciones en vivo del panel. Permitir iniciar y cerrar sesión, e impedir el acceso desde una sesión anónima, compradora, vencida o cerrada.
 - **FR-022 · HU-04.** Al consultar el vuelo en el panel, mostrar su cabina y sus totales en un mismo estado, sin datos de pasajeros ni de pago. Aplicar transiciones en vivo, identificar cuando la conexión se pierde y recuperar juntos mapa y totales al reconectar. Al cambiar de vuelo, conservar solo los datos y los eventos del nuevo vuelo.
+- **FR-023 · HU-01.** En el ambiente de demostración, programar al menos tres salidas simuladas con horarios diferentes por cada trayecto de referencia de FR-015 y por día calendario del 1 al 31 de diciembre de 2026, inclusive, en la zona horaria del origen. Cada salida nueva tiene tarifa en COP e inventario inicial para al menos dos pasajeros. La búsqueda y la selección conservan los filtros de vigencia y disponibilidad.
 
 ### Key Entities
 
@@ -172,6 +174,7 @@ El administrador inicia sesión para elegir un vuelo nacional y consultar los to
 - **SC-007 · HU-02, HU-03.** En un viaje de dos pasajeros de ida y regreso se eligen cuatro plazas distintas por su par vuelo y asiento. Un conflicto parcial en cualquiera deja cero bloqueos nuevos. Cuando todas son elegibles se obtiene una sola confirmación con las cuatro asignaciones, dos boletos y cero cobros o notificaciones externas. Repetir la confirmación no aumenta esos conteos.
 - **SC-008 · HU-04.** Un administrador observa tres transiciones consecutivas de una plaza y, para cada una, el estado de la celda y los tres totales coinciden. El panel recupera una transición que ocurrió durante una desconexión. Las visitas anónimas, compradoras o con sesión revocada reciben cero datos o eventos administrativos.
 - **SC-009 · HU-01.** El buscador sigue utilizable en escritorio y teléfono, con al menos dos destinos ilustrados y una campaña identificada como demostración. Si una imagen no carga, se puede completar la búsqueda.
+- **SC-010 · HU-01.** Con el ambiente de demostración recién cargado y el reloj anterior a la primera salida del mes, las 186 combinaciones de trayecto y fecha de diciembre muestran al menos tres salidas a distintas horas para dos pasajeros. Se puede elegir una salida el 31 de diciembre en el navegador. Al avanzar el reloj dentro de ese mismo día, las salidas que ya pasaron dejan de estar disponibles. Una segunda carga del mes aporta cero duplicados y conserva los estados, las plazas y las reservas previas.
 
 ## Assumptions
 
