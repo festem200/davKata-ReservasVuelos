@@ -18,6 +18,23 @@ a { color: var(--marca); }
 .cabecera .contenedor { display: flex; align-items: center; gap: 1.25rem; min-height: 4rem; }
 .cabecera a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 700; }
 .cabecera a:hover { text-decoration: underline; }
+.cabecera .cabecera-sesion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .45rem clamp(.68rem, 2.3vw, 1.1rem);
+  color: white;
+  background: var(--marca);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cabecera .cabecera-sesion:hover:not(:disabled) { background: #881127; text-decoration: none; }
+.cabecera .cabecera-sesion:disabled { opacity: .75; }
+.cabecera-error { margin-block: .2rem .7rem; }
 .saltar { position: absolute; z-index: 1; transform: translateY(-150%); background: white; padding: .6rem 1rem; }
 .saltar:focus { transform: translateY(0); }
 main.contenedor { padding-block: clamp(1.25rem, 4vw, 3rem); }
@@ -25,6 +42,14 @@ h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.035em; line-heigh
 button, input, select { font: inherit; min-height: 44px; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
+:where(.principal, .secundario, .enlace-accion) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  line-height: 1.3;
+}
+.icono-ui { inline-size: 1.1rem; block-size: 1.1rem; flex: none; }
 .principal {
   padding: .6rem 1.15rem;
   border: 1px solid transparent;
@@ -72,7 +97,8 @@ input, select {
 @media (min-width: 58rem) { .filtros { grid-template-columns: 1fr 1fr 1.25fr auto; } }
 .selector label { display: block; margin-bottom: .35rem; font-weight: 650; }
 .campo-desplegable { display: grid; position: relative; min-inline-size: 0; }
-.campo-desplegable select { appearance: none; padding-inline-end: 2.5rem; }
+.campo-desplegable :is(input, select) { padding-inline-end: 2.5rem; }
+.campo-desplegable select { appearance: none; }
 .campo-desplegable::after {
   content: "";
   position: absolute;
@@ -85,10 +111,6 @@ input, select {
   transform: translateY(-65%) rotate(45deg);
   pointer-events: none;
 }
-@media (forced-colors: active) {
-  .campo-desplegable select { appearance: auto; }
-  .campo-desplegable::after { display: none; }
-}
 .ocupacion-distribucion {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -98,6 +120,13 @@ input, select {
 }
 .ocupacion-informacion { grid-area: informacion; display: grid; gap: .85rem; min-inline-size: 0; max-width: 32rem; }
 .ocupacion-informacion .panel { max-width: none; padding: clamp(.9rem, 2.4vw, 1.4rem); }
+.filtros-ocupacion { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: .7rem; }
+.ocupacion-buscar-vuelo { grid-column: 1 / -1; }
+.selector .ocupacion-fecha { display: grid; gap: .35rem; margin: 0; }
+.filtros-ocupacion .secundario:disabled { color: #806d76; background: #fbf6f6; }
+@media (min-width: 38rem) {
+  .filtros-ocupacion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .ocupacion-detalle h2 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.65rem); overflow-wrap: anywhere; }
 .ocupacion-trayecto { margin: .3rem 0; color: #871330; font-weight: 750; }
 .ocupacion-horario { margin-block: .75rem; font-size: .9rem; }
@@ -115,7 +144,7 @@ input, select {
     grid-template-areas: "cabina informacion";
   }
 }
-@media (min-width: 56rem) and (min-height: 42rem) {
+@media (min-width: 56rem) and (min-height: 48rem) {
   .ocupacion-informacion { position: sticky; inset-block-start: 1rem; }
 }
 .cabecera nav { margin-left: auto; }
@@ -190,8 +219,9 @@ input, select {
 .campos-busqueda input { max-inline-size: 100%; }
 .campos-busqueda label { display: grid; gap: .3rem; font-weight: 700; }
 .campos-busqueda .principal { align-self: end; }
-.campo-aeropuerto { position: relative; min-width: 0; }
-.campo-aeropuerto > input { margin-top: .3rem; }
+.selector-sugerencias { position: relative; min-width: 0; }
+.entrada-sugerencias { display: block; }
+.campo-aeropuerto .entrada-sugerencias { margin-top: .3rem; }
 .sugerencias { list-style: none; margin: .25rem 0 0; padding: .35rem; position: absolute; z-index: 5; inline-size: 100%; max-height: 17rem; overflow-y: auto; background: white; border: 1px solid var(--borde); border-radius: .6rem; box-shadow: 0 .8rem 1.5rem #591c2c20; }
 .sugerencias > li { display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding: .6rem; border-radius: .35rem; min-height: 44px; }
 .sugerencias > li[role="option"] { cursor: pointer; }
@@ -212,9 +242,7 @@ input, select {
 .campana-demo { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 1rem; color: #fff; background: #7e1030; border-radius: .75rem; padding: .9rem 1.1rem; }
 .campana-demo strong { font-size: 1.3rem; }
 .secundario { background: white; border: 1px solid var(--borde); border-radius: .45rem; padding: .5rem .8rem; color: #8f1c37; font-weight: 650; }
-.nacionales h1 { margin: .9rem 0 .4rem; }
 .vuelo-nacional { display: grid; gap: .75rem; align-items: center; }
-.horario { font-size: clamp(1.15rem, 4vw, 1.55rem); }
 .precio-vuelo { display: flex; gap: .65rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .error-campo { display: block; color: #922729; }
 .viaje { max-width: 57rem; }
@@ -387,7 +415,22 @@ input, select {
 .plazas-sin-fila { display: flex; flex-wrap: wrap; gap: .4rem; }
 .plazas-sin-fila > div { min-width: 3rem; }
 .lista-pasajeros { list-style: none; padding: 0; }
-.lista-pasajeros button { text-align: start; inline-size: 100%; overflow-wrap: anywhere; }
+.lista-pasajeros .tarjeta-pasajero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: stretch;
+  gap: .65rem;
+  text-align: start;
+  inline-size: 100%;
+  padding: .6rem;
+  overflow-wrap: anywhere;
+}
+.avatar-pasajero { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; border-radius: .85rem; color: #95213a; background: #f9e2e7; }
+.tarjeta-pasajero[aria-pressed="true"] { background: #fff4f6; }
+.tarjeta-pasajero[aria-pressed="true"] .avatar-pasajero { color: #fff; background: var(--marca); }
+.identidad-pasajero { display: grid; gap: .18rem; }
+.identidad-pasajero small { color: #68535b; font-size: .72rem; }
+.identidad-pasajero strong { color: #481f2c; font-size: .92rem; }
 .lista-pasajeros p { font-size: .9rem; margin-block: .3rem .65rem; }
 @media (min-width: 48rem) {
   .vista-cabina { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "guia guia" "plano viajeros" "plano acciones"; }
@@ -400,10 +443,8 @@ input, select {
   .cabina-cuadricula { --ancho-minimo-plaza: 1.7rem; gap: .16rem; }
 }
 
-.encabezado-panel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1rem; margin-block-end: 1.4rem; }
-.encabezado-panel h1 { margin: 0; }
 .etiqueta-campo { display: inline-flex; align-items: center; gap: .35rem; }
-.icono-campo { width: 1rem; height: 1rem; color: #9c2440; flex: 0 0 auto; }
+.etiqueta-campo .icono-ui { inline-size: 1rem; block-size: 1rem; color: #9c2440; }
 
 .marca-daviair {
   display: inline-flex;
@@ -417,23 +458,11 @@ input, select {
 }
 .marca-daviair-air { color: var(--marca); }
 .marca-daviair-icono {
-  display: grid;
-  place-items: center;
   flex: 0 0 auto;
   inline-size: 1.65em;
   block-size: 1.65em;
-  border-radius: .47em;
-  background: linear-gradient(147deg, #d92141, #a20c25);
+  background: url('/favicon.svg') center / contain no-repeat;
 }
-.marca-daviair-icono::before {
-  content: "";
-  inline-size: .95em;
-  block-size: .95em;
-  background: white;
-  transform: rotate(37deg);
-  clip-path: polygon(47% 3%, 53% 3%, 58% 11%, 58% 34%, 96% 63%, 96% 73%, 58% 57%, 58% 78%, 73% 89%, 73% 96%, 50% 86%, 27% 96%, 27% 89%, 42% 78%, 42% 57%, 4% 73%, 4% 63%, 42% 34%, 42% 11%);
-}
-.cabecera [aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
 
 .ingreso-daviair {
   display: grid;
@@ -551,3 +580,163 @@ input, select {
   .foto-destino::before { transition: transform 380ms cubic-bezier(.2, .7, .3, 1); }
   .tarjetas-destino article:hover .foto-destino::before { transform: scale(1.045); }
 }
+
+.confirmacion-viaje { display: grid; gap: clamp(1rem, 2.7vw, 1.65rem); }
+.confirmacion-portada {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  min-block-size: clamp(15rem, 27vw, 21rem);
+  padding: clamp(1.15rem, 5vw, 3rem);
+  border-radius: 1.4rem;
+  color: #fff;
+  background: #60132f linear-gradient(95deg, #420b25f7 5%, #54132bdc 42%, #4b112a41 100%);
+  background-image: linear-gradient(95deg, #420b25f7 5%, #54132bdc 42%, #4b112a41 100%), url('./imagenes/portada-daviair.jpg');
+  background-position: center, center 59%;
+  background-size: cover;
+}
+.confirmacion-portada h1 { max-inline-size: 15ch; margin: 0; font-size: clamp(2rem, 6vw, 4rem); text-wrap: balance; }
+.confirmacion-portada p { max-inline-size: 35ch; margin: .65rem 0 1.25rem; color: #ffe0e6; }
+.confirmacion-referencia {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .55rem;
+  padding: .55rem .8rem;
+  border: 1px solid #ffffff77;
+  border-radius: .6rem;
+  background: #35101a91;
+}
+.confirmacion-referencia strong { letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.confirmacion-distribucion, .confirmacion-boletos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+.confirmacion-viaje .panel, .pago-viaje .panel { max-inline-size: none; min-inline-size: 0; padding: clamp(.95rem, 2.4vw, 1.4rem); }
+.confirmacion-viaje h2, .pago-distribucion h2 { margin-block: 0 .85rem; line-height: 1.2; font-size: clamp(1.15rem, 2.5vw, 1.45rem); }
+.confirmacion-comprobante h2, .confirmacion-boleto h2 { display: flex; align-items: center; gap: .5rem; }
+.confirmacion-comprobante h2 .icono-ui, .confirmacion-boleto h2 .icono-ui { color: var(--marca); }
+.tarjeta-trayecto { padding: .8rem; border: 1px solid #efdbdf; border-radius: .8rem; }
+.tarjeta-trayecto + .tarjeta-trayecto { margin-block-start: .65rem; }
+.tarjeta-trayecto h3 { margin: 0 0 .7rem; font-size: .86rem; color: #86162d; }
+.trayecto-extremos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(1.75rem, .65fr) minmax(0, 1fr); align-items: center; gap: .35rem; }
+.trayecto-extremos > div:not(.trayecto-linea) { display: grid; gap: .2rem; overflow-wrap: anywhere; line-height: 1.3; }
+.trayecto-extremos > :last-child { text-align: end; }
+.trayecto-extremos span, .trayecto-extremos time { color: #68535b; font-size: .78rem; }
+.trayecto-extremos strong { font-size: clamp(.93rem, 2.2vw, 1.25rem); }
+.trayecto-linea { position: relative; display: grid; align-items: center; min-block-size: 1.8rem; }
+.trayecto-linea::before { content: ""; border-block-start: 2px dashed #ce8a99; }
+.trayecto-avion { position: absolute; inset-inline: .3rem; display: flex; justify-content: center; }
+.trayecto-avion .icono-ui { color: #a91834; background: #fff; border-radius: 50%; inline-size: 1.25rem; block-size: 1.25rem; transform: rotate(27deg); }
+.confirmacion-importes { margin: 0; }
+.confirmacion-importes div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .75rem; padding: .55rem 0; }
+.confirmacion-importes dt { overflow-wrap: anywhere; }
+.confirmacion-importes dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.confirmacion-importes .confirmacion-total { border-block-start: 1px solid var(--borde); margin-block-start: .45rem; color: #871330; font-size: 1.18rem; font-weight: 750; }
+.confirmacion-boleto p { margin: 0 0 .65rem; }
+.confirmacion-boleto ul { list-style: none; margin: 0; padding: 0; }
+.confirmacion-boleto li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .75rem; border-block-start: 1px solid #efdbdf; padding-block: .55rem; }
+.confirmacion-boleto .codigo { font-variant-numeric: tabular-nums; }
+.confirmacion-viaje > .enlace-accion { justify-self: start; }
+@media (min-width: 48rem) {
+  .confirmacion-distribucion { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .confirmacion-boletos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trayecto-avion[data-animado] { animation: vuelo-confirmado 1.1s ease-out both; }
+}
+@keyframes vuelo-confirmado {
+  from { transform: translateX(-40%); }
+  to { transform: translateX(40%); }
+}
+
+.pago-viaje { display: grid; gap: clamp(.9rem, 2.5vw, 1.45rem); }
+.pago-cabecera {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 2vw, 1.1rem);
+  padding: clamp(1rem, 3vw, 1.65rem);
+  min-block-size: 6rem;
+  border-radius: 1.25rem;
+  color: #fff;
+  background: #65152f linear-gradient(100deg, #4b0b29f7 20%, #671430ba 58%, #61132a62) center / cover;
+  background-image: linear-gradient(100deg, #4b0b29f7 20%, #671430ba 58%, #61132a62), url('./imagenes/portada-daviair.jpg');
+  background-position: center, center 49%;
+}
+.pago-cabecera h1 { margin: 0; }
+.pago-marca { display: grid; place-items: center; flex: none; inline-size: 2.6rem; block-size: 2.6rem; border: 1px solid #ffffff69; border-radius: .75rem; background: #ffffff22; }
+.pago-marca .icono-ui { inline-size: 1.3rem; block-size: 1.3rem; }
+.pago-distribucion, .pago-columna { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .95rem; }
+.pago-distribucion h2 { display: flex; align-items: center; gap: .5rem; }
+.pago-distribucion h2 .icono-ui, .pago-plazos h2 .icono-ui { color: var(--marca); }
+.pago-resumen .tarjeta-trayecto { background: #fffcfc; }
+.pago-asignaciones { display: grid; gap: .45rem; margin: .8rem 0 0; padding: .7rem 0 0; list-style: none; border-block-start: 1px solid #f0dee2; }
+.pago-asignaciones li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .55rem; font-size: .88rem; }
+.pago-pasajero { display: inline-flex; align-items: center; gap: .4rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.pago-pasajero .icono-ui { inline-size: 1rem; block-size: 1rem; color: #98243b; }
+.pago-asiento { padding: .2rem .45rem; border-radius: .4rem; background: #f9e7ec; color: #86162d; font-size: .8rem; font-weight: 700; }
+.pago-importe-tramo { margin-block: .65rem 0; font-size: .82rem; color: #68535b; }
+.pago-importes { margin-block: .95rem 0; }
+.pago-importes div, .pago-importe-tramo div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .5rem; align-items: baseline; }
+.pago-importes dd, .pago-importe-tramo dd, .pago-plazos dd { margin: 0; font-weight: 700; }
+.pago-importes dd, .pago-importe-tramo dd { white-space: nowrap; }
+.pago-importes > div:first-child { padding-inline: .15rem; font-size: .88rem; color: #68535b; }
+.pago-total { margin-block-start: .55rem; padding: .7rem .8rem; border: 1px solid #ebcad4; border-radius: .65rem; background: #fbebee; color: #7f1530; font-weight: 750; }
+.pago-total dd { font-size: clamp(1.16rem, 3vw, 1.55rem); font-variant-numeric: tabular-nums; }
+.pago-plazos dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .55rem; margin: 0; }
+.pago-plazos dl div { display: grid; gap: .2rem; padding: .55rem .65rem; border-radius: .6rem; background: #faf1f2; font-size: .85rem; overflow-wrap: anywhere; }
+.pago-plazos dt { color: #68535b; }
+.pago-tarjeta { container: tarjeta-pago / inline-size; }
+.pago-tarjeta .formulario { grid-template-columns: minmax(0, 1fr); gap: .85rem .7rem; }
+.pago-tarjeta .principal { grid-column: 1 / -1; }
+@container tarjeta-pago (min-width: 19rem) {
+  .pago-tarjeta .formulario { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 53rem) {
+  .pago-distribucion { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+
+.resultados-portada {
+  --imagen-resultados: url('./imagenes/portada-daviair.jpg');
+  display: grid;
+  gap: .65rem;
+  justify-items: start;
+  padding: clamp(1rem, 4vw, 2.35rem);
+  border-radius: 1.2rem;
+  color: #fff;
+  background-color: #65152f;
+  background-image: linear-gradient(95deg, #430b26fa 3%, #59142edc 43%, #350b245a 100%), var(--imagen-resultados);
+  background-position: center, center 50%;
+  background-size: cover;
+}
+.resultados-portada[data-destino="CTG"] { --imagen-resultados: url('./imagenes/cartagena.jpg'); }
+.resultados-portada[data-destino="MDE"] { --imagen-resultados: url('./imagenes/medellin.jpg'); }
+.resultados-portada h1 { margin: .25rem 0 0; font-size: clamp(1.85rem, 5.2vw, 3.5rem); }
+.resultados-portada :focus-visible { outline-color: #fff; }
+.resultados-acciones { display: flex; flex-wrap: wrap; gap: .45rem; }
+.resultados-acciones .secundario { border-color: #ffffff78; background: #3b0e246e; color: #fff; }
+.resultados-acciones .secundario:hover { background: #3b0e24ba; }
+.resultados-ruta, .resultados-datos { display: flex; align-items: center; flex-wrap: wrap; margin: 0; }
+.resultados-ruta { gap: .4rem .65rem; font-size: clamp(1rem, 3vw, 1.45rem); }
+.resultados-ruta > span, .resultados-datos > span { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+.resultados-ruta small, .resultados-datos { color: #ffe3e9; }
+.resultados-ruta small { font-size: .75em; }
+.resultados-datos { gap: .4rem 1rem; font-size: .9rem; }
+.resultados.nacionales > .ayuda:last-of-type { margin-block-end: .7rem; }
+.horario-nacional { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .65rem; align-items: start; margin: 0 0 .5rem; }
+.horario-nacional:has(.duracion-nacional) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.horario-nacional dt { color: #68535b; font-size: .77rem; }
+.horario-nacional dd { margin: .1rem 0 0; font-size: clamp(.92rem, 2.3vw, 1.4rem); font-weight: 750; line-height: 1.3; }
+.horario-nacional .duracion-nacional { padding-inline: .25rem; text-align: center; }
+.horario-nacional .duracion-nacional dd { color: #8b2039; font-size: .85rem; white-space: nowrap; }
+.vuelo-nacional .estado-vuelo-nacional { display: inline-flex; align-items: center; gap: .35rem; padding: .18rem .45rem; border-radius: .35rem; background: #fbecf0; color: #7a2035; }
+.estado-vuelo-nacional .icono-ui { inline-size: .85rem; block-size: .85rem; }
+.vuelo-nacional .precio-vuelo strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 37.99rem) {
+  .resultados-portada { background-image: linear-gradient(105deg, #430b26fc 5%, #57132fc7 72%, #4f0e2a92 100%), var(--imagen-resultados); }
+  .vuelo-nacional .precio-vuelo { border-block-start: 1px solid #efdbdf; padding-block-start: .65rem; }
+}
+@media (min-width: 38rem) { .horario-nacional { max-inline-size: 21rem; } }
+.viaje-elegido { margin-block: 0 1.1rem; }
+.viaje-elegido h2 { display: flex; align-items: center; gap: .45rem; margin-block: 0 .75rem; font-size: clamp(1.15rem, 2.4vw, 1.35rem); }
+.viaje-elegido h2 .icono-ui { color: var(--marca); }
+.viaje-elegido-tramos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .65rem; }
+.viaje-elegido-tramos .tarjeta-trayecto { margin: 0; background: #fffcfc; }
+.viaje-elegido-tramos .secundario { margin-block-start: .75rem; }

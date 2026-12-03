@@ -15,7 +15,7 @@ migraciones compatibles y pruebas en rojo antes de cada cambio.
 | Aspecto | Decisión |
 | --- | --- |
 | Plataforma | React y TypeScript con Vite. Monolito modular Node.js 24, Express y PostgreSQL 18. |
-| Datos | Catálogo colombiano derivado de Aerocivil y calendario sintético repetible por mes. Diciembre de 2026 cubre al menos tres horarios diarios en cada uno de los seis trayectos de referencia, con una cabina comercial Airbus A320 de 180 plazas por salida. |
+| Datos | Catálogo colombiano derivado de Aerocivil y calendario sintético repetible por mes. La carga de demo completa el sentido inverso de cada par y usa las mismas claves de aeropuerto. Diciembre de 2026 cubre al menos tres horarios diarios en los ocho trayectos, con una cabina comercial Airbus A320 de 180 plazas por salida. La ampliación se aplica al recargar el mes y conserva las salidas existentes. |
 | Sesiones | Identidad existente del comprador. Identidad y sesión administrativa independientes y revocables. |
 | Comunicación | HTTP para operaciones e instantáneas, SSE para cambios persistidos. |
 | Concurrencia | Una instancia de recepción según la constitución. Admisión FIFO común de intentos de inicio de pago. |

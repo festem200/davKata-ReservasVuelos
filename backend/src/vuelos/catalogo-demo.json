@@ -4,7 +4,7 @@
     "entidad": "Aeronáutica Civil de Colombia",
     "licencia": "CC BY-SA 4.0",
     "fechaConsulta": "2026-12-02",
-    "seleccion": "Pares observados de tráfico nacional con ambos aeropuertos en Colombia. Los trayectos se usan como referencia histórica.",
+    "seleccion": "Pares de aeropuertos colombianos tomados como referencia histórica. La oferta de demostración incluye salidas simuladas en ambos sentidos.",
     "simulados": [
       "fechas",
       "horarios",
@@ -70,8 +70,16 @@
       "destino": "CLO"
     },
     {
+      "origen": "CLO",
+      "destino": "BOG"
+    },
+    {
       "origen": "MDE",
       "destino": "CTG"
+    },
+    {
+      "origen": "CTG",
+      "destino": "MDE"
     }
   ]
 }

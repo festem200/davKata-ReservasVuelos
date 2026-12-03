@@ -89,5 +89,10 @@ jobs:
           sed "s|southamerica-west1-docker.pkg.dev/kata-e1-reserva-vuelo/reservas-demo/app:pending|$IMAGE|" k8s/production/app.yaml | kubectl apply -f -
           kubectl apply -f k8s/production/ingress.yaml
           kubectl rollout status deployment/reservas -n default --timeout=5m
+      - name: Cargar calendario de demostración
+        if: vars.DEMO_CALENDAR_MONTH != ''
+        env:
+          DEMO_CALENDAR_MONTH: ${{ vars.DEMO_CALENDAR_MONTH }}
+        run: kubectl exec -n default deployment/reservas -c reservas -- node backend/src/demo.ts "$DEMO_CALENDAR_MONTH"
       - name: Verificar HTTPS
         run: curl --fail --silent --show-error --retry 30 --retry-delay 10 --retry-all-errors --max-time 10 https://136-81-86-56.sslip.io/ > /dev/null

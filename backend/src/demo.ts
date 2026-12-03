@@ -39,9 +39,15 @@ try {
           ('BOG','CLO','L101',time '08:00',160000,65),
           ('BOG','CLO','L102',time '13:00',175000,65),
           ('BOG','CLO','L103',time '18:00',190000,65),
+          ('CLO','BOG','L201',time '09:30',160000,65),
+          ('CLO','BOG','L202',time '14:30',175000,65),
+          ('CLO','BOG','L203',time '19:40',190000,65),
           ('MDE','CTG','N101',time '08:15',170000,75),
           ('MDE','CTG','N102',time '12:50',190000,75),
-          ('MDE','CTG','N103',time '17:40',210000,75)
+          ('MDE','CTG','N103',time '17:40',210000,75),
+          ('CTG','MDE','N201',time '10:00',170000,75),
+          ('CTG','MDE','N202',time '14:30',190000,75),
+          ('CTG','MDE','N203',time '19:30',210000,75)
       ), horarios AS (
         SELECT prefijo || '-' || to_char(fecha, 'YYYYMMDD') AS vuelo_id, p.*,
           (fecha + hora) AT TIME ZONE a.zona_horaria AS salida
@@ -90,7 +96,7 @@ try {
     `, [mes ? mes + '-01' : null]);
     return resumen;
   });
-  console.log('%s | %d salidas programadas en seis rutas (%d nuevas, %d cabinas anteriores ampliadas).',
+  console.log('%s | %d salidas programadas (%d nuevas, %d cabinas anteriores ampliadas).',
     calendario.mes, calendario.vuelos, calendario.nuevos, calendario.cabinasAmpliadas);
 } finally {
   await pool.end();

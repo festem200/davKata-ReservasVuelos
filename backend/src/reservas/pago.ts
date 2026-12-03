@@ -39,12 +39,13 @@ export function servicioDePago(pool: Pool, ahora: Reloj, publicar: PublicarAsien
         comprobarBloqueo(actual, salida, instante);
         const codigoReserva = 'RV-' + randomUUID().toUpperCase();
         const confirmadaEn = new Date(instante);
-        await cliente.query(`
+        const { rows: [{ referencia }] } = await cliente.query<{ referencia: string }>(`
           INSERT INTO reservas (codigo_reserva, bloqueo_id, vuelo_id, asiento_id, confirmada_en)
           VALUES ($1,$2,$3,$4,$5)
+          RETURNING referencia
         `, [codigoReserva, bloqueoId, vueloId, asientoId, confirmadaEn]);
         await cliente.query("UPDATE bloqueos SET estado='consumido', finalizado_en=$2 WHERE bloqueo_id=$1", [bloqueoId, confirmadaEn]);
-        return { codigoReserva, vueloId, asientoId, estado: 'ocupado' as const };
+        return { codigoReserva, referencia, vueloId, asientoId, estado: 'ocupado' as const };
       });
       const { vueloId, asientoId, estado } = boleto;
       publicar({ vueloId, asientoId, estado });
@@ -56,24 +57,24 @@ export function servicioDePago(pool: Pool, ahora: Reloj, publicar: PublicarAsien
 
 export function servicioPagoViaje(pool: Pool, ahora: Reloj, publicar: PublicarAsiento, actualizarPlazos: () => void) {
   async function leerConfirmacion(cliente: PoolClient, id: string): Promise<ConfirmacionViaje> {
-    const { rows: [confirmacion] } = await cliente.query<{ codigoConfirmacion: string; totalCOP: string }>(`
-      SELECT codigo_confirmacion AS "codigoConfirmacion", total_cop AS "totalCOP"
+    const { rows: [confirmacion] } = await cliente.query<{ codigoConfirmacion: string; referencia: string; totalCOP: string }>(`
+      SELECT codigo_confirmacion AS "codigoConfirmacion", referencia, total_cop AS "totalCOP"
       FROM confirmaciones_viaje WHERE itinerario_id=$1
     `, [id]);
     if (!confirmacion) throw new ErrorPublico('RECURSO_NO_ENCONTRADO');
-    const { rows: reservas } = await cliente.query<Asignacion & { codigoReserva: string; nombre: string; apellidos: string }>(`
-      SELECT r.codigo_reserva AS "codigoReserva", p.nombre, p.apellidos, p.orden AS "pasajeroOrden",
+    const { rows: reservas } = await cliente.query<Asignacion & { codigoReserva: string; referencia: string; nombre: string; apellidos: string }>(`
+      SELECT r.codigo_reserva AS "codigoReserva", r.referencia, p.nombre, p.apellidos, p.orden AS "pasajeroOrden",
         r.vuelo_id AS "vueloId", r.asiento_id AS "asientoId"
       FROM reservas r JOIN pasajeros p ON (p.itinerario_id,p.orden)=(r.itinerario_id,r.pasajero_orden)
       WHERE r.itinerario_id=$1 ORDER BY p.orden, r.vuelo_id
     `, [id]);
     const boletos = new Map<number, ConfirmacionViaje['boletos'][number]>();
-    for (const { codigoReserva, nombre, apellidos, pasajeroOrden, vueloId, asientoId } of reservas) {
+    for (const { codigoReserva, referencia, nombre, apellidos, pasajeroOrden, vueloId, asientoId } of reservas) {
       const boleto = boletos.get(pasajeroOrden) ?? { pasajeroOrden, nombre, apellidos, asignaciones: [] };
-      boleto.asignaciones.push({ codigoReserva, vueloId, asientoId });
+      boleto.asignaciones.push({ codigoReserva, referencia, vueloId, asientoId });
       boletos.set(pasajeroOrden, boleto);
     }
-    return { codigoConfirmacion: confirmacion.codigoConfirmacion, totalCOP: Number(confirmacion.totalCOP),
+    return { codigoConfirmacion: confirmacion.codigoConfirmacion, referencia: confirmacion.referencia, totalCOP: Number(confirmacion.totalCOP),
       boletos: [...boletos.values()] };
   }
 
@@ -104,7 +105,10 @@ export function servicioPagoViaje(pool: Pool, ahora: Reloj, publicar: PublicarAs
         if (bloqueosActivos !== resumen.asignaciones.length || !bloqueosActivos) throw new ErrorPublico('BLOQUEO_NO_VIGENTE');
         const codigo = 'VJ-' + randomUUID().toUpperCase();
         const fecha = new Date(instante);
-        await cliente.query('INSERT INTO confirmaciones_viaje VALUES ($1,$2,$3,$4)', [id, codigo, resumen.totalCOP, fecha]);
+        await cliente.query(`
+          INSERT INTO confirmaciones_viaje (itinerario_id, codigo_confirmacion, total_cop, confirmada_en)
+          VALUES ($1,$2,$3,$4)
+        `, [id, codigo, resumen.totalCOP, fecha]);
         const finalizadas = await cliente.query(`
           INSERT INTO reservas (codigo_reserva,bloqueo_id,vuelo_id,asiento_id,confirmada_en,itinerario_id,pasajero_orden)
           SELECT 'RV-' || upper(gen_random_uuid()::text), bloqueo_id, vuelo_id, asiento_id, $2, itinerario_id, pasajero_orden

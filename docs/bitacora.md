@@ -343,3 +343,35 @@ La fase roja confirmó que el borrador aceptaba cédulas repetidas y permitía b
 Retiramos **Ir a la fila** de la cabina de compra y la lógica de salto asociada. Se puede recorrer el mapa con desplazamiento y teclado. Las letras de las columnas permanecen visibles al recorrer las filas.
 
 La prueba inicial encontró el selector dentro del mapa de compra. La versión corregida permitió llegar hasta 30F y elegir la plaza con el teclado a 320 y 1440 píxeles, sin desbordamiento horizontal. Pasaron TypeScript y 24 pruebas de Chromium. [T091 en GitHub](https://github.com/festem200/davKata-ReservasVuelos/issues/177)
+
+## 3 de diciembre de 2026 | Iconos, búsqueda de Ocupación y comprobante de viaje
+
+Añadimos avatares de perfil a la selección de pasajeros e iconos de línea junto a las etiquetas de los formularios y las acciones. La cabina destaca al pasajero activo y conserva su nombre accesible. Ocupación usa el mismo patrón de sugerencias que el buscador público, separa el número del vuelo de la fecha y permite combinar filtros por origen, destino y fecha sin cambiar el vuelo actual hasta hacer una selección. La verificación con Cali mostró que el catálogo de orígenes excluía algunos destinos. El panel y la confirmación consultan ahora ambos tipos de aeropuerto. [Iconos](https://github.com/festem200/davKata-ReservasVuelos/issues/180) · [Filtros](https://github.com/festem200/davKata-ReservasVuelos/issues/184)
+
+Agregamos referencias numéricas de seis dígitos mediante una secuencia compartida y una migración aditiva. Las claves existentes se conservaron y las tres referencias anteriores de la demo quedaron completas y distintas. La confirmación presenta una imagen de DaviAir, horarios de cada tramo y un comprobante que distribuye el total guardado entre los viajeros de tarifa uniforme. La animación del avión respeta movimiento reducido. [Referencias](https://github.com/festem200/davKata-ReservasVuelos/issues/183) · [Confirmación](https://github.com/festem200/davKata-ReservasVuelos/issues/185)
+
+Las pruebas rojas reprodujeron la ausencia de iconos y del comprobante, el selector de vuelo sin escritura y la falta de referencias persistentes. Pasaron TypeScript, 49 pruebas de Node y 26 de Chromium. Revisamos las vistas a 375 y 1440 píxeles y aplicamos la migración en la demo local.
+
+## 3 de diciembre de 2026 | Resumen de compra y acceso de DaviAir
+
+El botón rojo del encabezado muestra **Iniciar sesión** o **Cerrar sesión** según la sesión administrativa. El cierre se ejecuta desde el encabezado y vuelve al ingreso. Retiramos el cierre duplicado de Ocupación. La pestaña del navegador usa el mismo símbolo de avión que la marca. [Icono de pestaña](https://github.com/festem200/davKata-ReservasVuelos/issues/194) · [Acceso administrativo](https://github.com/festem200/davKata-ReservasVuelos/issues/198)
+
+Los resultados presentan un banner con la imagen de Cartagena o Medellín cuando corresponde y la ilustración de DaviAir para los demás destinos. Las opciones identifican salida, llegada, duración, vuelo y tarifa. El formulario de pasajeros muestra los vuelos elegidos. Al cambiar un horario, se precarga la búsqueda del tramo y se conservan los campos digitados y las elecciones compatibles. [Resultados](https://github.com/festem200/davKata-ReservasVuelos/issues/195) · [Vuelos elegidos](https://github.com/festem200/davKata-ReservasVuelos/issues/196)
+
+El pago agrupado presenta un resumen ilustrado por tramo con fechas, pasajeros, asientos e importes. Los plazos y el total simulado en COP tienen espacios propios. Se simplificaron las etiquetas de tarjeta en ambos recorridos. [Etiquetas](https://github.com/festem200/davKata-ReservasVuelos/issues/191) · [Resumen](https://github.com/festem200/davKata-ReservasVuelos/issues/192)
+
+Las pruebas iniciales identificaron la ausencia de estos controles y del archivo accesible del icono. Pasaron TypeScript, 49 pruebas de Node y 27 de Chromium. Revisamos el pago a 375 y 1440 píxeles, los resultados de Bogotá a Cartagena con tres horarios, la vista de pasajeros y el encabezado con sesión activa. El incremento queda preparado para verificación en laboratorio después de integrar el cambio. [Contrato de vistas](specs/reservas-vuelos/incrementos/experiencia-nacional/contracts/ui.md)
+
+## 3 de diciembre de 2026 | Regresos de la demo y selector de tarjeta
+
+La consulta de Cali a Bogotá respondía con un error de destino porque faltaba el trayecto inverso en el catálogo. Cartagena a Medellín tenía la misma brecha. Se añadieron ambos trayectos al catálogo y al calendario simulado, con tres salidas diarias por sentido para los cuatro pares de ciudades. La recarga de diciembre agregó 186 salidas a la demo local y la repetición agregó cero. Comprobamos que el regreso de Cali a Bogotá del 17 de diciembre permite elegir un horario y llegar a Pasajeros con los dos vuelos. [T102](https://github.com/festem200/davKata-ReservasVuelos/issues/200)
+
+WebKit mostraba el selector de tarjeta a 23 píxeles de alto. Ahora comparte el borde y el foco de los campos del formulario y la flecha del selector de Ocupación. En WebKit, el selector y el campo de número de tarjeta midieron 44 píxeles a 375 y 1440 píxeles de ancho. Validamos crédito y débito. [T103](https://github.com/festem200/davKata-ReservasVuelos/issues/201)
+
+Pasaron TypeScript, la compilación, 49 pruebas de Node, 7 verificaciones del fixture, 29 pruebas de Chromium y 5 de WebKit. La base de demo de cada ambiente debe cargar el calendario actualizado para ofrecer los dos regresos nuevos. [Guía de validación](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md)
+
+## 3 de diciembre de 2026 | Preparación de la promoción a laboratorio y producción
+
+Antes de la promoción, la demo pública respondió con HTTP 400 al consultar Cali a Bogotá para el 17 de diciembre. El despliegue puede cargar el calendario del mes solicitado por `DEMO_CALENDAR_MONTH` después del rollout, usando el contenedor publicado y la conexión de la aplicación. La verificación de la promoción incluye consultar los regresos por HTTPS después de la carga. [Contrato de despliegue](despliegue-demo.md) · [Promoción a laboratorio](https://github.com/festem200/davKata-ReservasVuelos/pull/203)
+
+Incluimos el formato de vencimiento en la misma promoción. La prueba inicial reprodujo que digitar `09` dejaba el campo sin separador. En Chromium y WebKit verificamos el formato `MM/AA` en pago individual y agrupado, y en el recorrido agrupado comprobamos también el retroceso y la validación del mes. [T104](https://github.com/festem200/davKata-ReservasVuelos/issues/204)

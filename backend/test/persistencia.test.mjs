@@ -30,6 +30,11 @@ test('el catálogo y las cabinas migran sobre un vuelo con reserva emitida', asy
       SELECT r.codigo_reserva, a.asiento_id, a.fila, a.columna, v.configuracion_cabina_id
       FROM reservas r JOIN asientos a USING(vuelo_id, asiento_id) JOIN vuelos v USING(vuelo_id)
     `)).rows, [{ codigo_reserva: 'R-LEGADA', asiento_id: '12A', fila: 12, columna: 'A', configuracion_cabina_id: null }]);
+    const reservaAnterior = () => pool.query("SELECT referencia FROM reservas WHERE codigo_reserva='R-LEGADA'");
+    const referencia = (await reservaAnterior()).rows[0].referencia;
+    assert.match(referencia, /^\d{6}$/);
+    await migrar(pool);
+    assert.equal((await reservaAnterior()).rows[0].referencia, referencia);
     assert.equal((await pool.query('SELECT count(*)::int AS total FROM rutas_nacionales')).rows[0].total, 0);
     await assert.rejects(pool.query("UPDATE vuelos SET configuracion_cabina_id='NO EXISTE'"), { code: '23503' });
   } finally {

@@ -5,7 +5,7 @@
     "entidad": "Aeronáutica Civil de Colombia",
     "licencia": "CC BY-SA 4.0",
     "fechaConsulta": "2026-12-02",
-    "seleccion": "Pares observados de tráfico nacional con ambos aeropuertos en Colombia. Los trayectos se usan como referencia histórica.",
+    "seleccion": "Pares de aeropuertos colombianos tomados como referencia histórica. La oferta de demostración incluye salidas simuladas en ambos sentidos.",
     "simulados": [
       "fechas",
       "horarios",
@@ -71,8 +71,16 @@
       "destino": "CLO"
     },
     {
+      "origen": "CLO",
+      "destino": "BOG"
+    },
+    {
       "origen": "MDE",
       "destino": "CTG"
+    },
+    {
+      "origen": "CTG",
+      "destino": "MDE"
     }
   ],
   "cabinas": [
@@ -249,12 +257,34 @@
       "plazasNoDisponibles": {}
     },
     {
+      "id": "DEMO-LB-01",
+      "origen": "CLO",
+      "destino": "BOG",
+      "salida": "2026-12-17T14:30:00Z",
+      "llegada": "2026-12-17T15:35:00Z",
+      "tarifaCOP": 160000,
+      "cabinaId": "CAB-B",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
       "id": "DEMO-MC-01",
       "origen": "MDE",
       "destino": "CTG",
       "salida": "2026-12-15T18:45:00Z",
       "llegada": "2026-12-15T20:05:00Z",
       "tarifaCOP": 230000,
+      "cabinaId": "CAB-B",
+      "estado": "programado",
+      "plazasNoDisponibles": {}
+    },
+    {
+      "id": "DEMO-CM-01",
+      "origen": "CTG",
+      "destino": "MDE",
+      "salida": "2026-12-17T15:00:00Z",
+      "llegada": "2026-12-17T16:15:00Z",
+      "tarifaCOP": 170000,
       "cabinaId": "CAB-B",
       "estado": "programado",
       "plazasNoDisponibles": {}
