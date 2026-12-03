@@ -282,6 +282,8 @@ Revisamos el estado de integración, el stack, las migraciones y la configuraci�
 
 El ambiente se utilizará durante una jornada. Santiago queda como candidata provisional sujeta a medición de latencia desde Colombia. Se añadió la necesidad de definir responsable, hora de retirada y conservación de evidencia antes de crear recursos. [Diagnóstico](diagnostico-despliegue.md#duración-y-retirada)
 
+Se preparó un primer incremento de Terraform para la red privada y el registro de imágenes. Quedan pendientes el estado remoto, la revisión del plan, GKE, PostgreSQL y la federación de identidad para Actions. La promoción seguirá `feature → integration → laboratory → main`, con producción después de integrar `laboratory` en `main`. [Infraestructura](../infra/README.md)
+
 ## 2 de diciembre de 2026 | Formulario de pasajeros y mapa de cabina
 
 Simplificamos las etiquetas del formulario de pasajeros a Nombre, Apellidos, Cédula, Correo y Teléfono. La prueba del recorrido conserva la validación de una cédula inválida y vuelve a comprobar el valor guardado al regresar al formulario.

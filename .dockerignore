@@ -10,5 +10,7 @@ coverage/
 *.log*
 .env*
 .DS_Store
+gha-creds-*.json
+*.tfstate*
 Dockerfile*
 .dockerignore
