@@ -168,3 +168,7 @@ Verificamos que `integration` incluía el plan del PR #49 y creamos `codex/reser
 Incorporamos T001 a T046 como issues del tablero, con un enlace desde cada issue a su tarea en la rama de trabajo. Agrupamos las tareas de cada historia bajo los issues de trabajo existentes. Añadimos el campo **Inicio estimado** y usamos **Entrega estimada** como fecha de fin. La programación simulada abarca del 2 al 18 de diciembre y toma como referencia las fechas vigentes de cada historia en el tablero. Usamos `festem200` como cuenta asignable de seguimiento y distribuimos el trabajo en el campo **Responsable simulado**. [Tablero](https://github.com/users/festem200/projects/2)
 
 Verificamos las 46 tarjetas con estado `Todo`, ambas fechas y sus asignaciones. El reparto simulado quedó en 25 tareas para Desarrollador 1, 16 para Desarrollador 2 y 5 para Liderazgo técnico. La entrega estimada de HU-02 se mantiene el 7 de diciembre según el tablero.
+
+## 2 de diciembre de 2026 | Criterios de ciberseguridad
+
+Documentamos la denegación de inventario (OWASP OAT-021), DoS y los controles de titularidad, integridad de reservas, sesión, validación, protección de datos y operación. Vinculamos la evidencia esperada con TDD y el checklist de salida. Los umbrales de frecuencia, las cuotas de bloqueo y WAF quedan como decisiones de diseño. [Criterios de seguridad](seguridad.md)
