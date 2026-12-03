@@ -87,21 +87,24 @@ input, select {
   padding: clamp(1.15rem, 4vw, 3rem);
 }
 .portada-vuelos h1 { max-width: 16ch; font-size: clamp(2.2rem, 6vw, 4.3rem); margin-bottom: 1.35rem; }
-.filtros-nacionales { background: white; border: 1px solid #c5d6ef; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); }
+.filtros-nacionales { container: buscador / inline-size; background: white; border: 1px solid #c5d6ef; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); }
 .tipo-viaje { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; border: none; padding: 0; margin: 0 0 1rem; }
 .tipo-viaje legend { font-weight: 700; }
 .tipo-viaje label { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; }
 .tipo-viaje input { width: 1.05rem; min-height: 1.05rem; accent-color: var(--azul); }
-.campos-busqueda { display: grid; gap: .75rem; align-items: start; }
+.campos-busqueda { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; align-items: start; }
+.campos-busqueda > *, .campos-busqueda input { min-inline-size: 0; }
+.campos-busqueda input { max-inline-size: 100%; }
 .campos-busqueda label { display: grid; gap: .3rem; font-weight: 700; }
 .campos-busqueda .principal { align-self: end; }
 .campo-aeropuerto { position: relative; min-width: 0; }
 .campo-aeropuerto > input { margin-top: .3rem; }
-.sugerencias { list-style: none; margin: .25rem 0 0; padding: .35rem; position: absolute; z-index: 5; min-width: 100%; width: max-content; max-width: min(19rem, 80vw); max-height: 17rem; overflow-y: auto; background: white; border: 1px solid var(--borde); border-radius: .6rem; box-shadow: 0 .8rem 1.5rem #14275b20; }
+.sugerencias { list-style: none; margin: .25rem 0 0; padding: .35rem; position: absolute; z-index: 5; inline-size: 100%; max-height: 17rem; overflow-y: auto; background: white; border: 1px solid var(--borde); border-radius: .6rem; box-shadow: 0 .8rem 1.5rem #14275b20; }
 .sugerencias > li { display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding: .6rem; border-radius: .35rem; min-height: 44px; }
 .sugerencias > li[role="option"] { cursor: pointer; }
 .sugerencias > li[aria-selected="true"], .sugerencias > li[role="option"]:hover { background: #e6effb; }
 .sugerencias small, .vuelo-nacional small { display: block; }
+.sugerencias small { overflow-wrap: anywhere; }
 .destinos-portada { margin-top: 2rem; }
 .tarjetas-destino { display: grid; gap: 1rem; }
 .tarjetas-destino article { overflow: hidden; background: white; border: 1px solid #c8d8e8; border-radius: .85rem; }
@@ -121,11 +124,30 @@ input, select {
 .pasajero { margin-bottom: 1rem; border: 1px solid var(--borde); border-radius: .6rem; }
 .pasajero legend { font-weight: 700; padding-inline: .35rem; }
 @media (min-width: 38rem) {
-  .campos-busqueda, .tarjetas-destino { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tarjetas-destino { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vuelo-nacional { grid-template-columns: 1fr auto; }
 }
-@media (min-width: 64rem) {
-  .campos-busqueda { grid-template-columns: repeat(auto-fit, minmax(7.75rem, 1fr)); }
+@container buscador (min-width: 26rem) {
+  .campos-busqueda { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campos-busqueda[data-tipo="solo-ida"] > button { grid-column: 1 / -1; }
+}
+@container buscador (min-width: 48rem) {
+  .campos-busqueda[data-tipo="ida-regreso"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "origen origen destino destino" "salida regreso pasajeros buscar";
+  }
+  .campos-busqueda[data-tipo="ida-regreso"] .campo-origen { grid-area: origen; }
+  .campos-busqueda[data-tipo="ida-regreso"] .campo-destino { grid-area: destino; }
+  .campos-busqueda[data-tipo="ida-regreso"] .campo-salida { grid-area: salida; }
+  .campos-busqueda[data-tipo="ida-regreso"] .campo-regreso { grid-area: regreso; }
+  .campos-busqueda[data-tipo="ida-regreso"] .campo-pasajeros { grid-area: pasajeros; }
+  .campos-busqueda[data-tipo="ida-regreso"] > button { grid-area: buscar; }
+}
+@container buscador (min-width: 50rem) {
+  .campos-busqueda[data-tipo="solo-ida"] {
+    grid-template-columns: minmax(10rem, 1.15fr) minmax(10rem, 1.15fr) minmax(10rem, 1fr) minmax(6rem, .65fr) minmax(8.5rem, 1fr);
+  }
+  .campos-busqueda[data-tipo="solo-ida"] > button { grid-column: auto; }
 }
 
 .acciones-viaje { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .8rem; }
@@ -135,7 +157,7 @@ input, select {
 .leyenda-cabina { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .88rem; }
 .leyenda-cabina div { display: flex; gap: .3rem; }
 .leyenda-cabina dd { margin: 0; }
-.cabina-fuselaje { background: #eff5fb; border: 1px solid #c5d6e6; border-radius: 2rem 2rem .75rem .75rem; padding: 1.1rem .4rem .6rem; max-width: 30rem; overflow-x: auto; }
+.cabina-fuselaje { container-type: inline-size; background: #eff5fb; border: 1px solid #c5d6e6; border-radius: 2rem 2rem .75rem .75rem; padding: 1.1rem .4rem .6rem; max-width: 30rem; overflow-x: auto; }
 .cabina-cuadricula { display: grid; grid-template-columns: var(--cabina-columnas); gap: .25rem; text-align: center; }
 .columna-cabina { place-self: center; font-size: .8rem; color: #425570; }
 .posicion-cabina { min-height: 44px; }
@@ -148,6 +170,9 @@ input, select {
 .lista-pasajeros { list-style: none; padding: 0; }
 .lista-pasajeros p { font-size: .9rem; margin-block: .3rem .65rem; }
 @media (min-width: 50rem) { .vista-cabina { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+@container (max-width: 20rem) {
+  .cabina-cuadricula { --ancho-minimo-plaza: 1.8rem; gap: .18rem; }
+}
 
 .encabezado-panel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .6rem 1rem; }
 .etiqueta-campo { display: inline-flex; align-items: center; gap: .35rem; }

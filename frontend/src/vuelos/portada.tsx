@@ -125,15 +125,15 @@ export function PortadaNacional({ aeropuertos, editar, provisionales, alActualiz
           <label><input name="tipo" type="radio" checked={tipo === 'solo-ida'} onChange={() => fijarTipo('solo-ida')} /> Solo ida</label>
           <label><input name="tipo" type="radio" checked={tipo === 'ida-regreso'} onChange={() => fijarTipo('ida-regreso')} /> Ida y regreso</label>
         </fieldset>
-        <div className="campos-busqueda">
-          <SelectorAeropuerto etiqueta="Origen" opciones={aeropuertos} codigo={origen}
+        <div className="campos-busqueda" data-tipo={tipo}>
+          <SelectorAeropuerto campo="origen" etiqueta="Origen" opciones={aeropuertos} codigo={origen}
             alElegir={(codigo) => { fijarOrigen(codigo); fijarCampos([]); }} error={campos.includes('origen') ? 'Elige el origen.' : undefined} />
-          <SelectorAeropuerto key={origen} etiqueta="Destino" opciones={opciones} codigo={destino}
+          <SelectorAeropuerto key={origen} campo="destino" etiqueta="Destino" opciones={opciones} codigo={destino}
             deshabilitado={!origen} alElegir={(codigo) => { fijarDestino(codigo); fijarCampos([]); }}
             error={campos.includes('destino') ? 'Elige un destino habilitado.' : undefined} />
-          <label><span className="etiqueta-campo"><IconoFecha /> Salida</span><input type="date" value={salida} required onChange={(e) => fijarSalida(e.target.value)} /></label>
-          {tipo === 'ida-regreso' && <label><span className="etiqueta-campo"><IconoFecha /> Regreso</span><input type="date" min={salida} value={regreso} required onChange={(e) => fijarRegreso(e.target.value)} /></label>}
-          <label><span className="etiqueta-campo"><svg className="icono-campo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <label className="campo-salida"><span className="etiqueta-campo"><IconoFecha /> Salida</span><input type="date" value={salida} required onChange={(e) => fijarSalida(e.target.value)} /></label>
+          {tipo === 'ida-regreso' && <label className="campo-regreso"><span className="etiqueta-campo"><IconoFecha /> Regreso</span><input type="date" min={salida} value={regreso} required onChange={(e) => fijarRegreso(e.target.value)} /></label>}
+          <label className="campo-pasajeros"><span className="etiqueta-campo"><svg className="icono-campo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
             <circle cx="12" cy="7" r="3" /><path d="M5 21v-3a7 7 0 0 1 14 0v3" />
           </svg> Pasajeros</span><input type="number" min="1" max="100" value={pasajeros || ''} required onChange={(e) => fijarPasajeros(Number(e.target.value))} /></label>
           <button className="principal" type="submit">Buscar vuelos</button>

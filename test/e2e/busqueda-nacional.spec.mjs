@@ -55,3 +55,39 @@ test('la ida y regreso identifica el tramo inverso que sale demasiado temprano',
     await entorno.cerrar();
   }
 });
+
+test('los controles del buscador se redistribuyen sin superponerse en ambos tipos de viaje', async ({ page }) => {
+  const entorno = await crearEscenario({ nacional: true });
+  try {
+    await page.goto(entorno.url);
+    for (const ancho of [320, 375, 600, 768, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width: ancho, height: 860 });
+      for (const tipo of ['Ida y regreso', 'Solo ida']) {
+        await page.getByLabel(tipo, { exact: true }).check();
+        const medidas = await page.locator('.campos-busqueda').evaluate((cuadricula) => {
+          const zona = cuadricula.getBoundingClientRect();
+          const controles = [...cuadricula.querySelectorAll('input, button[type="submit"]')].map((elemento) => {
+            const rect = elemento.getBoundingClientRect();
+            const label = elemento.closest('label') ?? elemento.labels?.[0];
+            return { nombre: label?.textContent.trim() ?? elemento.textContent.trim(),
+              x: rect.left, y: rect.top, right: rect.right, bottom: rect.bottom, alto: rect.height };
+          });
+          const fuera = controles.filter((c) => c.x < zona.left - 1 || c.right > zona.right + 1 || c.alto < 44).map((c) => c.nombre);
+          const superpuestos = controles.flatMap((a, i) => controles.slice(i + 1).filter((b) =>
+            Math.min(a.right, b.right) - Math.max(a.x, b.x) > 1 &&
+            Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) > 1
+          ).map((b) => a.nombre + ' con ' + b.nombre));
+          return { superpuestos, fuera, filas: new Set(controles.map((c) => Math.round(c.bottom))).size,
+            desborde: document.documentElement.scrollWidth > innerWidth };
+        });
+        expect(medidas.superpuestos, ancho + ' px, ' + tipo).toEqual([]);
+        expect(medidas.fuera, ancho + ' px, ' + tipo).toEqual([]);
+        expect(medidas.desborde, ancho + ' px, ' + tipo).toBe(false);
+        if (ancho === 1440 && tipo === 'Ida y regreso') expect(medidas.filas).toBeGreaterThan(1);
+        if (ancho === 1440 && tipo === 'Solo ida') expect(medidas.filas).toBe(1);
+      }
+    }
+  } finally {
+    await entorno.cerrar();
+  }
+});

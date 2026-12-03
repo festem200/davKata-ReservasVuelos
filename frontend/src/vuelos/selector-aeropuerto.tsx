@@ -5,7 +5,8 @@ function clave(texto: string) {
   return texto.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
-export function SelectorAeropuerto({ etiqueta, opciones, codigo, alElegir, error, deshabilitado = false }: {
+export function SelectorAeropuerto({ campo, etiqueta, opciones, codigo, alElegir, error, deshabilitado = false }: {
+  campo: 'origen' | 'destino';
   etiqueta: string;
   opciones: Aeropuerto[];
   codigo: string;
@@ -30,7 +31,7 @@ export function SelectorAeropuerto({ etiqueta, opciones, codigo, alElegir, error
     alElegir(a.codigo);
     cerrar();
   }
-  return <div className="campo-aeropuerto">
+  return <div className={'campo-aeropuerto campo-' + campo}>
     <label htmlFor={id}><span className="etiqueta-campo">
       <svg className="icono-campo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" />

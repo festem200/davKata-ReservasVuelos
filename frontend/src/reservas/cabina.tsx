@@ -13,7 +13,8 @@ export function Cabina({ datos, seleccionados = [], activo, alSeleccionar }: {
   const columnas = datos.columnas.flatMap((columna, i) =>
     datos.pasillos.includes(i + 1) ? [columna, 'pasillo-' + i] : [columna]);
   const estilo = {
-    '--cabina-columnas': '1.4rem ' + columnas.map((c) => c.startsWith('pasillo') ? '.7rem' : 'minmax(2.2rem, 1fr)').join(' '),
+    '--cabina-columnas': '1.4rem ' + columnas.map((c) =>
+      c.startsWith('pasillo') ? '.7rem' : 'minmax(var(--ancho-minimo-plaza, 2.2rem), 1fr)').join(' '),
   } as CSSProperties;
 
   function mostrarPlaza(plaza: PlazaCabina) {

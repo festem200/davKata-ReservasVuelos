@@ -65,7 +65,7 @@ libera y confirma. Recuperar un cambio al reconectar y verificar el rechazo tras
 
 ## Fase 6. Verificación de entrega
 
-- [X] T084 Ejecutar la validación completa de `docs/specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md`. Cargar el calendario mensual, verificar la cobertura de SC-010 y seleccionar en el navegador un vuelo del 31 de diciembre. Comprobar los filtros de salidas pasadas, escritorio y teléfono, cliente y administrador, compra individual y agrupada, y migración sobre reservas previas.
+- [X] T084 Ejecutar la validación completa de `docs/specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md`. Cargar el calendario mensual, verificar SC-010 y seleccionar un vuelo del 31 de diciembre. Comprobar salidas pasadas, redistribución del buscador en ocho anchos sin cruces entre controles, cabina a 320 píxeles, cliente y administrador, compra individual y agrupada, y migración sobre reservas previas.
 - [X] T085 Documentar en `README.md` y `docs/bitacora.md` la carga comprobada, el arranque del administrador de demo, los comandos de prueba y la evidencia de cada historia. Publicar mediante PR a `integration`.
 
 ## Dependencias y trabajo en paralelo

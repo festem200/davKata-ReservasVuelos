@@ -5,13 +5,15 @@ import { consulta } from '../support/api.mjs';
 
 test('la cabina identifica pasajeros y tramos y conserva las plazas que siguen libres', async ({ browser }) => {
   const entorno = await crearEscenario({ nacional: true });
-  const contexto = await browser.newContext(entorno.opcionesNavegador('A'));
+  const contexto = await browser.newContext({ ...entorno.opcionesNavegador('A'), viewport: { width: 320, height: 820 } });
   try {
     const viaje = await prepararViaje(entorno);
     const pagina = await contexto.newPage();
     await pagina.goto(entorno.url + '/viaje' + viaje);
     await pagina.getByRole('button', { name: 'Continuar a asientos' }).click();
     await expect(pagina.getByRole('heading', { name: /Cabina de ida/ })).toBeVisible();
+    await expect(pagina.getByRole('group', { name: 'Mapa de cabina' })).toBeVisible();
+    expect(await pagina.locator('.cabina-fuselaje').evaluate((cabina) => cabina.scrollWidth <= cabina.clientWidth)).toBe(true);
     await expect(pagina.getByRole('button', { name: '13C bloqueado' })).toBeDisabled();
     await expect(pagina.getByRole('button', { name: '14F ocupado' })).toBeDisabled();
     await pagina.getByRole('button', { name: '12A disponible' }).click();

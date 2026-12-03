@@ -272,3 +272,9 @@ HU-02 y HU-03 comparten una cola de admisión para operaciones individuales y ag
 HU-04 tiene una sesión administrativa independiente y un mapa coherente con los tres totales. Las pruebas cubren apertura de enlace privado, autenticación, vencimiento, cierre de suscripción, cambio de vuelo y recuperación tras perder SSE. La credencial de la cuenta se define localmente por ambiente.
 
 Pasaron la comprobación de tipos, 47 pruebas de Node, 20 de Chromium y 7 verificaciones del fixture. El calendario comprobó las 186 combinaciones de ruta y fecha para dos pasajeros. La demo local, en 375, 768 y 1440 píxeles, permitió elegir una de tres salidas del 31 de diciembre, abrir el formulario de pasajeros e ingresar al panel para consultar la cabina del mismo vuelo. La recarga de la demo agregó cero salidas duplicadas. [Guía](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md) · [Tablero](https://github.com/users/festem200/projects/2/views/1)
+
+## 2 de diciembre de 2026 | Distribución adaptable del buscador
+
+La prueba roja reprodujo el cruce de Salida con Regreso y de Regreso con Pasajeros a 1024 píxeles. El buscador ahora usa el ancho de su propio formulario para conservar una o más filas. En ida y regreso agrupa las dos ciudades, las dos fechas y la acción de búsqueda sin comprimir los controles. Las sugerencias se mantienen dentro del ancho del campo. La cabina de seis columnas conserva el pasillo en 320 píxeles.
+
+Chromium verificó ambos tipos de viaje en ocho anchos de 320 a 1920 píxeles, sin controles superpuestos o fuera del formulario. La tarea T084 permaneció en curso hasta comprobar la corrección. [Guía de validación](specs/reservas-vuelos/incrementos/experiencia-nacional/quickstart.md)
