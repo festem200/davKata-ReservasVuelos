@@ -123,10 +123,7 @@ ficticio con tarjeta. La reserva con millas queda fuera del alcance.
   y los detalles de reconexión antes de implementar los comportamientos que dependen de ellos.
   Los umbrales simulados sirven para probar que el mecanismo respeta la configuración.
   [Decisiones pendientes](../../docs/specs/reservas-vuelos/plan.md#decisiones-de-diseño-pendientes)
-- El diseño de despliegue en AWS mantiene una tarea de la API y PostgreSQL en RDS. El plan de
-  infraestructura debe vincular el commit, el digest de la imagen y la evidencia de las pruebas.
-  La promoción efectiva a `laboratory` y `main` queda sujeta al flujo que se acuerde para esos
-  ambientes. [Diseño de AWS](../../docs/aws.md) · [Especificación de IaC](../../docs/iac.md)
+- El despliegue debe proteger la base de datos, los secretos y la continuidad de la aplicación.
 
 ## Flujo de trabajo y verificación
 
@@ -159,7 +156,6 @@ ficticio con tarjeta. La reserva con millas queda fuera del alcance.
 - Registrar cada versión publicada con su etiqueta Git, como `v1.2.4`, rama, commit y evidencia de pruebas.
   Cuando se despliegue una imagen, vincular también su digest. La promoción de `laboratory` a
   `main` cambia la identificación de la versión y conserva el digest de la imagen validada.
-  [Contrato de despliegue](../../docs/iac.md#repositorios-y-contrato-de-despliegue)
 
 ## Governance
 

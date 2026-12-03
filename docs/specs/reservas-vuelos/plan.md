@@ -18,11 +18,11 @@ La kata demuestra la búsqueda de vuelos, el bloqueo temporal de un asiento por 
 | --- | --- |
 | Lenguaje y plataforma | Node.js 24, TypeScript y módulos ESM en el backend. React con TypeScript y Vite en el navegador. |
 | Dependencias | Express 5, controlador `pg`, TypeScript para comprobación estática y Playwright para Chromium. Fijar versiones y archivo de bloqueo al incorporarlas. |
-| Persistencia | PostgreSQL 18 en desarrollo, CI y RDS. Una transacción y una fila de inventario por transición. |
+| Persistencia | PostgreSQL 18 en desarrollo y CI. Una transacción y una fila de inventario por transición. |
 | Pruebas | `node:test` para dominio, reductor y API. Playwright para sesiones independientes y pestañas de la misma sesión. PostgreSQL aislado y reloj inyectado para integrar las pruebas. |
-| Despliegue | Una tarea ECS Fargate, Linux y HTTPS a través del ALB. Express sirve la interfaz compilada, la API y SSE bajo el mismo origen. |
+| Despliegue | Express sirve la interfaz compilada, la API y SSE; el entorno de despliegue se define en el plan vigente. |
 | Rendimiento y alcance | Dos sesiones competidoras, actualización de vistas sin recarga y verificación de 3 y 10 minutos con reloj controlado. Las cuatro historias y FR-001 a FR-012 delimitan la entrega. |
-| Restricciones | Pago simulado, sesión anónima del navegador, base privada en AWS y una instancia que recibe las solicitudes de inicio de pago. |
+| Restricciones | Pago simulado, sesión anónima y una instancia receptora de solicitudes de inicio de pago. |
 
 ## Constitution Check
 
@@ -35,7 +35,7 @@ La kata demuestra la búsqueda de vuelos, el bloqueo temporal de un asiento por 
 | Arquitectura | Monolito modular y una instancia de recepción según la constitución. | Se preservan los módulos de vuelos, reservas y actualizaciones, PostgreSQL y el reductor de React. |
 | Validaciones y errores | La especificación fija vigencia, titularidad, fechas de salida y mensajes funcionales. | Los contratos definen respuestas HTTP semánticas y delimitan los datos públicos. |
 
-La revisión previa y la revisión posterior al diseño pasan con la [constitución v1.1.0](../../../.specify/memory/constitution.md). La publicación de la aplicación mantiene el versionamiento y la promoción por digest de la kata. [Diseño de infraestructura](../../iac.md)
+La revisión previa y la revisión posterior al diseño pasan con la [constitución v1.1.0](../../../.specify/memory/constitution.md). La publicación de la aplicación mantiene el versionamiento y la promoción por digest de la kata.
 
 ## Project Structure
 
@@ -129,7 +129,7 @@ El [plan funcional de TDD](plan-tdd.md) relaciona los criterios con sus pruebas 
 
 ## Decisiones de diseño pendientes
 
-La salida a AWS requiere definir la cuenta, la región, el dominio y el primer ambiente habilitado. El diseño de aplicación y la primera prueba TDD pueden avanzar con PostgreSQL local. Las decisiones de promoción y aprovisionamiento se mantienen en el plan de [infraestructura](../../iac.md#decisiones-pendientes).
+El diseño y las pruebas pueden avanzar con PostgreSQL local. Las decisiones de despliegue se documentan en el plan vigente.
 
 ## Orden de desarrollo y verificación
 
@@ -142,4 +142,4 @@ La salida a AWS requiere definir la cuenta, la región, el dominio y el primer a
 - [x] Implementar la búsqueda y comprobar los cambios de estado del vuelo con la lista abierta (HU-01).
 - [x] Implementar la vista de ocupación y comprobar los tres cambios de estado con dos sesiones abiertas (HU-04).
 - [x] Verificar la instalación y ejecución local, completar la documentación obligatoria y revisar la lista de entrega de la sección 7 del enunciado.
-- [ ] Publicar la demo completa en AWS y comprobar con dos sesiones el bloqueo, la actualización SSE y la reconexión durante un reemplazo de la tarea. [Diseño y verificación del despliegue](../../aws.md#verificación-en-aws)
+- [ ] Verificar con dos sesiones el bloqueo, SSE y la reconexión durante un reinicio.

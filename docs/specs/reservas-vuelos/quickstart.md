@@ -65,4 +65,4 @@ npm start
 
 Abre `http://127.0.0.1:3000`. Busca `BOG` a `MDE` en una fecha futura del mes cargado. La búsqueda muestra las salidas que aún puedes elegir según la hora de Bogotá. Selecciona un asiento, inicia el pago y completa el formulario con datos ficticios. El boleto muestra el código de la reserva. Abre **Ocupación** desde otro contexto del navegador, elige el mismo vuelo y comprueba los cambios de bloqueo y confirmación.
 
-`PORT` cambia el puerto local. Mantén el mismo `SESSION_SECRET` durante un reinicio para recuperar los bloqueos vigentes. Para un despliegue tras un único ALB HTTPS, configura `TRUST_PROXY=1` y limita el acceso a la tarea al balanceador. [Verificación en AWS](../../aws.md#verificación-en-aws)
+`PORT` cambia el puerto local. Mantén el mismo `SESSION_SECRET` durante un reinicio para recuperar los bloqueos vigentes.

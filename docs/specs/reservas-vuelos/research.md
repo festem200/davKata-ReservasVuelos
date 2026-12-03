@@ -4,10 +4,11 @@ Decisiones de fase 0 sobre la [especificación](spec.md) y la [constitución v1.
 
 ## 1. Plataforma, persistencia y pruebas
 
-- **Decisión.** Node.js 24, Express 5 y TypeScript para la API. React, TypeScript y Vite para la interfaz. Usar PostgreSQL 18 y `pg`, con la misma versión mayor de PostgreSQL en local, CI y RDS. Fijar versiones concretas al incorporar las dependencias. Mantener `node:test` y Playwright con Chromium.
+- **Decisión.** Node.js 24, Express 5 y TypeScript para la API. React, TypeScript y Vite para la interfaz. Usar PostgreSQL 18 y `pg`, con la misma versión mayor de PostgreSQL en local y CI. Fijar versiones concretas al incorporar las dependencias. Mantener `node:test` y Playwright con Chromium.
 - **Justificación.** Los tests actuales importan `.ts` desde `.mjs`. El backend usa TypeScript con sintaxis borrable y extensiones de importación explícitas para conservar ese arranque en Node 24. Se comprueban los tipos por separado con `tsc --noEmit`. `pg` permite reservar un cliente para todas las sentencias de una transacción.
 - **Alternativas consideradas.** Un cargador TypeScript adicional para las pruebas o un ORM con unidad de trabajo. La suite y las transacciones del primer incremento pueden usar las capacidades de Node y `pg` directamente.
-- **Fuentes.** [TypeScript en Node 24](https://nodejs.org/docs/latest-v24.x/api/typescript.html#type-stripping) · [Express 5](https://expressjs.com/en/guide/migrating-5/#installation) · [Vite](https://vite.dev/guide/) · [Transacciones en `pg`](https://node-postgres.com/features/transactions) · [Versiones de RDS para PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html)
+- **Fuentes.** [TypeScript en Node 24](https://nodejs.org/docs/latest-v24.x/api/typescript.html#type-stripping) · [Express 5](https://expressjs.com/en/guide/migrating-5/#installation) · [Vite](https://vite.dev/guide/) · [Transacciones en `pg`](https://node-postgres.com/features/transactions)
+
 
 ## 2. Orden de llegada e integridad
 
@@ -46,7 +47,7 @@ Decisiones de fase 0 sobre la [especificación](spec.md) y la [constitución v1.
 
 ## 7. Operación y validación de la demo
 
-- **Decisión.** Una tarea en ECS Fargate sirve React compilado, API y SSE bajo el mismo origen. Mantener el reemplazo que detiene la tarea anterior antes de iniciar otra. Usar comentarios de mantenimiento SSE cada 15 segundos mientras el ALB conserve un límite de inactividad de 60 segundos. Validar con dos sesiones independientes, dos pestañas de la sesión titular, reloj controlado y reemplazo de tarea con inventario persistido. Registrar errores y el resultado de las operaciones en el diagnóstico interno con identificadores de correlación, sin valores de tarjeta ni cookies.
+- **Decisión.** Validar API y SSE con dos sesiones, reloj controlado y reinicio con inventario persistido. Registrar diagnósticos sin cookies ni datos de tarjeta.
 - **Justificación.** Conserva el punto único de recepción y restaura la vista tras una interrupción. Las comprobaciones corresponden a la escala de la kata. Los límites de 3 y 10 minutos se validan con tiempo simulado y la actualización se comprueba sin recargar.
 - **Alternativas consideradas.** Despliegue canary o múltiples tareas necesitan coordinación compartida. Un SLA de latencia o volumen exigiría datos de carga que todavía no forman parte de los criterios acordados.
-- **Fuentes.** [Despliegue de ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html) · [Límite de inactividad del ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#connection-idle-timeout) · [Aislamiento en Playwright](https://playwright.dev/docs/browser-contexts)
+- **Fuentes.** [Aislamiento en Playwright](https://playwright.dev/docs/browser-contexts)
